@@ -1,0 +1,38 @@
+{
+  "phase": {
+    "startup": {
+      "x": 400,
+      "inv": 0,
+      "visible": true
+    },
+    "hidden": true,
+    "protected": true,
+    "markers": 1,
+    "frozen": true,
+    "stamina": 64
+  },
+  "arrival": {
+    "x": 530,
+    "y": 370,
+    "visible": true,
+    "inv": 0.016666666666666715,
+    "markers": 1
+  },
+  "recovery": {
+    "motion": null,
+    "inv": 0,
+    "visible": true,
+    "markers": 0
+  },
+  "chain": {
+    "poison": true,
+    "hex": true,
+    "hits": 37
+  },
+  "ambush": {
+    "slot": 1,
+    "x": 438.24,
+    "targetX": 480,
+    "damage": 22.50675000000001
+  }
+}

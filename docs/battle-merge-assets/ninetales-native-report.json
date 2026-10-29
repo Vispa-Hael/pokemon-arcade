@@ -1,0 +1,55 @@
+{
+  "feint": {
+    "kind": "foxfire-feint",
+    "ready": 1.8,
+    "noDamage": true,
+    "stamina": 66,
+    "bones": 9,
+    "fold": 0.9760870071371948,
+    "before": 0.45856587834200524,
+    "after": 1.8390061685374532,
+    "finite": true,
+    "independent": true,
+    "frozen": true
+  },
+  "release": {
+    "empowered": true,
+    "spent": true,
+    "fold": 0,
+    "pose": 0,
+    "state": "idle",
+    "residual": 0.0004562934524275225
+  },
+  "chain": {
+    "earned": true,
+    "hits": 45,
+    "ember": true,
+    "hex": true,
+    "flames": true,
+    "fan": true
+  },
+  "boss": {
+    "dodgeKind": "foxfire-feint",
+    "history": [
+      "ember",
+      "hex",
+      "flamethrower",
+      "fire-blast",
+      "hex",
+      "flamethrower",
+      "fire-blast",
+      "hex",
+      "flamethrower",
+      "fire-blast",
+      "hex",
+      "flamethrower"
+    ],
+    "hits": [
+      "Ember",
+      "Hex",
+      "Flamethrower",
+      "Fire Blast"
+    ],
+    "finite": true
+  }
+}

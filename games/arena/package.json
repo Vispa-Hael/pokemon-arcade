@@ -1,0 +1,65 @@
+{
+  "name": "pokemon-arena",
+  "version": "0.12.0",
+  "private": true,
+  "description": "Offline real-time Pokemon arena fan prototype",
+  "author": "Pokemon Arena",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node smoke-test.cjs",
+    "test:desktop": "node desktop/smoke.cjs",
+    "build": "electron-builder --win portable --x64",
+    "build:folder": "electron-builder --win dir --x64",
+    "build:renderer": "node ../../scripts/build-battle-catalog.mjs && node ../../scripts/build-battle-payloads.mjs && esbuild src/arena3d.js --alias:three=./node_modules/three --alias:three/addons=./node_modules/three/examples/jsm --bundle --format=iife --global-name=Arena3D --minify --outfile=assets/arena3d.bundle.js",
+    "prestart": "npm run build:renderer",
+    "prebuild": "npm run build:renderer",
+    "prebuild:folder": "npm run build:renderer",
+    "pretest:desktop": "npm run build:renderer",
+    "typecheck": "tsc -p tsconfig.mobile.json",
+    "lint": "eslint --no-config-lookup --config eslint.mobile.config.mjs src/mobile.ts",
+    "test:mobile": "node desktop/mobile-test.cjs",
+    "test:bridge": "node desktop/mobile-test.cjs --bridge"
+  },
+  "devDependencies": {
+    "electron": "44.9.1",
+    "electron-builder": "26.15.3",
+    "esbuild": "^0.28.2",
+    "three": "^0.186.1"
+  },
+  "build": {
+    "appId": "local.pokemonarena.desktop",
+    "productName": "Pokemon Arena",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "style.css",
+      "game.js",
+      "desktop/main.cjs",
+      "package.json",
+      "assets/arena3d.bundle.js",
+      "assets/THIRD-PARTY-LICENSE.txt",
+      "assets/MODEL-CREDITS.md",
+      "assets/models/*.js",
+      "assets/model-manifest.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false,
+      "artifactName": "Pokemon-Arena-${version}-Windows.${ext}"
+    },
+    "portable": {
+      "requestExecutionLevel": "user"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "guard": {
+    "protected": true,
+    "opening": true,
+    "stamina": 76,
+    "fold": 0.9797580885541955,
+    "bones": 8,
+    "finite": true
+  },
+  "recovery": {
+    "frozen": true,
+    "damage": 31.5,
+    "consumed": true,
+    "motion": null,
+    "fold": 0
+  }
+}

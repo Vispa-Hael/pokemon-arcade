@@ -1,0 +1,5788 @@
+{
+  "ok": true,
+  "sample": {
+    "battle": {
+      "limit": 1,
+      "raid": true,
+      "result": null,
+      "controlled": 11,
+      "waiting": [],
+      "units": [
+        {
+          "uid": 11,
+          "name": "Pikachu",
+          "side": 0,
+          "state": "active",
+          "hp": 77.25028571428572,
+          "stamina": 11,
+          "moves": [
+            "Thunder Shock",
+            "Quick Attack",
+            "Electro Ball",
+            "Thunderbolt"
+          ],
+          "cooldowns": [
+            0,
+            2.36666666666667,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 12,
+          "name": "Golem",
+          "side": 1,
+          "state": "active",
+          "hp": 400.74000000000046,
+          "stamina": 100,
+          "moves": [
+            "Rock Throw",
+            "Rock Slide",
+            "Rest",
+            "Double-Edge"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "running": true,
+    "paused": false,
+    "demo": true,
+    "time": 59.83333333333122,
+    "player": {
+      "name": "Pikachu",
+      "x": 606.3366752435026,
+      "y": 668.9800574977244,
+      "hp": 77.25028571428572,
+      "stamina": 11,
+      "cooldowns": [
+        0,
+        2.36666666666667,
+        0,
+        0
+      ],
+      "moves": [
+        "Thunder Shock",
+        "Quick Attack",
+        "Electro Ball",
+        "Thunderbolt"
+      ],
+      "dx": 0.41079704407847606,
+      "dy": -0.9117268168571037
+    },
+    "boss": {
+      "name": "Golem",
+      "hp": 400.74000000000046
+    },
+    "projectiles": 18,
+    "roster": 53,
+    "bosses": 53,
+    "pattern": "ring",
+    "mode": "boss",
+    "team": null
+  },
+  "validatedBosses": [
+    "Bulbasaur",
+    "Ivysaur",
+    "Venusaur",
+    "Charmander",
+    "Charmeleon",
+    "Charizard",
+    "Squirtle",
+    "Wartortle",
+    "Blastoise",
+    "Butterfree",
+    "Beedrill",
+    "Pidgeot",
+    "Fearow",
+    "Pikachu",
+    "Raichu",
+    "Nidoqueen",
+    "Nidoking",
+    "Ninetales",
+    "Psyduck",
+    "Arcanine",
+    "Abra",
+    "Alakazam",
+    "Machop",
+    "Machoke",
+    "Machamp",
+    "Geodude",
+    "Golem",
+    "Rapidash",
+    "Dewgong",
+    "Cloyster",
+    "Gastly",
+    "Haunter",
+    "Gengar",
+    "Onix",
+    "Rhyhorn",
+    "Rhydon",
+    "Chansey",
+    "Starmie",
+    "Scyther",
+    "Electabuzz",
+    "Pinsir",
+    "Gyarados",
+    "Lapras",
+    "Eevee",
+    "Vaporeon",
+    "Jolteon",
+    "Flareon",
+    "Aerodactyl",
+    "Snorlax",
+    "Articuno",
+    "Dragonite",
+    "Mewtwo",
+    "Seviper"
+  ],
+  "venues": [
+    "woodland",
+    "stadium",
+    "lava",
+    "water"
+  ],
+  "golemMotion": {
+    "angle": 3.855871573438704,
+    "fold": 0.9462462370433216
+  },
+  "cameraModes": [
+    "tactical",
+    "top",
+    "drone",
+    "soldier"
+  ],
+  "simultaneous": [
+    {
+      "slots": 1,
+      "models": 2,
+      "rendering": {
+        "engine": "Three.js / WebGL2",
+        "models": [
+          "Pikachu",
+          "Eevee"
+        ],
+        "rigs": [
+          {
+            "name": "Pikachu",
+            "bones": 54,
+            "skinnedMeshes": 7,
+            "texturedMeshes": 7,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.9333333333333313
+          },
+          {
+            "name": "Eevee",
+            "bones": 57,
+            "skinnedMeshes": 5,
+            "texturedMeshes": 5,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "walk",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.9333333333333313
+          }
+        ],
+        "loadedModels": 12,
+        "drawCalls": 177,
+        "triangles": 469712,
+        "geometries": 190,
+        "webgl": true,
+        "cameraMode": "battle",
+        "cameraFollow": 1559,
+        "width": 983,
+        "height": 616
+      }
+    },
+    {
+      "slots": 2,
+      "models": 4,
+      "rendering": {
+        "engine": "Three.js / WebGL2",
+        "models": [
+          "Pikachu",
+          "Charizard",
+          "Eevee",
+          "Squirtle"
+        ],
+        "rigs": [
+          {
+            "name": "Pikachu",
+            "bones": 54,
+            "skinnedMeshes": 7,
+            "texturedMeshes": 7,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.9333333333333313
+          },
+          {
+            "name": "Charizard",
+            "bones": 104,
+            "skinnedMeshes": 6,
+            "texturedMeshes": 6,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.9333333333333313
+          },
+          {
+            "name": "Eevee",
+            "bones": 57,
+            "skinnedMeshes": 5,
+            "texturedMeshes": 5,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.9333333333333313
+          },
+          {
+            "name": "Squirtle",
+            "bones": 32,
+            "skinnedMeshes": 5,
+            "texturedMeshes": 5,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.9333333333333313
+          }
+        ],
+        "loadedModels": 12,
+        "drawCalls": 310,
+        "triangles": 564480,
+        "geometries": 208,
+        "webgl": true,
+        "cameraMode": "battle",
+        "cameraFollow": 1559,
+        "width": 983,
+        "height": 616
+      }
+    },
+    {
+      "slots": 3,
+      "models": 6,
+      "rendering": {
+        "engine": "Three.js / WebGL2",
+        "models": [
+          "Pikachu",
+          "Charizard",
+          "Blastoise",
+          "Eevee",
+          "Squirtle",
+          "Bulbasaur"
+        ],
+        "rigs": [
+          {
+            "name": "Pikachu",
+            "bones": 54,
+            "skinnedMeshes": 7,
+            "texturedMeshes": 7,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.6833333333333322
+          },
+          {
+            "name": "Charizard",
+            "bones": 104,
+            "skinnedMeshes": 6,
+            "texturedMeshes": 6,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.6833333333333322
+          },
+          {
+            "name": "Blastoise",
+            "bones": 73,
+            "skinnedMeshes": 13,
+            "texturedMeshes": 13,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.6833333333333322
+          },
+          {
+            "name": "Eevee",
+            "bones": 57,
+            "skinnedMeshes": 5,
+            "texturedMeshes": 5,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.6833333333333322
+          },
+          {
+            "name": "Squirtle",
+            "bones": 32,
+            "skinnedMeshes": 5,
+            "texturedMeshes": 5,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.6833333333333322
+          },
+          {
+            "name": "Bulbasaur",
+            "bones": 56,
+            "skinnedMeshes": 6,
+            "texturedMeshes": 6,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.6833333333333322
+          }
+        ],
+        "loadedModels": 12,
+        "drawCalls": 395,
+        "triangles": 621680,
+        "geometries": 227,
+        "webgl": true,
+        "cameraMode": "battle",
+        "cameraFollow": 1559,
+        "width": 983,
+        "height": 616
+      }
+    },
+    {
+      "slots": 6,
+      "models": 12,
+      "rendering": {
+        "engine": "Three.js / WebGL2",
+        "models": [
+          "Pikachu",
+          "Charizard",
+          "Blastoise",
+          "Venusaur",
+          "Machamp",
+          "Gengar",
+          "Eevee",
+          "Squirtle",
+          "Bulbasaur",
+          "Charmander",
+          "Alakazam",
+          "Snorlax"
+        ],
+        "rigs": [
+          {
+            "name": "Pikachu",
+            "bones": 54,
+            "skinnedMeshes": 7,
+            "texturedMeshes": 7,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.5999999999999992
+          },
+          {
+            "name": "Charizard",
+            "bones": 104,
+            "skinnedMeshes": 6,
+            "texturedMeshes": 6,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.5999999999999992
+          },
+          {
+            "name": "Blastoise",
+            "bones": 73,
+            "skinnedMeshes": 13,
+            "texturedMeshes": 13,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "walk",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.5999999999999992
+          },
+          {
+            "name": "Venusaur",
+            "bones": 87,
+            "skinnedMeshes": 16,
+            "texturedMeshes": 16,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.5999999999999992
+          },
+          {
+            "name": "Machamp",
+            "bones": 85,
+            "skinnedMeshes": 4,
+            "texturedMeshes": 4,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "walk",
+              "strike"
+            ],
+            "state": "walk",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.5999999999999992
+          },
+          {
+            "name": "Gengar",
+            "bones": 44,
+            "skinnedMeshes": 4,
+            "texturedMeshes": 4,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "walk",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.5999999999999992
+          },
+          {
+            "name": "Eevee",
+            "bones": 57,
+            "skinnedMeshes": 5,
+            "texturedMeshes": 5,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.5999999999999992
+          },
+          {
+            "name": "Squirtle",
+            "bones": 32,
+            "skinnedMeshes": 5,
+            "texturedMeshes": 5,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.5999999999999992
+          },
+          {
+            "name": "Bulbasaur",
+            "bones": 56,
+            "skinnedMeshes": 6,
+            "texturedMeshes": 6,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.5999999999999992
+          },
+          {
+            "name": "Charmander",
+            "bones": 51,
+            "skinnedMeshes": 4,
+            "texturedMeshes": 4,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.5999999999999992
+          },
+          {
+            "name": "Alakazam",
+            "bones": 61,
+            "skinnedMeshes": 5,
+            "texturedMeshes": 5,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.5999999999999992
+          },
+          {
+            "name": "Snorlax",
+            "bones": 34,
+            "skinnedMeshes": 1,
+            "texturedMeshes": 1,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "rollAngle": 0,
+            "rollFold": 0,
+            "animationTime": 1.5999999999999992
+          }
+        ],
+        "loadedModels": 12,
+        "drawCalls": 668,
+        "triangles": 811412,
+        "geometries": 355,
+        "webgl": true,
+        "cameraMode": "battle",
+        "cameraFollow": 1559,
+        "width": 983,
+        "height": 616
+      }
+    }
+  ],
+  "rendering": {
+    "engine": "Three.js / WebGL2",
+    "models": [
+      "Pikachu",
+      "Charizard",
+      "Blastoise",
+      "Venusaur",
+      "Machamp",
+      "Gengar",
+      "Eevee",
+      "Squirtle",
+      "Bulbasaur",
+      "Charmander",
+      "Alakazam",
+      "Snorlax"
+    ],
+    "rigs": [
+      {
+        "name": "Pikachu",
+        "bones": 54,
+        "skinnedMeshes": 7,
+        "texturedMeshes": 7,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "sleep",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "rollAngle": 0,
+        "rollFold": 0,
+        "animationTime": 0.016666666666666666
+      },
+      {
+        "name": "Charizard",
+        "bones": 104,
+        "skinnedMeshes": 6,
+        "texturedMeshes": 6,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "sleep",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "rollAngle": 0,
+        "rollFold": 0,
+        "animationTime": 0.016666666666666666
+      },
+      {
+        "name": "Blastoise",
+        "bones": 73,
+        "skinnedMeshes": 13,
+        "texturedMeshes": 13,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "sleep",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "rollAngle": 0,
+        "rollFold": 0,
+        "animationTime": 0.016666666666666666
+      },
+      {
+        "name": "Venusaur",
+        "bones": 87,
+        "skinnedMeshes": 16,
+        "texturedMeshes": 16,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "sleep",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "rollAngle": 0,
+        "rollFold": 0,
+        "animationTime": 0.016666666666666666
+      },
+      {
+        "name": "Machamp",
+        "bones": 85,
+        "skinnedMeshes": 4,
+        "texturedMeshes": 4,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "rollAngle": 0,
+        "rollFold": 0,
+        "animationTime": 0.016666666666666666
+      },
+      {
+        "name": "Gengar",
+        "bones": 44,
+        "skinnedMeshes": 4,
+        "texturedMeshes": 4,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "sleep",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "rollAngle": 0,
+        "rollFold": 0,
+        "animationTime": 0.016666666666666666
+      },
+      {
+        "name": "Eevee",
+        "bones": 57,
+        "skinnedMeshes": 5,
+        "texturedMeshes": 5,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "sleep",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "rollAngle": 0,
+        "rollFold": 0,
+        "animationTime": 0.016666666666666666
+      },
+      {
+        "name": "Squirtle",
+        "bones": 32,
+        "skinnedMeshes": 5,
+        "texturedMeshes": 5,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "sleep",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "rollAngle": 0,
+        "rollFold": 0,
+        "animationTime": 0.016666666666666666
+      },
+      {
+        "name": "Bulbasaur",
+        "bones": 56,
+        "skinnedMeshes": 6,
+        "texturedMeshes": 6,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "sleep",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "rollAngle": 0,
+        "rollFold": 0,
+        "animationTime": 0.016666666666666666
+      },
+      {
+        "name": "Charmander",
+        "bones": 51,
+        "skinnedMeshes": 4,
+        "texturedMeshes": 4,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "sleep",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "rollAngle": 0,
+        "rollFold": 0,
+        "animationTime": 0.016666666666666666
+      },
+      {
+        "name": "Alakazam",
+        "bones": 61,
+        "skinnedMeshes": 5,
+        "texturedMeshes": 5,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "rollAngle": 0,
+        "rollFold": 0,
+        "animationTime": 0.016666666666666666
+      },
+      {
+        "name": "Snorlax",
+        "bones": 34,
+        "skinnedMeshes": 1,
+        "texturedMeshes": 1,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "sleep",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "rollAngle": 0,
+        "rollFold": 0,
+        "animationTime": 0.016666666666666666
+      }
+    ],
+    "loadedModels": 12,
+    "drawCalls": 304,
+    "triangles": 562660,
+    "geometries": 230,
+    "webgl": true,
+    "cameraMode": "battle",
+    "cameraFollow": 1559,
+    "width": 983,
+    "height": 616
+  },
+  "finalState": {
+    "battle": {
+      "limit": 6,
+      "raid": false,
+      "result": null,
+      "controlled": 1654,
+      "waiting": [],
+      "units": [
+        {
+          "uid": 1654,
+          "name": "Pikachu",
+          "side": 0,
+          "state": "active",
+          "hp": 110,
+          "stamina": 100,
+          "moves": [
+            "Thunder Shock",
+            "Quick Attack",
+            "Electro Ball",
+            "Thunderbolt"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 1655,
+          "name": "Charizard",
+          "side": 0,
+          "state": "active",
+          "hp": 153,
+          "stamina": 100,
+          "moves": [
+            "Ember",
+            "Wing Attack",
+            "Flamethrower",
+            "Fire Blast"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 1656,
+          "name": "Blastoise",
+          "side": 0,
+          "state": "active",
+          "hp": 154,
+          "stamina": 100,
+          "moves": [
+            "Water Gun",
+            "Bite",
+            "Water Pulse",
+            "Hydro Pump"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 1657,
+          "name": "Venusaur",
+          "side": 0,
+          "state": "active",
+          "hp": 155,
+          "stamina": 100,
+          "moves": [
+            "Razor Leaf",
+            "Vine Whip",
+            "Giga Drain",
+            "Solar Beam"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 1658,
+          "name": "Machamp",
+          "side": 0,
+          "state": "active",
+          "hp": 165,
+          "stamina": 100,
+          "moves": [
+            "Mach Punch",
+            "Bullet Punch",
+            "Dynamic Punch",
+            "Close Combat"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 1659,
+          "name": "Gengar",
+          "side": 0,
+          "state": "active",
+          "hp": 135,
+          "stamina": 100,
+          "moves": [
+            "Hex",
+            "Sucker Punch",
+            "Sludge Bomb",
+            "Shadow Ball"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 1660,
+          "name": "Eevee",
+          "side": 1,
+          "state": "active",
+          "hp": 130,
+          "stamina": 100,
+          "moves": [
+            "Swift",
+            "Quick Attack",
+            "Shadow Ball",
+            "Double-Edge"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 1661,
+          "name": "Squirtle",
+          "side": 1,
+          "state": "active",
+          "hp": 119,
+          "stamina": 100,
+          "moves": [
+            "Water Gun",
+            "Tackle",
+            "Water Pulse",
+            "Hydro Pump"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 1662,
+          "name": "Bulbasaur",
+          "side": 1,
+          "state": "active",
+          "hp": 120,
+          "stamina": 100,
+          "moves": [
+            "Razor Leaf",
+            "Vine Whip",
+            "Seed Bomb",
+            "Giga Drain"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 1663,
+          "name": "Charmander",
+          "side": 1,
+          "state": "active",
+          "hp": 114,
+          "stamina": 100,
+          "moves": [
+            "Ember",
+            "Scratch",
+            "Flamethrower",
+            "Flame Burst"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 1664,
+          "name": "Alakazam",
+          "side": 1,
+          "state": "active",
+          "hp": 130,
+          "stamina": 100,
+          "moves": [
+            "Confusion",
+            "Psycho Cut",
+            "Psychic",
+            "Recover"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 1665,
+          "name": "Snorlax",
+          "side": 1,
+          "state": "active",
+          "hp": 235,
+          "stamina": 100,
+          "moves": [
+            "Lick",
+            "Tackle",
+            "Body Slam",
+            "Rest"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "running": true,
+    "paused": false,
+    "demo": false,
+    "time": 0,
+    "player": {
+      "name": "Pikachu",
+      "x": 434,
+      "y": 92,
+      "hp": 110,
+      "stamina": 100,
+      "cooldowns": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "moves": [
+        "Thunder Shock",
+        "Quick Attack",
+        "Electro Ball",
+        "Thunderbolt"
+      ],
+      "dx": 1,
+      "dy": 0
+    },
+    "boss": {
+      "name": "Eevee",
+      "hp": 130
+    },
+    "projectiles": 0,
+    "roster": 53,
+    "bosses": 53,
+    "pattern": null,
+    "mode": "teams",
+    "team": null
+  },
+  "war": {
+    "count": 110,
+    "rendering": {
+      "engine": "Three.js / WebGL2",
+      "models": [
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Psyduck",
+        "Seviper",
+        "Seviper",
+        "Seviper",
+        "Seviper",
+        "Seviper",
+        "Seviper",
+        "Seviper",
+        "Seviper",
+        "Seviper",
+        "Seviper"
+      ],
+      "rigs": [
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Psyduck",
+          "bones": 37,
+          "skinnedMeshes": 3,
+          "texturedMeshes": 3,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Seviper",
+          "bones": 52,
+          "skinnedMeshes": 6,
+          "texturedMeshes": 6,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "attack",
+            "happy",
+            "sleep",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Seviper",
+          "bones": 52,
+          "skinnedMeshes": 6,
+          "texturedMeshes": 6,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "attack",
+            "happy",
+            "sleep",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Seviper",
+          "bones": 52,
+          "skinnedMeshes": 6,
+          "texturedMeshes": 6,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "attack",
+            "happy",
+            "sleep",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Seviper",
+          "bones": 52,
+          "skinnedMeshes": 6,
+          "texturedMeshes": 6,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "attack",
+            "happy",
+            "sleep",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Seviper",
+          "bones": 52,
+          "skinnedMeshes": 6,
+          "texturedMeshes": 6,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "attack",
+            "happy",
+            "sleep",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Seviper",
+          "bones": 52,
+          "skinnedMeshes": 6,
+          "texturedMeshes": 6,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "attack",
+            "happy",
+            "sleep",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Seviper",
+          "bones": 52,
+          "skinnedMeshes": 6,
+          "texturedMeshes": 6,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "attack",
+            "happy",
+            "sleep",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Seviper",
+          "bones": 52,
+          "skinnedMeshes": 6,
+          "texturedMeshes": 6,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "attack",
+            "happy",
+            "sleep",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Seviper",
+          "bones": 52,
+          "skinnedMeshes": 6,
+          "texturedMeshes": 6,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "attack",
+            "happy",
+            "sleep",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        },
+        {
+          "name": "Seviper",
+          "bones": 52,
+          "skinnedMeshes": 6,
+          "texturedMeshes": 6,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "attack",
+            "happy",
+            "sleep",
+            "strike"
+          ],
+          "state": "run",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.09999999999999999
+        }
+      ],
+      "loadedModels": 8,
+      "drawCalls": 1331,
+      "triangles": 944872,
+      "geometries": 340,
+      "webgl": true,
+      "cameraMode": "battle",
+      "cameraFollow": 1654,
+      "width": 983,
+      "height": 616
+    },
+    "state": {
+      "battle": {
+        "limit": 160,
+        "raid": false,
+        "result": null,
+        "controlled": 1888,
+        "waiting": [],
+        "units": [
+          {
+            "uid": 1888,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 30,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1889,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 30,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1890,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1891,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1892,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1893,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1894,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1895,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 67,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1896,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.316666666666666,
+              9.26666666666663,
+              7.6833333333333345
+            ]
+          },
+          {
+            "uid": 1897,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 99.25000000000004,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              9.26666666666663,
+              0
+            ]
+          },
+          {
+            "uid": 1898,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 30,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1899,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 30,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1900,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 30,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1901,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1902,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1903,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1904,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1905,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1906,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 99.25000000000004,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              9.26666666666663,
+              0
+            ]
+          },
+          {
+            "uid": 1907,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 99.25000000000004,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              9.26666666666663,
+              0
+            ]
+          },
+          {
+            "uid": 1908,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 30,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1909,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 30,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1910,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 30,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1911,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 49,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.5666666666666664,
+              0.1333333333333327,
+              9.26666666666663,
+              7.500000000000002
+            ]
+          },
+          {
+            "uid": 1912,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1913,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.1333333333333327,
+              9.26666666666663,
+              7.500000000000002
+            ]
+          },
+          {
+            "uid": 1914,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1915,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.4999999999999993,
+              9.26666666666663,
+              7.866666666666667
+            ]
+          },
+          {
+            "uid": 1916,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.2999999999999993,
+              9.26666666666663,
+              7.666666666666668
+            ]
+          },
+          {
+            "uid": 1917,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.5333333333333327,
+              9.26666666666663,
+              7.9
+            ]
+          },
+          {
+            "uid": 1918,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 30,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1919,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 30,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1920,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1921,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1922,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 99.25000000000004,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              9.26666666666663,
+              0
+            ]
+          },
+          {
+            "uid": 1923,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 49,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.5666666666666664,
+              0.1333333333333327,
+              9.26666666666663,
+              7.500000000000002
+            ]
+          },
+          {
+            "uid": 1924,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1925,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 99.25000000000004,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              9.26666666666663,
+              0
+            ]
+          },
+          {
+            "uid": 1926,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.2999999999999993,
+              9.26666666666663,
+              7.666666666666668
+            ]
+          },
+          {
+            "uid": 1927,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 99.25000000000004,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              9.26666666666663,
+              0
+            ]
+          },
+          {
+            "uid": 1928,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1929,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1930,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1931,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1932,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 99.25000000000004,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              9.26666666666663,
+              0
+            ]
+          },
+          {
+            "uid": 1933,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 99.25000000000004,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              9.26666666666663,
+              0
+            ]
+          },
+          {
+            "uid": 1934,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.38333333333333264,
+              9.26666666666663,
+              7.750000000000001
+            ]
+          },
+          {
+            "uid": 1935,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1936,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.316666666666666,
+              9.26666666666663,
+              7.6833333333333345
+            ]
+          },
+          {
+            "uid": 1937,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 99.25000000000004,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              9.26666666666663,
+              0
+            ]
+          },
+          {
+            "uid": 1938,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 30,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4999999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1939,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1940,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 30,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1941,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1942,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1943,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 99.25000000000004,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              9.26666666666663,
+              0
+            ]
+          },
+          {
+            "uid": 1944,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.4333333333333326,
+              9.26666666666663,
+              7.800000000000001
+            ]
+          },
+          {
+            "uid": 1945,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1946,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.33333333333333265,
+              9.26666666666663,
+              7.700000000000001
+            ]
+          },
+          {
+            "uid": 1947,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 99.25000000000004,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              9.26666666666663,
+              0
+            ]
+          },
+          {
+            "uid": 1948,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 30,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.533333333333333,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1949,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 30,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1950,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.1333333333333327,
+              9.26666666666663,
+              7.500000000000002
+            ]
+          },
+          {
+            "uid": 1951,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 30,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1952,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1953,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 99.25000000000004,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              9.26666666666663,
+              0
+            ]
+          },
+          {
+            "uid": 1954,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 99.25000000000004,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              9.26666666666663,
+              0
+            ]
+          },
+          {
+            "uid": 1955,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58.91666666666667,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.6166666666666663,
+              9.26666666666663,
+              7.983333333333333
+            ]
+          },
+          {
+            "uid": 1956,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.366666666666666,
+              9.26666666666663,
+              7.733333333333334
+            ]
+          },
+          {
+            "uid": 1957,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.28333333333333266,
+              9.26666666666663,
+              7.650000000000001
+            ]
+          },
+          {
+            "uid": 1958,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 30,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.65,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1959,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 30,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1960,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.24999999999999933,
+              9.26666666666663,
+              7.616666666666668
+            ]
+          },
+          {
+            "uid": 1961,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 30,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1962,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1963,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 99.25000000000004,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              9.26666666666663,
+              0
+            ]
+          },
+          {
+            "uid": 1964,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 99.25000000000004,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              9.26666666666663,
+              0
+            ]
+          },
+          {
+            "uid": 1965,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.266666666666666,
+              9.26666666666663,
+              7.633333333333335
+            ]
+          },
+          {
+            "uid": 1966,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 99.25000000000004,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              9.26666666666663,
+              0
+            ]
+          },
+          {
+            "uid": 1967,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.366666666666666,
+              9.26666666666663,
+              7.733333333333334
+            ]
+          },
+          {
+            "uid": 1968,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 49,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.5666666666666664,
+              0.1333333333333327,
+              9.26666666666663,
+              7.500000000000002
+            ]
+          },
+          {
+            "uid": 1969,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 30,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1970,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.3499999999999993,
+              9.26666666666663,
+              7.716666666666668
+            ]
+          },
+          {
+            "uid": 1971,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.33333333333333265,
+              9.26666666666663,
+              7.700000000000001
+            ]
+          },
+          {
+            "uid": 1972,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1973,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 49,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.6333333333333333,
+              0.19999999999999934,
+              9.26666666666663,
+              7.566666666666668
+            ]
+          },
+          {
+            "uid": 1974,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 99.25000000000004,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              9.26666666666663,
+              0
+            ]
+          },
+          {
+            "uid": 1975,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.33333333333333265,
+              9.26666666666663,
+              7.700000000000001
+            ]
+          },
+          {
+            "uid": 1976,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 99.25000000000004,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              9.26666666666663,
+              0
+            ]
+          },
+          {
+            "uid": 1977,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.4333333333333326,
+              9.26666666666663,
+              7.800000000000001
+            ]
+          },
+          {
+            "uid": 1978,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.23333333333333267,
+              9.26666666666663,
+              7.600000000000001
+            ]
+          },
+          {
+            "uid": 1979,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1980,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.4499999999999993,
+              9.26666666666663,
+              7.816666666666667
+            ]
+          },
+          {
+            "uid": 1981,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.41666666666666596,
+              9.26666666666663,
+              7.783333333333334
+            ]
+          },
+          {
+            "uid": 1982,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 99.25000000000004,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              9.26666666666663,
+              0
+            ]
+          },
+          {
+            "uid": 1983,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0.4499999999999996,
+              0.01666666666666605,
+              0,
+              7.3833333333333355
+            ]
+          },
+          {
+            "uid": 1984,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.38333333333333264,
+              9.26666666666663,
+              7.750000000000001
+            ]
+          },
+          {
+            "uid": 1985,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 58,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0.38333333333333264,
+              9.26666666666663,
+              7.750000000000001
+            ]
+          },
+          {
+            "uid": 1986,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 99.25000000000004,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              9.26666666666663,
+              0
+            ]
+          },
+          {
+            "uid": 1987,
+            "name": "Psyduck",
+            "side": 0,
+            "state": "active",
+            "hp": 125,
+            "stamina": 99.25000000000004,
+            "moves": [
+              "Water Gun",
+              "Confusion",
+              "Disable",
+              "Hydro Pump"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              9.26666666666663,
+              0
+            ]
+          },
+          {
+            "uid": 1988,
+            "name": "Seviper",
+            "side": 1,
+            "state": "active",
+            "hp": 4.694087962962968,
+            "stamina": 55.83333333333333,
+            "moves": [
+              "Poison Tail",
+              "Bite",
+              "Coil",
+              "Venoshock"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              8.26666666666663,
+              5.3833333333333355
+            ]
+          },
+          {
+            "uid": 1989,
+            "name": "Seviper",
+            "side": 1,
+            "state": "active",
+            "hp": 64.41756944444444,
+            "stamina": 54,
+            "moves": [
+              "Poison Tail",
+              "Bite",
+              "Coil",
+              "Venoshock"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              8.26666666666663,
+              5.3833333333333355
+            ]
+          },
+          {
+            "uid": 1990,
+            "name": "Seviper",
+            "side": 1,
+            "state": "active",
+            "hp": 148,
+            "stamina": 54,
+            "moves": [
+              "Poison Tail",
+              "Bite",
+              "Coil",
+              "Venoshock"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              8.26666666666663,
+              5.3833333333333355
+            ]
+          },
+          {
+            "uid": 1991,
+            "name": "Seviper",
+            "side": 1,
+            "state": "active",
+            "hp": 148,
+            "stamina": 54,
+            "moves": [
+              "Poison Tail",
+              "Bite",
+              "Coil",
+              "Venoshock"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              8.26666666666663,
+              5.3833333333333355
+            ]
+          },
+          {
+            "uid": 1992,
+            "name": "Seviper",
+            "side": 1,
+            "state": "active",
+            "hp": 148,
+            "stamina": 83.83333333333334,
+            "moves": [
+              "Poison Tail",
+              "Bite",
+              "Coil",
+              "Venoshock"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              8.26666666666663,
+              5.3833333333333355
+            ]
+          },
+          {
+            "uid": 1993,
+            "name": "Seviper",
+            "side": 1,
+            "state": "active",
+            "hp": 99.85503703703705,
+            "stamina": 55.83333333333333,
+            "moves": [
+              "Poison Tail",
+              "Bite",
+              "Coil",
+              "Venoshock"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              8.26666666666663,
+              5.3833333333333355
+            ]
+          },
+          {
+            "uid": 1994,
+            "name": "Seviper",
+            "side": 1,
+            "state": "active",
+            "hp": 124.84296296296297,
+            "stamina": 54,
+            "moves": [
+              "Poison Tail",
+              "Bite",
+              "Coil",
+              "Venoshock"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              8.26666666666663,
+              5.3833333333333355
+            ]
+          },
+          {
+            "uid": 1995,
+            "name": "Seviper",
+            "side": 1,
+            "state": "active",
+            "hp": 148,
+            "stamina": 54,
+            "moves": [
+              "Poison Tail",
+              "Bite",
+              "Coil",
+              "Venoshock"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              8.26666666666663,
+              5.3833333333333355
+            ]
+          },
+          {
+            "uid": 1996,
+            "name": "Seviper",
+            "side": 1,
+            "state": "active",
+            "hp": 148,
+            "stamina": 54,
+            "moves": [
+              "Poison Tail",
+              "Bite",
+              "Coil",
+              "Venoshock"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              8.26666666666663,
+              5.3833333333333355
+            ]
+          },
+          {
+            "uid": 1997,
+            "name": "Seviper",
+            "side": 1,
+            "state": "active",
+            "hp": 148,
+            "stamina": 83.83333333333334,
+            "moves": [
+              "Poison Tail",
+              "Bite",
+              "Coil",
+              "Venoshock"
+            ],
+            "cooldowns": [
+              0,
+              0,
+              8.26666666666663,
+              5.3833333333333355
+            ]
+          }
+        ]
+      },
+      "running": true,
+      "paused": true,
+      "demo": true,
+      "time": 0.7500000000000007,
+      "player": {
+        "name": "Psyduck",
+        "x": 497.9009466555503,
+        "y": -94.18081386630064,
+        "hp": 125,
+        "stamina": 30,
+        "cooldowns": [
+          0.4499999999999996,
+          0.01666666666666605,
+          0,
+          7.3833333333333355
+        ],
+        "moves": [
+          "Water Gun",
+          "Confusion",
+          "Disable",
+          "Hydro Pump"
+        ],
+        "dx": 0.5381592395983468,
+        "dy": 0.8428431840116696
+      },
+      "boss": {
+        "name": "Seviper",
+        "hp": 4.694087962962968
+      },
+      "projectiles": 191,
+      "roster": 53,
+      "bosses": 53,
+      "pattern": null,
+      "mode": "war",
+      "team": null
+    }
+  },
+  "warSize": {
+    "smallHeight": 16,
+    "smallVisual": 24,
+    "giantHeight": 260,
+    "giantVisual": 260,
+    "weakMarker": true,
+    "rendering": {
+      "engine": "Three.js / WebGL2",
+      "models": [
+        "Pikachu",
+        "Gyarados"
+      ],
+      "rigs": [
+        {
+          "name": "Pikachu",
+          "bones": 54,
+          "skinnedMeshes": 7,
+          "texturedMeshes": 7,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "idle",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.016666666666666666
+        },
+        {
+          "name": "Gyarados",
+          "bones": 48,
+          "skinnedMeshes": 5,
+          "texturedMeshes": 5,
+          "clips": [
+            "attack",
+            "happy",
+            "idle",
+            "run",
+            "sleep",
+            "walk",
+            "strike"
+          ],
+          "state": "idle",
+          "rollAngle": 0,
+          "rollFold": 0,
+          "animationTime": 0.016666666666666666
+        }
+      ],
+      "loadedModels": 8,
+      "drawCalls": 94,
+      "triangles": 29534,
+      "geometries": 225,
+      "webgl": true,
+      "cameraMode": "drone",
+      "cameraFollow": 1654,
+      "width": 983,
+      "height": 616
+    }
+  }
+}

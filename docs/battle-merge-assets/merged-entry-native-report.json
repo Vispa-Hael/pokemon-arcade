@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "mode": "war",
+  "running": false,
+  "units": 110,
+  "models": 110,
+  "roster": 53,
+  "query": "?mode=war"
+}

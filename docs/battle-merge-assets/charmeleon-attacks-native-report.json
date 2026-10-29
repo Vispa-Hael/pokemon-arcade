@@ -1,0 +1,56 @@
+{
+  "volley": {
+    "kit": [
+      "Ember",
+      "Metal Claw",
+      "Flame Burst",
+      "Fire Blast"
+    ],
+    "stamina": 76,
+    "orbs": 5,
+    "pending": 0,
+    "finite": true
+  },
+  "auto": {
+    "hits": 56,
+    "names": [
+      "Ember",
+      "Fire Blast",
+      "Metal Claw",
+      "Flame Burst",
+      null
+    ],
+    "earnedBursts": 3,
+    "finite": true
+  },
+  "boss": {
+    "hits": 27,
+    "names": [
+      "Ember",
+      "Metal Claw",
+      "Flame Burst",
+      null,
+      "Fire Blast"
+    ],
+    "history": [
+      "ember",
+      "metal-claw",
+      "metal-claw",
+      "flame-burst",
+      "fire-blast",
+      "ember",
+      "metal-claw",
+      "metal-claw",
+      "flame-burst",
+      "fire-blast",
+      "ember",
+      "metal-claw",
+      "metal-claw",
+      "flame-burst",
+      "fire-blast",
+      "ember"
+    ],
+    "earnedBursts": 3,
+    "finite": true
+  }
+}

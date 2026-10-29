@@ -1,0 +1,26 @@
+{
+  "opening": {
+    "flames": 4,
+    "damage": 2.5283999999999764,
+    "burn": 1,
+    "stamina": 68,
+    "patches": 1,
+    "views": 1,
+    "remaining": 0.8500000000000004
+  },
+  "recovery": {
+    "frozen": true,
+    "disposed": {
+      "instances": 1,
+      "geometry": 1,
+      "material": 1
+    },
+    "patches": 0,
+    "views": 0
+  },
+  "chain": {
+    "ember": true,
+    "burningScratch": true,
+    "hits": 43
+  }
+}

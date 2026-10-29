@@ -2,6 +2,8 @@
 
 A local, independent arcade. Tracker is outside this project and has no runtime, data, or build dependency here.
 
+**Play and share:** [Pokémon Arcade](https://vispa-hael.github.io/pokemon-arcade/). No installation or account is needed. Progress stays in each browser. The library contains Mystery, Jungle Caravan, Capsule Monsters, Chess, Skate, Tank, Starting XI and Arena; War is available inside Arena. Arena/War are playable prototypes and require WebGL 2. Desktop keyboard and mouse are recommended for testing action games; physical phone compatibility is not certified.
+
 ## Start locally
 
 **Easiest on Windows:** double-click `Play Pokemon Arcade.cmd` in this folder. It opens the arcade and starts or reuses its local server. Use `Stop Pokemon Arcade.cmd` to stop a server created by that launcher. No terminal commands are needed. Node.js and dependencies must be installed (they are already present on this machine). A manually started dev server is stopped with Ctrl+C in its own terminal.
@@ -12,6 +14,8 @@ Node.js 22.18+ (tested on 24.19). From PowerShell:
 ```powershell
 cd 'F:\Pokemon Arcade'
 npm ci
+npm run install:games
+npm run build:games
 npm run dev
 ```
 
@@ -22,20 +26,24 @@ npm run build
 npm run preview
 ```
 
-Stop the dev server before preview: both use port 4173. Keep the same host and port to retain browser saves. `dist/` alone supports the hub and demo on a static host, but the original games require the local Vite adapter in dev/preview mode. No external deployment is configured.
+Stop the dev server before preview: both use port 4173. Keep the same host and port to retain browser saves. `npm run build` builds all games and creates a self-contained static `dist/`, including the iframe games. The GitHub Pages workflow uses the same build.
 
 ## Game folders
 
-The read-only adapter expects sibling folders:
+Eight current Arcade games and the retained War route identity have their source inside this repository:
 
-- `F:\Pokemon Chess`: index.html, game.js, styles, play modes, worker and rendering bundles, assets.
-- `F:\Pokemon Arena`: index.html, game.js, style.css, assets/arena3d.bundle.js.
+- `games/chess`: complete Chess project, engine, models and tests.
+- `games/arena`: unified trainer/raid/War battle runtime, renderer, local models, desktop packaging and tests; shared battle modules are in `games/battle-shared`.
+- `games/pokemon-skate`: complete Skate project, assets, dependencies and tests.
+- `games/pokemon-war`: retained original source/reference tests; the public War entry opens Arena army mode and no longer ships a separate engine/model set.
+- `games/pokemon-tank`, `games/starting-eleven`: independent browser games, registered and packaged with the hub. Starting XI uses eleven single-pick rounds, position-aware scouting and soccer scoring in new drafts.
+- `src/games/guess`, `src/games/jungle-caravan`, `src/games/pocket-capsule-monsters`: existing inline game source.
 
-Paths resolve relative to this project. No source files are copied or changed. Missing game files show an unavailable state. Arena needs a desktop keyboard and WebGL 2; Chess prefers WebGL and offers its existing artwork fallback. The arcade keeps navigation outside each iframe. Launching a game preserves its original mechanics. Returning to the library unloads it. Legacy games manage their own settings and do not export arcade scores/saves.
+The iframe metadata/launch adapters remain in `src/games`. Development serves the canonical projects; production builds them rather than using old snapshots. Each external game retains its own package manifest, locked dependencies and standalone commands. No game-to-game imports or save migration are introduced. Arena supports manual/automatic trainer battles, raids and army scenarios with WebGL 2; Chess retains its artwork fallback. See [folder migration and compatibility details](docs/GAME-FOLDERS.md).
 
 ## Extend the arcade
 
-Add `src/games/<id>/index.ts`, exporting a default `GameModule` from `src/shared/game.ts`. The Vite glob discovers it automatically; use route `/games/<id>`. Provide metadata and a `mount(host, context)` entry point, returning cleanup for listeners, timers or renderers. Avoid game-to-game imports. The host injects `CharacterDatabase` and `PlayerServices`. Settings, saves and score recording are optional services; `saveVersion` documents the game's state version. Every game validates its own restored state.
+Add `src/games/<id>/metadata.ts`, exporting default `GameDetails`, and `index.ts`, exporting a default `GameModule` from `src/shared/game.ts`. Metadata is discovered eagerly; the playable entry is imported only when its route opens. Share the metadata object with the playable module rather than duplicating it. Use route `/games/<id>` and provide `mount(host, context)`, returning cleanup for listeners, timers or renderers. Keep metadata DOM-free and avoid importing renderers or gameplay UI from it. Avoid game-to-game imports; route aliases share a canonical launcher in `src/shared`. An optional direct `aliasOf` registration preserves an old route while hiding its duplicate library card; missing targets and alias chains are rejected. The host injects `CharacterDatabase` and `PlayerServices`. Settings, saves and score recording are optional services; `saveVersion` documents the game's state version. Every game validates its own restored state. `npm run test:startup` checks the initial production dependency sizes after a build.
 
 Request only the fields needed:
 
@@ -92,12 +100,12 @@ The new portraits occupy about 132 MB. Catalog/trivia are bundled locally, with 
 
 ## Pokémon Skate
 
-Open `http://127.0.0.1:4173/#/games/pokemon-skate` or choose Pokémon Skate in the library. Pokémon Skate is a separate project in `F:\Pokemon Skate`, with its own source, assets, tests, npm dependencies and build. The arcade contains only its metadata/iframe launcher, like Chess and Arena. Build it with `npm run build` in that folder; the arcade reads its `dist` folder. Run it independently with `npm run dev` at `http://127.0.0.1:4176/`. Fully 3D Free Skate and timed Skate Run require WebGL 2. Easy Flow is on by default: hold W + J for continuous riding/tricks, with automatic nearby rail catches and assisted landings. See [Skate guide and build gates](docs/POKEMON_SKATE.md) for controls, architecture, verification and current presentation limitations.
+Open `http://127.0.0.1:4173/#/games/pokemon-skate` or choose Pokémon Skate in the library. Pokémon Skate is an independent project in `games/pokemon-skate`, with its own source, assets, tests, npm dependencies and build. The arcade contains only its metadata/iframe launcher, like Chess and Arena. Build it with `npm run build` in that folder; the arcade reads its `dist` folder. Run it independently with `npm run dev` at `http://127.0.0.1:4176/`. Fully 3D Free Skate and timed Skate Run require WebGL 2. Easy Flow is on by default: hold W + J for continuous riding/tricks, with automatic nearby rail catches and assisted landings. See [Skate guide and build gates](docs/POKEMON_SKATE.md) for controls, architecture, verification and current presentation limitations.
 
 
 ## Hub features
 
-The hub now includes six actual gameplay preview cards, a featured game, search/category/input filters, validated Continue cards, a trainer dashboard and achievements, focus/fullscreen controls, and a Daily Pokémon Mystery with separate saves and daily win streaks. Daily challenges reset on the Mountain Time date, independently of free play. All records stay local. See [hub upgrade notes](docs/HUB_UPGRADE.md) for behavior, commands and verification limits.
+The hub now includes eight current gameplay preview cards, a featured game, search/category/input filters, validated Continue cards, a trainer dashboard and achievements, focus/fullscreen controls, and a Daily Pokémon Mystery with separate saves and daily win streaks. Daily challenges reset on the Mountain Time date, independently of free play. All records stay local. See [hub upgrade notes](docs/HUB_UPGRADE.md) for behavior, commands and verification limits.
 
 ## Share through GitHub Pages
 
@@ -108,3 +116,17 @@ The build now includes browser-only Chess/Arena snapshots and supports repositor
 ## Shared game registry
 
 Game entries declare stable identity, routes and launch/data/save ownership capabilities. The metadata registry validates entries without launching games or accessing storage. See [registry audit and data-service recommendation](docs/GAME-REGISTRY.md).
+
+## Platform foundation
+
+The hub provides version-1 device, profile, Pokémon data, scoped save, lifecycle, navigation and local analytics adapters while retaining existing game integrations and storage. See [platform integration guide and migration sequence](docs/PLATFORM-FOUNDATION.md). The gallery supports desktop, tablet and mobile; individual games retain their existing device requirements.
+
+Mobile integration APIs (input, viewport and the shared authorized iframe bridge) are documented in [Mobile game integration](docs/MOBILE-GAME-INTEGRATION.md). These are opt-in contracts; individual games require separate adoption and device testing.
+
+
+
+## Unified battles (Arena 0.12.0)
+
+Choose Pokemon Arena for trainer teams, boss raids or War armies. The old `#/games/pokemon-war` bookmark opens its army mode with canonical Arena platform services. There is one battle card, listed under Action and Strategy. Direct `/legacy/pokemon-war/index.html` links also open the shared runtime. Existing activity and unrelated saves are retained.
+
+The original War source remains available for comparison and `npm run build:war`, but root production builds no longer publish that separate engine or its duplicate 50-model collection. Current package verification measures approximately 468 MiB. Individual species refinement and the full battle goal remain active; see [battle merge evidence](docs/BATTLE-MERGE.md). The older portable Windows executable is not updated by the browser build.

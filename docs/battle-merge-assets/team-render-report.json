@@ -1,0 +1,1147 @@
+{
+  "ok": true,
+  "sample": {
+    "battle": {
+      "limit": 1,
+      "raid": true,
+      "result": null,
+      "controlled": 11,
+      "waiting": [],
+      "units": [
+        {
+          "uid": 11,
+          "name": "Pikachu",
+          "side": 0,
+          "state": "active",
+          "hp": 93.62514285714286,
+          "stamina": 23.333333333333343,
+          "moves": [
+            "Thunder Shock",
+            "Quick Attack",
+            "Electro Ball",
+            "Thunderbolt"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 12,
+          "name": "Golem",
+          "side": 1,
+          "state": "active",
+          "hp": 408.3000000000004,
+          "stamina": 100,
+          "moves": [
+            "Boss Rock Shot",
+            "Boss Rock Strike",
+            "Boss Rock Burst",
+            "Boss Rock Wave"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "running": true,
+    "paused": false,
+    "demo": true,
+    "time": 59.91666666666455,
+    "player": {
+      "name": "Pikachu",
+      "x": 1302.0258333531892,
+      "y": 268.42060732507383,
+      "hp": 93.62514285714286,
+      "stamina": 23.333333333333343,
+      "cooldowns": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "moves": [
+        "Thunder Shock",
+        "Quick Attack",
+        "Electro Ball",
+        "Thunderbolt"
+      ],
+      "dx": -0.8197851453869871,
+      "dy": 0.5726712105587606
+    },
+    "boss": {
+      "name": "Golem",
+      "hp": 408.3000000000004
+    },
+    "projectiles": 19,
+    "roster": 12,
+    "bosses": 32,
+    "pattern": "ring",
+    "mode": "boss",
+    "team": null
+  },
+  "validatedBosses": [
+    "Pikachu",
+    "Charmander",
+    "Squirtle",
+    "Bulbasaur",
+    "Gengar",
+    "Alakazam",
+    "Machamp",
+    "Eevee",
+    "Snorlax",
+    "Charizard",
+    "Blastoise",
+    "Venusaur",
+    "Arcanine",
+    "Ninetales",
+    "Rapidash",
+    "Jolteon",
+    "Raichu",
+    "Electabuzz",
+    "Vaporeon",
+    "Gyarados",
+    "Lapras",
+    "Cloyster",
+    "Scyther",
+    "Pinsir",
+    "Golem",
+    "Rhydon",
+    "Nidoking",
+    "Nidoqueen",
+    "Dragonite",
+    "Aerodactyl",
+    "Mewtwo",
+    "Articuno"
+  ],
+  "venues": [
+    "woodland",
+    "stadium",
+    "lava",
+    "water"
+  ],
+  "simultaneous": [
+    {
+      "slots": 1,
+      "models": 2,
+      "rendering": {
+        "engine": "Three.js / WebGL2",
+        "models": [
+          "Pikachu",
+          "Eevee"
+        ],
+        "rigs": [
+          {
+            "name": "Pikachu",
+            "bones": 54,
+            "skinnedMeshes": 7,
+            "texturedMeshes": 7,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "animationTime": 2.0166666666666644
+          },
+          {
+            "name": "Eevee",
+            "bones": 57,
+            "skinnedMeshes": 5,
+            "texturedMeshes": 5,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "animationTime": 2.0166666666666644
+          }
+        ],
+        "loadedModels": 12,
+        "drawCalls": 173,
+        "triangles": 453284,
+        "geometries": 199,
+        "webgl": true,
+        "width": 983,
+        "height": 616
+      }
+    },
+    {
+      "slots": 2,
+      "models": 4,
+      "rendering": {
+        "engine": "Three.js / WebGL2",
+        "models": [
+          "Pikachu",
+          "Charizard",
+          "Eevee",
+          "Squirtle"
+        ],
+        "rigs": [
+          {
+            "name": "Pikachu",
+            "bones": 54,
+            "skinnedMeshes": 7,
+            "texturedMeshes": 7,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "animationTime": 1.7666666666666653
+          },
+          {
+            "name": "Charizard",
+            "bones": 104,
+            "skinnedMeshes": 6,
+            "texturedMeshes": 6,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "animationTime": 1.7666666666666653
+          },
+          {
+            "name": "Eevee",
+            "bones": 57,
+            "skinnedMeshes": 5,
+            "texturedMeshes": 5,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "animationTime": 1.7666666666666653
+          },
+          {
+            "name": "Squirtle",
+            "bones": 32,
+            "skinnedMeshes": 5,
+            "texturedMeshes": 5,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "animationTime": 1.7666666666666653
+          }
+        ],
+        "loadedModels": 12,
+        "drawCalls": 417,
+        "triangles": 627700,
+        "geometries": 264,
+        "webgl": true,
+        "width": 983,
+        "height": 616
+      }
+    },
+    {
+      "slots": 3,
+      "models": 6,
+      "rendering": {
+        "engine": "Three.js / WebGL2",
+        "models": [
+          "Pikachu",
+          "Charizard",
+          "Blastoise",
+          "Eevee",
+          "Squirtle",
+          "Bulbasaur"
+        ],
+        "rigs": [
+          {
+            "name": "Pikachu",
+            "bones": 54,
+            "skinnedMeshes": 7,
+            "texturedMeshes": 7,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "animationTime": 1.9333333333333313
+          },
+          {
+            "name": "Charizard",
+            "bones": 104,
+            "skinnedMeshes": 6,
+            "texturedMeshes": 6,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "animationTime": 1.9333333333333313
+          },
+          {
+            "name": "Blastoise",
+            "bones": 73,
+            "skinnedMeshes": 13,
+            "texturedMeshes": 13,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "animationTime": 1.9333333333333313
+          },
+          {
+            "name": "Eevee",
+            "bones": 57,
+            "skinnedMeshes": 5,
+            "texturedMeshes": 5,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "animationTime": 1.9333333333333313
+          },
+          {
+            "name": "Squirtle",
+            "bones": 32,
+            "skinnedMeshes": 5,
+            "texturedMeshes": 5,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "animationTime": 1.9333333333333313
+          },
+          {
+            "name": "Bulbasaur",
+            "bones": 56,
+            "skinnedMeshes": 6,
+            "texturedMeshes": 6,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "animationTime": 1.9333333333333313
+          }
+        ],
+        "loadedModels": 12,
+        "drawCalls": 521,
+        "triangles": 702968,
+        "geometries": 280,
+        "webgl": true,
+        "width": 983,
+        "height": 616
+      }
+    },
+    {
+      "slots": 6,
+      "models": 12,
+      "rendering": {
+        "engine": "Three.js / WebGL2",
+        "models": [
+          "Pikachu",
+          "Charizard",
+          "Blastoise",
+          "Venusaur",
+          "Machamp",
+          "Gengar",
+          "Eevee",
+          "Squirtle",
+          "Bulbasaur",
+          "Charmander",
+          "Alakazam",
+          "Snorlax"
+        ],
+        "rigs": [
+          {
+            "name": "Pikachu",
+            "bones": 54,
+            "skinnedMeshes": 7,
+            "texturedMeshes": 7,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "animationTime": 1.7666666666666653
+          },
+          {
+            "name": "Charizard",
+            "bones": 104,
+            "skinnedMeshes": 6,
+            "texturedMeshes": 6,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "animationTime": 1.7666666666666653
+          },
+          {
+            "name": "Blastoise",
+            "bones": 73,
+            "skinnedMeshes": 13,
+            "texturedMeshes": 13,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "animationTime": 1.7666666666666653
+          },
+          {
+            "name": "Venusaur",
+            "bones": 87,
+            "skinnedMeshes": 16,
+            "texturedMeshes": 16,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "walk",
+            "animationTime": 1.7666666666666653
+          },
+          {
+            "name": "Machamp",
+            "bones": 85,
+            "skinnedMeshes": 4,
+            "texturedMeshes": 4,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "animationTime": 1.7666666666666653
+          },
+          {
+            "name": "Gengar",
+            "bones": 44,
+            "skinnedMeshes": 4,
+            "texturedMeshes": 4,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "animationTime": 1.7666666666666653
+          },
+          {
+            "name": "Eevee",
+            "bones": 57,
+            "skinnedMeshes": 5,
+            "texturedMeshes": 5,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "animationTime": 1.7666666666666653
+          },
+          {
+            "name": "Squirtle",
+            "bones": 32,
+            "skinnedMeshes": 5,
+            "texturedMeshes": 5,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "animationTime": 1.7666666666666653
+          },
+          {
+            "name": "Bulbasaur",
+            "bones": 56,
+            "skinnedMeshes": 6,
+            "texturedMeshes": 6,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "animationTime": 1.7666666666666653
+          },
+          {
+            "name": "Charmander",
+            "bones": 51,
+            "skinnedMeshes": 4,
+            "texturedMeshes": 4,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "animationTime": 1.7666666666666653
+          },
+          {
+            "name": "Alakazam",
+            "bones": 61,
+            "skinnedMeshes": 5,
+            "texturedMeshes": 5,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "animationTime": 1.7666666666666653
+          },
+          {
+            "name": "Snorlax",
+            "bones": 34,
+            "skinnedMeshes": 1,
+            "texturedMeshes": 1,
+            "clips": [
+              "attack",
+              "happy",
+              "idle",
+              "run",
+              "sleep",
+              "walk",
+              "strike"
+            ],
+            "state": "run",
+            "animationTime": 1.7666666666666653
+          }
+        ],
+        "loadedModels": 12,
+        "drawCalls": 851,
+        "triangles": 919616,
+        "geometries": 435,
+        "webgl": true,
+        "width": 983,
+        "height": 616
+      }
+    }
+  ],
+  "rendering": {
+    "engine": "Three.js / WebGL2",
+    "models": [
+      "Pikachu",
+      "Charizard",
+      "Blastoise",
+      "Venusaur",
+      "Machamp",
+      "Gengar",
+      "Eevee",
+      "Squirtle",
+      "Bulbasaur",
+      "Charmander",
+      "Alakazam",
+      "Snorlax"
+    ],
+    "rigs": [
+      {
+        "name": "Pikachu",
+        "bones": 54,
+        "skinnedMeshes": 7,
+        "texturedMeshes": 7,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "sleep",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "animationTime": 0.016666666666666666
+      },
+      {
+        "name": "Charizard",
+        "bones": 104,
+        "skinnedMeshes": 6,
+        "texturedMeshes": 6,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "sleep",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "animationTime": 0.016666666666666666
+      },
+      {
+        "name": "Blastoise",
+        "bones": 73,
+        "skinnedMeshes": 13,
+        "texturedMeshes": 13,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "sleep",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "animationTime": 0.016666666666666666
+      },
+      {
+        "name": "Venusaur",
+        "bones": 87,
+        "skinnedMeshes": 16,
+        "texturedMeshes": 16,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "sleep",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "animationTime": 0.016666666666666666
+      },
+      {
+        "name": "Machamp",
+        "bones": 85,
+        "skinnedMeshes": 4,
+        "texturedMeshes": 4,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "animationTime": 0.016666666666666666
+      },
+      {
+        "name": "Gengar",
+        "bones": 44,
+        "skinnedMeshes": 4,
+        "texturedMeshes": 4,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "sleep",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "animationTime": 0.016666666666666666
+      },
+      {
+        "name": "Eevee",
+        "bones": 57,
+        "skinnedMeshes": 5,
+        "texturedMeshes": 5,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "sleep",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "animationTime": 0.016666666666666666
+      },
+      {
+        "name": "Squirtle",
+        "bones": 32,
+        "skinnedMeshes": 5,
+        "texturedMeshes": 5,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "sleep",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "animationTime": 0.016666666666666666
+      },
+      {
+        "name": "Bulbasaur",
+        "bones": 56,
+        "skinnedMeshes": 6,
+        "texturedMeshes": 6,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "sleep",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "animationTime": 0.016666666666666666
+      },
+      {
+        "name": "Charmander",
+        "bones": 51,
+        "skinnedMeshes": 4,
+        "texturedMeshes": 4,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "sleep",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "animationTime": 0.016666666666666666
+      },
+      {
+        "name": "Alakazam",
+        "bones": 61,
+        "skinnedMeshes": 5,
+        "texturedMeshes": 5,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "animationTime": 0.016666666666666666
+      },
+      {
+        "name": "Snorlax",
+        "bones": 34,
+        "skinnedMeshes": 1,
+        "texturedMeshes": 1,
+        "clips": [
+          "attack",
+          "happy",
+          "idle",
+          "run",
+          "sleep",
+          "walk",
+          "strike"
+        ],
+        "state": "idle",
+        "animationTime": 0.016666666666666666
+      }
+    ],
+    "loadedModels": 12,
+    "drawCalls": 304,
+    "triangles": 562660,
+    "geometries": 232,
+    "webgl": true,
+    "width": 983,
+    "height": 616
+  },
+  "finalState": {
+    "battle": {
+      "limit": 6,
+      "raid": false,
+      "result": null,
+      "controlled": 614,
+      "waiting": [],
+      "units": [
+        {
+          "uid": 614,
+          "name": "Pikachu",
+          "side": 0,
+          "state": "active",
+          "hp": 110,
+          "stamina": 100,
+          "moves": [
+            "Thunder Shock",
+            "Quick Attack",
+            "Electro Ball",
+            "Thunderbolt"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 615,
+          "name": "Charizard",
+          "side": 0,
+          "state": "active",
+          "hp": 153,
+          "stamina": 100,
+          "moves": [
+            "Ember",
+            "Wing Attack",
+            "Flamethrower",
+            "Fire Blast"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 616,
+          "name": "Blastoise",
+          "side": 0,
+          "state": "active",
+          "hp": 154,
+          "stamina": 100,
+          "moves": [
+            "Water Gun",
+            "Bite",
+            "Water Pulse",
+            "Hydro Pump"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 617,
+          "name": "Venusaur",
+          "side": 0,
+          "state": "active",
+          "hp": 155,
+          "stamina": 100,
+          "moves": [
+            "Razor Leaf",
+            "Vine Whip",
+            "Giga Drain",
+            "Solar Beam"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 618,
+          "name": "Machamp",
+          "side": 0,
+          "state": "active",
+          "hp": 165,
+          "stamina": 100,
+          "moves": [
+            "Mach Punch",
+            "Bullet Punch",
+            "Dynamic Punch",
+            "Close Combat"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 619,
+          "name": "Gengar",
+          "side": 0,
+          "state": "active",
+          "hp": 135,
+          "stamina": 100,
+          "moves": [
+            "Hex",
+            "Sucker Punch",
+            "Sludge Bomb",
+            "Shadow Ball"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 620,
+          "name": "Eevee",
+          "side": 1,
+          "state": "active",
+          "hp": 130,
+          "stamina": 100,
+          "moves": [
+            "Swift",
+            "Quick Attack",
+            "Shadow Ball",
+            "Double-Edge"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 621,
+          "name": "Squirtle",
+          "side": 1,
+          "state": "active",
+          "hp": 119,
+          "stamina": 100,
+          "moves": [
+            "Water Gun",
+            "Tackle",
+            "Water Pulse",
+            "Hydro Pump"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 622,
+          "name": "Bulbasaur",
+          "side": 1,
+          "state": "active",
+          "hp": 120,
+          "stamina": 100,
+          "moves": [
+            "Razor Leaf",
+            "Vine Whip",
+            "Seed Bomb",
+            "Giga Drain"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 623,
+          "name": "Charmander",
+          "side": 1,
+          "state": "active",
+          "hp": 114,
+          "stamina": 100,
+          "moves": [
+            "Ember",
+            "Scratch",
+            "Flamethrower",
+            "Flame Burst"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 624,
+          "name": "Alakazam",
+          "side": 1,
+          "state": "active",
+          "hp": 130,
+          "stamina": 100,
+          "moves": [
+            "Confusion",
+            "Psycho Cut",
+            "Psychic",
+            "Recover"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "uid": 625,
+          "name": "Snorlax",
+          "side": 1,
+          "state": "active",
+          "hp": 235,
+          "stamina": 100,
+          "moves": [
+            "Lick",
+            "Tackle",
+            "Body Slam",
+            "Rest"
+          ],
+          "cooldowns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "running": true,
+    "paused": false,
+    "demo": false,
+    "time": 0,
+    "player": {
+      "name": "Pikachu",
+      "x": 200,
+      "y": 190,
+      "hp": 110,
+      "stamina": 100,
+      "cooldowns": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "moves": [
+        "Thunder Shock",
+        "Quick Attack",
+        "Electro Ball",
+        "Thunderbolt"
+      ],
+      "dx": 1,
+      "dy": 0
+    },
+    "boss": {
+      "name": "Eevee",
+      "hp": 130
+    },
+    "projectiles": 0,
+    "roster": 12,
+    "bosses": 32,
+    "pattern": null,
+    "mode": "teams",
+    "team": null
+  }
+}

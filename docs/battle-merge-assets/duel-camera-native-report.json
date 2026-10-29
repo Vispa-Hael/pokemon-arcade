@@ -1,0 +1,31 @@
+{
+  "fight": {
+    "mode": "duel",
+    "selector": "duel",
+    "zoomLocked": true,
+    "phases": [
+      "windup",
+      "impact",
+      "exchange"
+    ],
+    "moments": 10,
+    "heavy": true,
+    "bounds": 17280,
+    "maxX": 0.5161547601866145,
+    "maxY": 0.7551324017951632,
+    "frozen": true,
+    "finite": true,
+    "changed": 120
+  },
+  "shot": {
+    "found": true,
+    "phase": "windup",
+    "move": "Hyper Beam"
+  },
+  "access": {
+    "stable": true,
+    "phase": "overview",
+    "unchanged": true,
+    "reset": "windup"
+  }
+}

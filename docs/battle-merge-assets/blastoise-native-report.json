@@ -1,0 +1,27 @@
+{
+  "pivot": {
+    "stamina": 72,
+    "inv": 0,
+    "arc": 1,
+    "arcAlignment": 1.0000000000000002,
+    "shellAlignment": 1,
+    "independent": true,
+    "frozen": true,
+    "bar": "100%"
+  },
+  "defense": {
+    "guarded": 2.4168960000000084,
+    "raw": 6.04224,
+    "ratio": 0.4000000000000014,
+    "flinch": 0,
+    "arcs": 0,
+    "disposed": true,
+    "motion": null,
+    "drop": 0
+  },
+  "chain": {
+    "pulse": true,
+    "pump": 3,
+    "hits": 30
+  }
+}

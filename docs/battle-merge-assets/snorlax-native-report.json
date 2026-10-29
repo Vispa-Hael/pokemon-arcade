@@ -1,0 +1,28 @@
+{
+  "sway": {
+    "kind": "belly-sway",
+    "elapsed": 0.24999999999999997,
+    "paused": true,
+    "damage": 9.340061538461539,
+    "hpBefore": 235,
+    "hpAfter": 225.65993846153847,
+    "stamina": 78,
+    "inv": 0,
+    "lean": 0.41923373277379333,
+    "drop": -0.14411159564099146,
+    "stun": 0
+  },
+  "recovery": {
+    "motion": null,
+    "lean": 3.159998504391447e-9,
+    "drop": 0,
+    "stamina": 100
+  },
+  "chain": {
+    "lick": true,
+    "slam": true,
+    "healed": true,
+    "hp": 164.5,
+    "hits": 34
+  }
+}

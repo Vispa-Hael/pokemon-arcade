@@ -1,0 +1,59 @@
+{
+  "gesture": {
+    "marksBefore": 2,
+    "marksAfter": 0,
+    "noDisableDamage": true,
+    "disabled": true,
+    "stun": 0.1166666666666667,
+    "fold": 0.9999991684712809,
+    "bones": 4,
+    "handDistanceBefore": 1.4370961115013996,
+    "handDistanceAfter": 0.6148171080368134,
+    "finite": true,
+    "independent": true,
+    "frozen": true,
+    "stamina": 82
+  },
+  "recovery": {
+    "pose": 0,
+    "fold": 0,
+    "state": "idle",
+    "residual": 0.0003568876229577517
+  },
+  "chain": {
+    "confusion": true,
+    "earned": 3,
+    "pump": true,
+    "hits": 53
+  },
+  "boss": {
+    "water": true,
+    "confusion": true,
+    "earned": true,
+    "pump": true,
+    "history": [
+      "water-gun",
+      "confusion",
+      "confusion",
+      "disable",
+      "hydro-pump",
+      "water-gun",
+      "confusion",
+      "confusion",
+      "disable",
+      "hydro-pump",
+      "water-gun",
+      "confusion",
+      "confusion",
+      "disable",
+      "hydro-pump",
+      "water-gun"
+    ]
+  },
+  "army": {
+    "units": 110,
+    "initialModels": 110,
+    "models": 104,
+    "finite": true
+  }
+}

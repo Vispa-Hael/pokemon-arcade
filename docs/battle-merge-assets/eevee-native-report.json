@@ -1,0 +1,31 @@
+{
+  "planted": {
+    "firstHop": 0.052353199352011964,
+    "x": 450,
+    "y": 370,
+    "inv": 0,
+    "pose": 0,
+    "stamina": 66,
+    "frozen": true
+  },
+  "second": {
+    "inv": 0.07666666666666669,
+    "protectedHit": true,
+    "hop": 0.06391778374091964,
+    "dx": 0,
+    "dy": -1
+  },
+  "landing": {
+    "x": 450,
+    "y": 305,
+    "motion": null,
+    "inv": 0,
+    "stamina": 66
+  },
+  "chain": {
+    "quick": true,
+    "earnedDouble": true,
+    "hits": 61,
+    "hp": 103.54000000000002
+  }
+}

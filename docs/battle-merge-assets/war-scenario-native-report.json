@@ -1,0 +1,33 @@
+{
+  "filename": "Psyduck-lane-ambush.json",
+  "result": {
+    "exact": true,
+    "models": 110,
+    "groups": 2,
+    "rejected": true,
+    "role": "Support",
+    "strategy": "protect",
+    "kit": [
+      "Disable",
+      "Water Gun",
+      "Confusion",
+      "Hydro Pump"
+    ],
+    "hp": 125,
+    "stamina": 100,
+    "venue": "water",
+    "status": "Choose a valid exported setup file."
+  },
+  "combat": {
+    "units": 110,
+    "kit": [
+      "Disable",
+      "Water Gun",
+      "Confusion",
+      "Hydro Pump"
+    ],
+    "finite": true,
+    "locked": true,
+    "covers": 1
+  }
+}

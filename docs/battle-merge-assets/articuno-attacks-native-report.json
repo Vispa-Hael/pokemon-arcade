@@ -1,0 +1,53 @@
+{
+  "volley": {
+    "kit": [
+      "Ice Shard",
+      "Icy Wind",
+      "Ice Beam",
+      "Hurricane"
+    ],
+    "stamina": 76,
+    "orbs": 3,
+    "pending": 0,
+    "finite": true
+  },
+  "auto": {
+    "hits": 48,
+    "names": [
+      "Icy Wind",
+      "Hurricane",
+      "Ice Beam",
+      "Ice Shard"
+    ],
+    "finite": true,
+    "controlledLances": 3
+  },
+  "boss": {
+    "hits": 21,
+    "names": [
+      "Icy Wind",
+      "Ice Beam",
+      "Ice Shard",
+      "Hurricane"
+    ],
+    "history": [
+      "icy-wind",
+      "ice-beam",
+      "ice-shard",
+      "hurricane",
+      "icy-wind",
+      "ice-beam",
+      "ice-shard",
+      "hurricane",
+      "icy-wind",
+      "ice-beam",
+      "ice-shard",
+      "hurricane",
+      "icy-wind",
+      "ice-beam",
+      "ice-shard"
+    ],
+    "finite": true,
+    "controlledLances": 4
+  }
+}

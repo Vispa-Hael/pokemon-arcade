@@ -1,0 +1,31 @@
+{
+  "result": {
+    "kind": "frost-swoop",
+    "stamina": 62,
+    "side": 54.568591766303655,
+    "rotation": [
+      -0.062364104875775615,
+      0,
+      -0.2441314486733986,
+      "XYZ"
+    ],
+    "position": [
+      0,
+      1.5737192089746501,
+      0
+    ],
+    "lift": 50.359014687188804,
+    "wings": 2,
+    "frozen": true,
+    "finite": true
+  },
+  "recovery": {
+    "done": true,
+    "finite": true,
+    "position": [
+      0,
+      0,
+      0
+    ]
+  }
+}

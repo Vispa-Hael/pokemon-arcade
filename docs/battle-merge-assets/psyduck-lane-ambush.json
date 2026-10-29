@@ -1,0 +1,1677 @@
+{
+  "format": "pokemon-war-setup",
+  "version": 1,
+  "name": "Psyduck lane ambush",
+  "venue": "water",
+  "rules": "theatre",
+  "terrain": "lanes",
+  "formation": "grid",
+  "width": 1876,
+  "height": 1000,
+  "groups": [
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "role": "",
+      "strategy": "balanced"
+    },
+    {
+      "name": "Seviper",
+      "side": 1,
+      "role": "",
+      "strategy": "balanced"
+    }
+  ],
+  "units": [
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -208,
+      "y": 377,
+      "role": "Support",
+      "strategy": "protect",
+      "group": 0,
+      "kit": [
+        "Disable",
+        "Water Gun",
+        "Confusion",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 384.80000000000007,
+      "y": 51.39999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 314,
+      "y": 51.39999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 243.20000000000005,
+      "y": 51.39999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 172.39999999999998,
+      "y": 51.39999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 101.60000000000002,
+      "y": 51.39999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 30.799999999999955,
+      "y": 51.39999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -40,
+      "y": 51.39999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -110.79999999999995,
+      "y": 51.39999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -181.5999999999999,
+      "y": 51.39999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 455.6,
+      "y": 122.20000000000002,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 384.80000000000007,
+      "y": 122.20000000000002,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 314,
+      "y": 122.20000000000002,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 243.20000000000005,
+      "y": 122.20000000000002,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 172.39999999999998,
+      "y": 122.20000000000002,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 101.60000000000002,
+      "y": 122.20000000000002,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 30.799999999999955,
+      "y": 122.20000000000002,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -40,
+      "y": 122.20000000000002,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -110.79999999999995,
+      "y": 122.20000000000002,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -181.5999999999999,
+      "y": 122.20000000000002,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 455.6,
+      "y": 193,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 384.80000000000007,
+      "y": 193,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 314,
+      "y": 193,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 243.20000000000005,
+      "y": 193,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 172.39999999999998,
+      "y": 193,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 101.60000000000002,
+      "y": 193,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 30.799999999999955,
+      "y": 193,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -40,
+      "y": 193,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -110.79999999999995,
+      "y": 193,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -181.5999999999999,
+      "y": 193,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 455.6,
+      "y": 263.8,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 384.80000000000007,
+      "y": 263.8,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 314,
+      "y": 263.8,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 243.20000000000005,
+      "y": 263.8,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 172.39999999999998,
+      "y": 263.8,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 101.60000000000002,
+      "y": 263.8,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 30.799999999999955,
+      "y": 263.8,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -40,
+      "y": 263.8,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -110.79999999999995,
+      "y": 263.8,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -181.5999999999999,
+      "y": 263.8,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 455.6,
+      "y": 334.6,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 384.80000000000007,
+      "y": 334.6,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 314,
+      "y": 334.6,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 243.20000000000005,
+      "y": 334.6,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 172.39999999999998,
+      "y": 334.6,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 101.60000000000002,
+      "y": 334.6,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 30.799999999999955,
+      "y": 334.6,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -40,
+      "y": 334.6,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -110.79999999999995,
+      "y": 334.6,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -181.5999999999999,
+      "y": 334.6,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 455.6,
+      "y": 405.4,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 384.80000000000007,
+      "y": 405.4,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 314,
+      "y": 405.4,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 243.20000000000005,
+      "y": 405.4,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 172.39999999999998,
+      "y": 405.4,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 101.60000000000002,
+      "y": 405.4,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 30.799999999999955,
+      "y": 405.4,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -40,
+      "y": 405.4,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -110.79999999999995,
+      "y": 405.4,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -181.5999999999999,
+      "y": 405.4,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 455.6,
+      "y": 476.19999999999993,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 384.80000000000007,
+      "y": 476.19999999999993,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 314,
+      "y": 476.19999999999993,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 243.20000000000005,
+      "y": 476.19999999999993,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 172.39999999999998,
+      "y": 476.19999999999993,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 101.60000000000002,
+      "y": 476.19999999999993,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 30.799999999999955,
+      "y": 476.19999999999993,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -40,
+      "y": 476.19999999999993,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -110.79999999999995,
+      "y": 476.19999999999993,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -181.5999999999999,
+      "y": 476.19999999999993,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 455.6,
+      "y": 546.9999999999999,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 384.80000000000007,
+      "y": 546.9999999999999,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 314,
+      "y": 546.9999999999999,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 243.20000000000005,
+      "y": 546.9999999999999,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 172.39999999999998,
+      "y": 546.9999999999999,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 101.60000000000002,
+      "y": 546.9999999999999,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 30.799999999999955,
+      "y": 546.9999999999999,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -40,
+      "y": 546.9999999999999,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -110.79999999999995,
+      "y": 546.9999999999999,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -181.5999999999999,
+      "y": 546.9999999999999,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 455.6,
+      "y": 617.7999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 384.80000000000007,
+      "y": 617.7999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 314,
+      "y": 617.7999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 243.20000000000005,
+      "y": 617.7999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 172.39999999999998,
+      "y": 617.7999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 101.60000000000002,
+      "y": 617.7999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 30.799999999999955,
+      "y": 617.7999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -40,
+      "y": 617.7999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -110.79999999999995,
+      "y": 617.7999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -181.5999999999999,
+      "y": 617.7999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 455.6,
+      "y": 688.5999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 384.80000000000007,
+      "y": 688.5999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 314,
+      "y": 688.5999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 243.20000000000005,
+      "y": 688.5999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 172.39999999999998,
+      "y": 688.5999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 101.60000000000002,
+      "y": 688.5999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": 30.799999999999955,
+      "y": 688.5999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -40,
+      "y": 688.5999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -110.79999999999995,
+      "y": 688.5999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Psyduck",
+      "side": 0,
+      "x": -181.5999999999999,
+      "y": 688.5999999999998,
+      "role": "Artillery",
+      "strategy": "balanced",
+      "group": 0,
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ]
+    },
+    {
+      "name": "Seviper",
+      "side": 1,
+      "x": 678.5999999999999,
+      "y": 85.60000000000002,
+      "role": "Skirmisher",
+      "strategy": "balanced",
+      "group": 1,
+      "kit": [
+        "Poison Tail",
+        "Bite",
+        "Coil",
+        "Venoshock"
+      ]
+    },
+    {
+      "name": "Seviper",
+      "side": 1,
+      "x": 817.8,
+      "y": 85.60000000000002,
+      "role": "Skirmisher",
+      "strategy": "balanced",
+      "group": 1,
+      "kit": [
+        "Poison Tail",
+        "Bite",
+        "Coil",
+        "Venoshock"
+      ]
+    },
+    {
+      "name": "Seviper",
+      "side": 1,
+      "x": 957,
+      "y": 85.60000000000002,
+      "role": "Skirmisher",
+      "strategy": "balanced",
+      "group": 1,
+      "kit": [
+        "Poison Tail",
+        "Bite",
+        "Coil",
+        "Venoshock"
+      ]
+    },
+    {
+      "name": "Seviper",
+      "side": 1,
+      "x": 1096.1999999999998,
+      "y": 85.60000000000002,
+      "role": "Skirmisher",
+      "strategy": "balanced",
+      "group": 1,
+      "kit": [
+        "Poison Tail",
+        "Bite",
+        "Coil",
+        "Venoshock"
+      ]
+    },
+    {
+      "name": "Seviper",
+      "side": 1,
+      "x": 1235.3999999999999,
+      "y": 85.60000000000002,
+      "role": "Skirmisher",
+      "strategy": "balanced",
+      "group": 1,
+      "kit": [
+        "Poison Tail",
+        "Bite",
+        "Coil",
+        "Venoshock"
+      ]
+    },
+    {
+      "name": "Seviper",
+      "side": 1,
+      "x": 678.5999999999999,
+      "y": 224.8,
+      "role": "Skirmisher",
+      "strategy": "balanced",
+      "group": 1,
+      "kit": [
+        "Poison Tail",
+        "Bite",
+        "Coil",
+        "Venoshock"
+      ]
+    },
+    {
+      "name": "Seviper",
+      "side": 1,
+      "x": 817.8,
+      "y": 224.8,
+      "role": "Skirmisher",
+      "strategy": "balanced",
+      "group": 1,
+      "kit": [
+        "Poison Tail",
+        "Bite",
+        "Coil",
+        "Venoshock"
+      ]
+    },
+    {
+      "name": "Seviper",
+      "side": 1,
+      "x": 957,
+      "y": 224.8,
+      "role": "Skirmisher",
+      "strategy": "balanced",
+      "group": 1,
+      "kit": [
+        "Poison Tail",
+        "Bite",
+        "Coil",
+        "Venoshock"
+      ]
+    },
+    {
+      "name": "Seviper",
+      "side": 1,
+      "x": 1096.1999999999998,
+      "y": 224.8,
+      "role": "Skirmisher",
+      "strategy": "balanced",
+      "group": 1,
+      "kit": [
+        "Poison Tail",
+        "Bite",
+        "Coil",
+        "Venoshock"
+      ]
+    },
+    {
+      "name": "Seviper",
+      "side": 1,
+      "x": 1235.3999999999999,
+      "y": 224.8,
+      "role": "Skirmisher",
+      "strategy": "balanced",
+      "group": 1,
+      "kit": [
+        "Poison Tail",
+        "Bite",
+        "Coil",
+        "Venoshock"
+      ]
+    }
+  ]
+}

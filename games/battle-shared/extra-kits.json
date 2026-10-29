@@ -1,0 +1,36 @@
+{
+  "retrieved": "2026-10-27",
+  "note": "Union of current species learnsets; gameplay timings/effects are adaptations.",
+  "kits": {
+    "54": {
+      "ability": "cloud-nine",
+      "moves": [
+        "water-gun",
+        "confusion",
+        "disable",
+        "hydro-pump"
+      ],
+      "source": "https://pokeapi.co/api/v2/pokemon/54"
+    },
+    "144": {
+      "ability": "pressure",
+      "moves": [
+        "ice-shard",
+        "ice-beam",
+        "roost",
+        "hurricane"
+      ],
+      "source": "https://pokeapi.co/api/v2/pokemon/144"
+    },
+    "336": {
+      "ability": "shed-skin",
+      "moves": [
+        "poison-tail",
+        "bite",
+        "coil",
+        "venoshock"
+      ],
+      "source": "https://pokeapi.co/api/v2/pokemon/336"
+    }
+  }
+}

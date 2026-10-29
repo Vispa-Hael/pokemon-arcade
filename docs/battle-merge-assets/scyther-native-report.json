@@ -1,0 +1,74 @@
+{
+  "crossing": {
+    "marks": 2,
+    "before": 0.8346159080419873,
+    "after": 0.5688701665972857,
+    "bones": 8,
+    "fold": 0.9994281687723434,
+    "cast": "X-Scissor",
+    "finite": true,
+    "independent": true,
+    "frozen": true
+  },
+  "release": {
+    "earned": true,
+    "spent": true,
+    "fold": 0,
+    "cutPose": 0,
+    "crossPose": 0,
+    "state": "idle",
+    "residual": 0.0004657583222414046
+  },
+  "feint": {
+    "kind": "blade-feint",
+    "stamina": 70,
+    "side": 50.5555555555552,
+    "wingFold": 0.9618666734529548
+  },
+  "chain": {
+    "hits": 44,
+    "names": [
+      "Bug Buzz",
+      "Wing Attack",
+      "Fury Cutter",
+      "X-Scissor"
+    ],
+    "earned": 5
+  },
+  "boss": {
+    "dodgeKind": "blade-feint",
+    "history": [
+      "fury-cutter",
+      "fury-cutter",
+      "fury-cutter",
+      "x-scissor",
+      "bug-buzz",
+      "fury-cutter",
+      "fury-cutter",
+      "wing-attack",
+      "fury-cutter",
+      "x-scissor",
+      "fury-cutter",
+      "wing-attack",
+      "fury-cutter",
+      "x-scissor",
+      "bug-buzz",
+      "wing-attack",
+      "fury-cutter",
+      "fury-cutter",
+      "fury-cutter",
+      "x-scissor",
+      "fury-cutter",
+      "fury-cutter",
+      "x-scissor"
+    ],
+    "names": [
+      "Fury Cutter",
+      "X-Scissor",
+      "Bug Buzz",
+      "Wing Attack"
+    ],
+    "earned": true,
+    "finite": true
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "result": {
+    "kind": "tail-pivot",
+    "stamina": 74,
+    "side": 47.987562472384866,
+    "rotation": [
+      0.19994817696826983,
+      0,
+      -0.39989635393653966,
+      "XYZ"
+    ],
+    "position": [
+      0,
+      -0.039989635393653966,
+      0
+    ],
+    "frozen": true,
+    "finite": true
+  },
+  "recovery": {
+    "done": true,
+    "finite": true,
+    "position": [
+      0,
+      0,
+      0
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "phase": {
+    "kind": "phase-shift",
+    "stamina": 60,
+    "before": 400,
+    "after": 580,
+    "hidden": true,
+    "reappeared": true,
+    "frozen": true,
+    "inv": 0,
+    "finite": true
+  },
+  "landing": {
+    "done": true,
+    "visible": true,
+    "position": [
+      0,
+      0,
+      0
+    ]
+  },
+  "auto": {
+    "names": [
+      "Psybeam",
+      "Confusion",
+      "Shadow Ball",
+      "Psychic"
+    ],
+    "hits": 42,
+    "earned": 3
+  },
+  "boss": {
+    "names": [
+      "Confusion",
+      "Psybeam",
+      "Psychic",
+      "Shadow Ball"
+    ],
+    "history": [
+      "blink",
+      "confusion",
+      "psybeam",
+      "psychic",
+      "shadow-ball",
+      "blink",
+      "confusion",
+      "psybeam",
+      "psychic",
+      "shadow-ball",
+      "blink",
+      "confusion",
+      "psybeam",
+      "psychic",
+      "shadow-ball",
+      "blink",
+      "confusion",
+      "psybeam",
+      "psychic",
+      "shadow-ball"
+    ],
+    "hits": 16,
+    "earned": 4,
+    "recovery": true,
+    "finite": true
+  }
+}

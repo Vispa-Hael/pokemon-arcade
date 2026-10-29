@@ -1,0 +1,56 @@
+{
+  "volley": {
+    "kit": [
+      "Dragon Breath",
+      "Wing Attack",
+      "Dragon Claw",
+      "Dragon Pulse"
+    ],
+    "stamina": 76,
+    "orbs": 2,
+    "pending": 0,
+    "finite": true
+  },
+  "auto": {
+    "hits": 43,
+    "names": [
+      "Dragon Pulse",
+      "Dragon Breath",
+      "Wing Attack",
+      "Dragon Claw"
+    ],
+    "clawSetup": 5,
+    "finite": true
+  },
+  "boss": {
+    "hits": 14,
+    "names": [
+      "Dragon Breath",
+      "Dragon Claw",
+      "Wing Attack",
+      "Dragon Pulse"
+    ],
+    "history": [
+      "dragon-breath",
+      "dragon-claw",
+      "wing-attack",
+      "dragon-pulse",
+      "dragon-breath",
+      "dragon-claw",
+      "wing-attack",
+      "dragon-pulse",
+      "dragon-breath",
+      "dragon-claw",
+      "wing-attack",
+      "dragon-pulse",
+      "dragon-breath",
+      "dragon-claw",
+      "wing-attack",
+      "dragon-pulse",
+      "dragon-breath",
+      "dragon-claw"
+    ],
+    "clawSetup": 1,
+    "finite": true
+  }
+}

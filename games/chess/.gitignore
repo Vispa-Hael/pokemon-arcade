@@ -1,0 +1,5 @@
+node_modules/
+models-data.json
+tabletop3d.bundle.js
+ai-worker-source.js
+*.lnk

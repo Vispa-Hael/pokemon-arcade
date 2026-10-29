@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "waterfall": {
+    "trails": 4,
+    "renderedFields": 4,
+    "stamina": 76,
+    "remaining": 0.4833333333333323
+  },
+  "beam": {
+    "speed": 1800,
+    "recovery": 1.3666666666666667,
+    "stamina": 76
+  },
+  "auto": {
+    "history": [
+      "waterfall",
+      "hyper-beam",
+      "waterfall",
+      "hyper-beam"
+    ]
+  }
+}

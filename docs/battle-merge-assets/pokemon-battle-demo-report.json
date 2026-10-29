@@ -1,0 +1,115 @@
+{
+  "silent": true,
+  "capture": "Direct capture of the dedicated game tab only; normal gameplay and default health/stamina.",
+  "wallSeconds": 56.151,
+  "bytes": 21832277,
+  "chapters": [
+    {
+      "title": "01 / AUTO DUEL - PIKACHU vs MACHAMP",
+      "start": 0.011,
+      "seconds": 10,
+      "initial": {
+        "mode": "boss",
+        "active": 2,
+        "blue": 1,
+        "red": 1,
+        "camera": "duel",
+        "venue": "woodland"
+      },
+      "final": {
+        "active": 2,
+        "finite": true,
+        "result": null,
+        "camera": "duel"
+      }
+    },
+    {
+      "title": "02 / GOLEM BOSS - ROLLING CHARGES",
+      "start": 10.636,
+      "seconds": 9,
+      "initial": {
+        "mode": "boss",
+        "active": 2,
+        "blue": 1,
+        "red": 1,
+        "camera": "duel",
+        "venue": "lava"
+      },
+      "final": {
+        "active": 2,
+        "finite": true,
+        "result": null,
+        "camera": "duel"
+      }
+    },
+    {
+      "title": "03 / TRAINER TEAMS - SIX vs SIX",
+      "start": 20.523,
+      "seconds": 10,
+      "initial": {
+        "mode": "teams",
+        "active": 12,
+        "blue": 6,
+        "red": 6,
+        "camera": "battle",
+        "venue": "stadium"
+      },
+      "final": {
+        "active": 6,
+        "finite": true,
+        "result": null,
+        "camera": "battle"
+      }
+    },
+    {
+      "title": "04 / TEAM RAID - SIX vs MEWTWO",
+      "start": 31.097,
+      "seconds": 10,
+      "initial": {
+        "mode": "raid",
+        "active": 7,
+        "blue": 6,
+        "red": 1,
+        "camera": "battle",
+        "venue": "water"
+      },
+      "final": {
+        "active": 7,
+        "finite": true,
+        "result": null,
+        "camera": "battle"
+      }
+    },
+    {
+      "title": "05 / WAR - 100 PSYDUCK vs 10 SEVIPER",
+      "start": 41.516,
+      "seconds": 14,
+      "initial": {
+        "mode": "war",
+        "active": 110,
+        "blue": 100,
+        "red": 10,
+        "camera": "tactical",
+        "venue": "woodland"
+      },
+      "final": {
+        "active": 94,
+        "finite": true,
+        "result": "win",
+        "camera": "drone"
+      }
+    }
+  ],
+  "output": {
+    "file": "pokemon-battle-demo.mp4",
+    "durationSeconds": 58.541666666666664,
+    "frames": 1405,
+    "fps": 24,
+    "width": 1280,
+    "height": 720,
+    "codec": "H.264",
+    "bytes": 16075058,
+    "fullDecodePassed": true,
+    "visualQa": "Inspected sampled frames across all five modes, including the War victory."
+  }
+}

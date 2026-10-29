@@ -1,0 +1,66 @@
+{
+  "volley": {
+    "kit": [
+      "Rock Throw",
+      "Wing Attack",
+      "Rock Slide",
+      "Double-Edge"
+    ],
+    "stamina": 76,
+    "orbs": 3,
+    "pending": 0,
+    "finite": true,
+    "arcHeights": [
+      113.19630840218456,
+      113.19630840218456,
+      113.19630840218456
+    ],
+    "viewHeights": [
+      113.19630840218456,
+      113.19630840218456,
+      113.19630840218456
+    ]
+  },
+  "auto": {
+    "hits": 37,
+    "names": [
+      "Rock Throw",
+      "Rock Slide",
+      "Double-Edge",
+      "Wing Attack"
+    ],
+    "controlledRushes": 3,
+    "finite": true
+  },
+  "boss": {
+    "hits": 19,
+    "names": [
+      "Rock Throw",
+      "Rock Slide",
+      "Double-Edge",
+      "Wing Attack"
+    ],
+    "history": [
+      "rock-throw",
+      "rock-slide",
+      "double-edge",
+      "wing-attack",
+      "rock-throw",
+      "rock-slide",
+      "double-edge",
+      "wing-attack",
+      "rock-throw",
+      "rock-slide",
+      "double-edge",
+      "wing-attack",
+      "rock-throw",
+      "rock-slide",
+      "double-edge",
+      "wing-attack",
+      "rock-throw",
+      "rock-slide"
+    ],
+    "controlledRushes": 4,
+    "finite": true
+  }
+}

@@ -1,0 +1,5126 @@
+{
+  "version": 1,
+  "species": {
+    "Bulbasaur": {
+      "name": "Bulbasaur",
+      "id": 1,
+      "type": [
+        "Grass",
+        "Poison"
+      ],
+      "stats": [
+        45,
+        49,
+        49,
+        65,
+        65,
+        45
+      ],
+      "weight": 6.9,
+      "color": "#78bc8b",
+      "role": "Drain controller",
+      "description": "Root and slow with vines and seeds, then drain a controlled target to recover health.",
+      "rapid": [
+        "Razor Leaf",
+        "Vine Whip"
+      ],
+      "charged": [
+        "Seed Bomb",
+        "Giga Drain"
+      ],
+      "ai": "controller",
+      "bossProfile": {
+        "patterns": [
+          "mines",
+          "rain",
+          "fan",
+          "ring"
+        ],
+        "range": 300,
+        "speed": 0.55,
+        "evade": 0.35,
+        "type": "Grass"
+      },
+      "kit": [
+        "Razor Leaf",
+        "Vine Whip",
+        "Seed Bomb",
+        "Giga Drain"
+      ],
+      "bossOnly": false,
+      "heightM": 0.7,
+      "combatRole": "Support",
+      "ability": "overgrow",
+      "movePool": [
+        "Razor Leaf",
+        "Vine Whip",
+        "Seed Bomb",
+        "Giga Drain",
+        "Synthesis",
+        "Leech Seed"
+      ],
+      "modelFile": "assets/models/1.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Ivysaur": {
+      "id": 2,
+      "bossOnly": false,
+      "type": [
+        "Grass",
+        "Poison"
+      ],
+      "stats": [
+        60,
+        62,
+        63,
+        80,
+        80,
+        60
+      ],
+      "weight": 13,
+      "heightM": 1,
+      "color": "#8bc77d",
+      "role": "Support",
+      "combatRole": "Support",
+      "description": "A pollen support fighter: hop away through a brief poison cloud, recover safely, then commit a solar lance against controlled targets.",
+      "ai": "ranged",
+      "ability": "overgrow",
+      "kit": [
+        "Razor Leaf",
+        "Poison Powder",
+        "Synthesis",
+        "Solar Beam"
+      ],
+      "movePool": [
+        "Razor Leaf",
+        "Poison Powder",
+        "Synthesis",
+        "Solar Beam",
+        "Vine Whip"
+      ],
+      "rapid": [
+        "Razor Leaf",
+        "Poison Powder"
+      ],
+      "charged": [
+        "Synthesis",
+        "Solar Beam"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "mines",
+          "tracking",
+          "ring",
+          "blink"
+        ],
+        "range": 280,
+        "speed": 0.7,
+        "evade": 0.35,
+        "type": "Grass"
+      },
+      "modelFile": "assets/models/2.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Venusaur": {
+      "name": "Venusaur",
+      "id": 3,
+      "type": [
+        "Grass",
+        "Poison"
+      ],
+      "stats": [
+        80,
+        82,
+        83,
+        100,
+        100,
+        80
+      ],
+      "weight": 100,
+      "color": "#84c39e",
+      "role": "Siege controller",
+      "description": "Pressure with leaves, root with vines, then choose life drain or a committed solar beam.",
+      "rapid": [
+        "Razor Leaf",
+        "Vine Whip"
+      ],
+      "charged": [
+        "Giga Drain",
+        "Solar Beam"
+      ],
+      "ai": "controller",
+      "bossProfile": {
+        "patterns": [
+          "mines",
+          "rain",
+          "fan",
+          "ring"
+        ],
+        "range": 300,
+        "speed": 0.55,
+        "evade": 0.35,
+        "type": "Grass"
+      },
+      "kit": [
+        "Razor Leaf",
+        "Vine Whip",
+        "Giga Drain",
+        "Solar Beam"
+      ],
+      "bossOnly": false,
+      "heightM": 2,
+      "combatRole": "Support",
+      "ability": "overgrow",
+      "movePool": [
+        "Razor Leaf",
+        "Vine Whip",
+        "Giga Drain",
+        "Solar Beam",
+        "Synthesis"
+      ],
+      "modelFile": "assets/models/3.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Charmander": {
+      "name": "Charmander",
+      "id": 4,
+      "type": [
+        "Fire"
+      ],
+      "stats": [
+        39,
+        52,
+        43,
+        60,
+        50,
+        65
+      ],
+      "weight": 8.5,
+      "color": "#ef9b56",
+      "role": "Flame skirmisher",
+      "description": "Burn foes with embers, punish with claws, and control lanes with sustained fire.",
+      "rapid": [
+        "Ember",
+        "Scratch"
+      ],
+      "charged": [
+        "Flamethrower",
+        "Flame Burst"
+      ],
+      "ai": "ranged",
+      "bossProfile": {
+        "patterns": [
+          "fan",
+          "sweep",
+          "strafe",
+          "rain"
+        ],
+        "range": 290,
+        "speed": 0.7,
+        "evade": 0.55,
+        "type": "Fire"
+      },
+      "kit": [
+        "Ember",
+        "Scratch",
+        "Flamethrower",
+        "Flame Burst"
+      ],
+      "bossOnly": false,
+      "heightM": 0.6,
+      "combatRole": "Vanguard",
+      "ability": "blaze",
+      "movePool": [
+        "Ember",
+        "Scratch",
+        "Flamethrower",
+        "Flame Burst",
+        "Protect"
+      ],
+      "modelFile": "assets/models/4.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Charmeleon": {
+      "id": 5,
+      "bossOnly": false,
+      "type": [
+        "Fire"
+      ],
+      "stats": [
+        58,
+        64,
+        58,
+        80,
+        65,
+        80
+      ],
+      "weight": 19,
+      "heightM": 1.1,
+      "color": "#ed9953",
+      "role": "Vanguard",
+      "combatRole": "Vanguard",
+      "description": "A grounded claw fighter: feint into pressure, build landed Heat with Steel claws, then spend it on an arcing fire burst.",
+      "ai": "brawler",
+      "ability": "blaze",
+      "kit": [
+        "Ember",
+        "Metal Claw",
+        "Flame Burst",
+        "Fire Blast"
+      ],
+      "movePool": [
+        "Ember",
+        "Metal Claw",
+        "Flame Burst",
+        "Fire Blast",
+        "Flamethrower",
+        "Rest"
+      ],
+      "rapid": [
+        "Ember",
+        "Metal Claw"
+      ],
+      "charged": [
+        "Flame Burst",
+        "Fire Blast"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "charge",
+          "combo",
+          "stomp",
+          "fan"
+        ],
+        "range": 130,
+        "speed": 0.7,
+        "evade": 0.35,
+        "type": "Fire"
+      },
+      "modelFile": "assets/models/5.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Charizard": {
+      "name": "Charizard",
+      "id": 6,
+      "type": [
+        "Fire",
+        "Flying"
+      ],
+      "stats": [
+        78,
+        84,
+        78,
+        109,
+        85,
+        100
+      ],
+      "weight": 90.5,
+      "color": "#ed9b61",
+      "role": "Flame bruiser",
+      "description": "Burn at range, shove foes away with a wing sweep, then fan or sustain flames.",
+      "rapid": [
+        "Ember",
+        "Wing Attack"
+      ],
+      "charged": [
+        "Flamethrower",
+        "Fire Blast"
+      ],
+      "ai": "ranged",
+      "bossProfile": {
+        "patterns": [
+          "fan",
+          "sweep",
+          "strafe",
+          "rain"
+        ],
+        "range": 290,
+        "speed": 0.7,
+        "evade": 0.55,
+        "type": "Fire"
+      },
+      "kit": [
+        "Ember",
+        "Wing Attack",
+        "Flamethrower",
+        "Fire Blast"
+      ],
+      "bossOnly": false,
+      "heightM": 1.7,
+      "combatRole": "Vanguard",
+      "ability": "blaze",
+      "movePool": [
+        "Ember",
+        "Wing Attack",
+        "Flamethrower",
+        "Fire Blast",
+        "Roost"
+      ],
+      "modelFile": "assets/models/6.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Squirtle": {
+      "name": "Squirtle",
+      "id": 7,
+      "type": [
+        "Water"
+      ],
+      "stats": [
+        44,
+        48,
+        65,
+        50,
+        64,
+        43
+      ],
+      "weight": 9,
+      "color": "#77c7d4",
+      "role": "Water duelist",
+      "description": "Guard through a tackle, slow foes with water, and line up a heavy cannon shot.",
+      "rapid": [
+        "Water Gun",
+        "Tackle"
+      ],
+      "charged": [
+        "Water Pulse",
+        "Hydro Pump"
+      ],
+      "ai": "ranged",
+      "bossProfile": {
+        "patterns": [
+          "fan",
+          "sweep",
+          "strafe",
+          "rain"
+        ],
+        "range": 290,
+        "speed": 0.7,
+        "evade": 0.55,
+        "type": "Water"
+      },
+      "kit": [
+        "Water Gun",
+        "Tackle",
+        "Water Pulse",
+        "Hydro Pump"
+      ],
+      "bossOnly": false,
+      "heightM": 0.5,
+      "combatRole": "Ranger",
+      "ability": "torrent",
+      "movePool": [
+        "Water Gun",
+        "Tackle",
+        "Water Pulse",
+        "Hydro Pump",
+        "Withdraw"
+      ],
+      "modelFile": "assets/models/7.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Wartortle": {
+      "id": 8,
+      "bossOnly": false,
+      "type": [
+        "Water"
+      ],
+      "stats": [
+        59,
+        63,
+        80,
+        65,
+        80,
+        58
+      ],
+      "weight": 22.5,
+      "heightM": 1,
+      "color": "#76c6d1",
+      "role": "Ranger",
+      "combatRole": "Ranger",
+      "description": "A mobile water duelist: hook through a steerable Tidal Turn, slow with water, then sweep the tail or plant an ice lance.",
+      "ai": "ranged",
+      "ability": "torrent",
+      "kit": [
+        "Water Gun",
+        "Aqua Tail",
+        "Water Pulse",
+        "Ice Beam"
+      ],
+      "movePool": [
+        "Water Gun",
+        "Aqua Tail",
+        "Water Pulse",
+        "Ice Beam",
+        "Rest",
+        "Hydro Pump"
+      ],
+      "rapid": [
+        "Water Gun",
+        "Aqua Tail"
+      ],
+      "charged": [
+        "Water Pulse",
+        "Ice Beam"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "fan",
+          "tracking",
+          "rain",
+          "sweep"
+        ],
+        "range": 280,
+        "speed": 0.7,
+        "evade": 0.35,
+        "type": "Water"
+      },
+      "modelFile": "assets/models/8.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Blastoise": {
+      "name": "Blastoise",
+      "id": 9,
+      "type": [
+        "Water"
+      ],
+      "stats": [
+        79,
+        83,
+        100,
+        85,
+        105,
+        78
+      ],
+      "weight": 85.5,
+      "color": "#81bed5",
+      "role": "Cannon battery",
+      "description": "Slow and push with water, interrupt up close with Bite, then fire a piercing cannon.",
+      "rapid": [
+        "Water Gun",
+        "Bite"
+      ],
+      "charged": [
+        "Water Pulse",
+        "Hydro Pump"
+      ],
+      "ai": "ranged",
+      "bossProfile": {
+        "patterns": [
+          "fan",
+          "sweep",
+          "strafe",
+          "rain"
+        ],
+        "range": 290,
+        "speed": 0.7,
+        "evade": 0.55,
+        "type": "Water"
+      },
+      "kit": [
+        "Water Gun",
+        "Bite",
+        "Water Pulse",
+        "Hydro Pump"
+      ],
+      "bossOnly": false,
+      "heightM": 1.6,
+      "combatRole": "Ranger",
+      "ability": "torrent",
+      "movePool": [
+        "Water Gun",
+        "Bite",
+        "Water Pulse",
+        "Hydro Pump",
+        "Rest"
+      ],
+      "modelFile": "assets/models/9.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Butterfree": {
+      "id": 12,
+      "bossOnly": false,
+      "type": [
+        "Bug",
+        "Flying"
+      ],
+      "stats": [
+        60,
+        45,
+        50,
+        90,
+        80,
+        70
+      ],
+      "weight": 32,
+      "heightM": 1.1,
+      "color": "#b6c6aa",
+      "role": "Support",
+      "combatRole": "Support",
+      "description": "Butterfree · Support with its own curated move pool.",
+      "ai": "ranged",
+      "ability": "compound-eyes",
+      "kit": [
+        "Bug Buzz",
+        "Bug Bite",
+        "Roost",
+        "Air Slash"
+      ],
+      "movePool": [
+        "Bug Buzz",
+        "Bug Bite",
+        "Roost",
+        "Air Slash"
+      ],
+      "rapid": [
+        "Bug Buzz",
+        "Bug Bite"
+      ],
+      "charged": [
+        "Roost",
+        "Air Slash"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "mines",
+          "tracking",
+          "ring",
+          "blink"
+        ],
+        "range": 280,
+        "speed": 0.7,
+        "evade": 0.35,
+        "type": "Bug"
+      },
+      "modelFile": "assets/models/12.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Beedrill": {
+      "id": 15,
+      "bossOnly": false,
+      "type": [
+        "Bug",
+        "Poison"
+      ],
+      "stats": [
+        65,
+        90,
+        40,
+        45,
+        80,
+        75
+      ],
+      "weight": 29.5,
+      "heightM": 1,
+      "color": "#b6c6aa",
+      "role": "Skirmisher",
+      "combatRole": "Skirmisher",
+      "description": "Beedrill · Skirmisher with its own curated move pool.",
+      "ai": "ranged",
+      "ability": "swarm",
+      "kit": [
+        "Bug Buzz",
+        "X-Scissor",
+        "Roost",
+        "Fury Cutter"
+      ],
+      "movePool": [
+        "Bug Buzz",
+        "X-Scissor",
+        "Roost",
+        "Fury Cutter"
+      ],
+      "rapid": [
+        "Bug Buzz",
+        "X-Scissor"
+      ],
+      "charged": [
+        "Roost",
+        "Fury Cutter"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "strafe",
+          "charge",
+          "combo",
+          "crossfire"
+        ],
+        "range": 280,
+        "speed": 0.7,
+        "evade": 0.7,
+        "type": "Bug"
+      },
+      "modelFile": "assets/models/15.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Pidgeot": {
+      "id": 18,
+      "bossOnly": false,
+      "type": [
+        "Normal",
+        "Flying"
+      ],
+      "stats": [
+        83,
+        80,
+        75,
+        70,
+        70,
+        101
+      ],
+      "weight": 39.5,
+      "heightM": 1.5,
+      "color": "#b6c6aa",
+      "role": "Ranger",
+      "combatRole": "Ranger",
+      "description": "Pidgeot · Ranger with its own curated move pool.",
+      "ai": "ranged",
+      "ability": "keen-eye",
+      "kit": [
+        "Swift",
+        "Tackle",
+        "Roost",
+        "Double-Edge"
+      ],
+      "movePool": [
+        "Swift",
+        "Tackle",
+        "Roost",
+        "Double-Edge"
+      ],
+      "rapid": [
+        "Swift",
+        "Tackle"
+      ],
+      "charged": [
+        "Roost",
+        "Double-Edge"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "fan",
+          "tracking",
+          "rain",
+          "sweep"
+        ],
+        "range": 280,
+        "speed": 0.7,
+        "evade": 0.35,
+        "type": "Normal"
+      },
+      "modelFile": "assets/models/18.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Fearow": {
+      "id": 22,
+      "bossOnly": false,
+      "type": [
+        "Normal",
+        "Flying"
+      ],
+      "stats": [
+        65,
+        90,
+        65,
+        61,
+        61,
+        100
+      ],
+      "weight": 38,
+      "heightM": 1.2,
+      "color": "#b6c6aa",
+      "role": "Skirmisher",
+      "combatRole": "Skirmisher",
+      "description": "Fearow · Skirmisher with its own curated move pool.",
+      "ai": "ranged",
+      "ability": "keen-eye",
+      "kit": [
+        "Swift",
+        "Double-Edge",
+        "Roost",
+        "Hyper Beam"
+      ],
+      "movePool": [
+        "Swift",
+        "Double-Edge",
+        "Roost",
+        "Hyper Beam"
+      ],
+      "rapid": [
+        "Swift",
+        "Double-Edge"
+      ],
+      "charged": [
+        "Roost",
+        "Hyper Beam"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "strafe",
+          "charge",
+          "combo",
+          "crossfire"
+        ],
+        "range": 280,
+        "speed": 0.7,
+        "evade": 0.7,
+        "type": "Normal"
+      },
+      "modelFile": "assets/models/22.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Pikachu": {
+      "name": "Pikachu",
+      "id": 25,
+      "type": [
+        "Electric"
+      ],
+      "stats": [
+        35,
+        55,
+        40,
+        50,
+        50,
+        90
+      ],
+      "weight": 6,
+      "color": "#f7d450",
+      "role": "Mobile artillery",
+      "description": "Build Static with electric shots, dash to safety, then detonate marks with a heavy attack.",
+      "rapid": [
+        "Thunder Shock",
+        "Quick Attack"
+      ],
+      "charged": [
+        "Electro Ball",
+        "Thunderbolt"
+      ],
+      "ai": "ranged",
+      "bossProfile": {
+        "patterns": [
+          "fan",
+          "sweep",
+          "strafe",
+          "rain"
+        ],
+        "range": 290,
+        "speed": 0.7,
+        "evade": 0.55,
+        "type": "Electric"
+      },
+      "kit": [
+        "Thunder Shock",
+        "Quick Attack",
+        "Electro Ball",
+        "Thunderbolt"
+      ],
+      "bossOnly": false,
+      "heightM": 0.4,
+      "combatRole": "Skirmisher",
+      "ability": "static",
+      "movePool": [
+        "Thunder Shock",
+        "Quick Attack",
+        "Electro Ball",
+        "Thunderbolt",
+        "Agility",
+        "Iron Tail"
+      ],
+      "modelFile": "assets/models/25.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Raichu": {
+      "name": "Raichu",
+      "id": 26,
+      "bossOnly": false,
+      "type": [
+        "Electric"
+      ],
+      "stats": [
+        60,
+        90,
+        55,
+        90,
+        80,
+        110
+      ],
+      "weight": 30,
+      "color": "#f4dc75",
+      "role": "Voltage surfer",
+      "description": "A close voltage fighter: pivot through pressure, build Static with shocks and Steel tail sweeps, then commit a discharge.",
+      "ai": "skirmisher",
+      "rapid": [
+        "Thunder Shock",
+        "Iron Tail"
+      ],
+      "charged": [
+        "Thunderbolt",
+        "Electro Ball"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "ring",
+          "tracking",
+          "sweep",
+          "strafe"
+        ],
+        "range": 290,
+        "speed": 0.87,
+        "evade": 0.8,
+        "type": "Electric",
+        "height": 2.8
+      },
+      "heightM": 0.8,
+      "combatRole": "Skirmisher",
+      "ability": "static",
+      "kit": [
+        "Thunder Shock",
+        "Iron Tail",
+        "Thunderbolt",
+        "Electro Ball"
+      ],
+      "movePool": [
+        "Thunder Shock",
+        "Iron Tail",
+        "Thunderbolt",
+        "Electro Ball",
+        "Rest"
+      ],
+      "modelFile": "assets/models/26.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Nidoqueen": {
+      "name": "Nidoqueen",
+      "id": 31,
+      "bossOnly": false,
+      "type": [
+        "Poison",
+        "Ground"
+      ],
+      "stats": [
+        90,
+        92,
+        87,
+        75,
+        85,
+        76
+      ],
+      "weight": 60,
+      "color": "#d6b17c",
+      "role": "Earth guardian",
+      "description": "Defends space with shockwaves, predicted earth bursts, and charges.",
+      "ai": "tank",
+      "rapid": [
+        "Sludge Bomb",
+        "Poison Jab"
+      ],
+      "charged": [
+        "Rest",
+        "Poison Sting"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "stomp",
+          "rain",
+          "charge",
+          "crossfire"
+        ],
+        "range": 230,
+        "speed": 0.62,
+        "evade": 0.4,
+        "type": "Ground",
+        "height": 3.2
+      },
+      "heightM": 1.3,
+      "combatRole": "Defender",
+      "ability": "poison-point",
+      "kit": [
+        "Sludge Bomb",
+        "Poison Jab",
+        "Rest",
+        "Poison Sting"
+      ],
+      "movePool": [
+        "Sludge Bomb",
+        "Poison Jab",
+        "Rest",
+        "Poison Sting"
+      ],
+      "modelFile": "assets/models/31.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Nidoking": {
+      "name": "Nidoking",
+      "id": 34,
+      "bossOnly": false,
+      "type": [
+        "Poison",
+        "Ground"
+      ],
+      "stats": [
+        81,
+        102,
+        77,
+        85,
+        75,
+        85
+      ],
+      "weight": 62,
+      "color": "#c591d9",
+      "role": "Toxic aggressor",
+      "description": "Chases between poison spreads and staggered ground bursts.",
+      "ai": "charger",
+      "rapid": [
+        "Sludge Bomb",
+        "Poison Jab"
+      ],
+      "charged": [
+        "Rest",
+        "Poison Sting"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "fan",
+          "charge",
+          "rain",
+          "mines"
+        ],
+        "range": 230,
+        "speed": 0.8,
+        "evade": 0.5,
+        "type": "Poison",
+        "height": 3.2
+      },
+      "heightM": 1.4,
+      "combatRole": "Vanguard",
+      "ability": "poison-point",
+      "kit": [
+        "Sludge Bomb",
+        "Poison Jab",
+        "Rest",
+        "Poison Sting"
+      ],
+      "movePool": [
+        "Sludge Bomb",
+        "Poison Jab",
+        "Rest",
+        "Poison Sting"
+      ],
+      "modelFile": "assets/models/34.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Ninetales": {
+      "name": "Ninetales",
+      "id": 38,
+      "bossOnly": false,
+      "type": [
+        "Fire"
+      ],
+      "stats": [
+        73,
+        76,
+        75,
+        81,
+        100,
+        100
+      ],
+      "weight": 19.9,
+      "color": "#ef9c65",
+      "role": "Foxfire dancer",
+      "description": "A ranged foxfire dancer: evade a real projectile to empower a homing Hex, then fan burning openings.",
+      "ai": "blink",
+      "rapid": [
+        "Ember",
+        "Hex"
+      ],
+      "charged": [
+        "Flamethrower",
+        "Fire Blast"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "blink",
+          "fan",
+          "spiral",
+          "mines"
+        ],
+        "range": 330,
+        "speed": 0.8,
+        "evade": 0.9,
+        "type": "Fire",
+        "height": 2.8
+      },
+      "heightM": 1.1,
+      "combatRole": "Support",
+      "ability": "flash-fire",
+      "kit": [
+        "Ember",
+        "Hex",
+        "Flamethrower",
+        "Fire Blast"
+      ],
+      "movePool": [
+        "Ember",
+        "Hex",
+        "Flamethrower",
+        "Fire Blast",
+        "Rest"
+      ],
+      "modelFile": "assets/models/38.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Psyduck": {
+      "id": 54,
+      "bossOnly": false,
+      "type": [
+        "Water"
+      ],
+      "stats": [
+        50,
+        52,
+        48,
+        65,
+        50,
+        55
+      ],
+      "weight": 19.6,
+      "heightM": 0.8,
+      "color": "#76c6d1",
+      "role": "Artillery",
+      "combatRole": "Artillery",
+      "description": "Psyduck · Artillery with its own curated move pool.",
+      "ai": "ranged",
+      "ability": "cloud-nine",
+      "kit": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ],
+      "movePool": [
+        "Water Gun",
+        "Confusion",
+        "Disable",
+        "Hydro Pump"
+      ],
+      "rapid": [
+        "Water Gun",
+        "Confusion"
+      ],
+      "charged": [
+        "Disable",
+        "Hydro Pump"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "fan",
+          "tracking",
+          "rain",
+          "sweep"
+        ],
+        "range": 280,
+        "speed": 0.7,
+        "evade": 0.35,
+        "type": "Water"
+      },
+      "modelFile": "assets/models/54.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Arcanine": {
+      "name": "Arcanine",
+      "id": 59,
+      "bossOnly": false,
+      "type": [
+        "Fire"
+      ],
+      "stats": [
+        90,
+        110,
+        80,
+        100,
+        80,
+        95
+      ],
+      "weight": 155,
+      "color": "#ef9c65",
+      "role": "Flame pursuit",
+      "description": "A circling flame hunter: burn at range, rush with Crunch, then fan an opening.",
+      "ai": "charger",
+      "rapid": [
+        "Ember",
+        "Crunch"
+      ],
+      "charged": [
+        "Flamethrower",
+        "Fire Blast"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "charge",
+          "fan",
+          "strafe",
+          "rain"
+        ],
+        "range": 250,
+        "speed": 0.86,
+        "evade": 0.65,
+        "type": "Fire",
+        "height": 3.1
+      },
+      "heightM": 1.9,
+      "combatRole": "Vanguard",
+      "ability": "intimidate",
+      "kit": [
+        "Ember",
+        "Crunch",
+        "Flamethrower",
+        "Fire Blast"
+      ],
+      "movePool": [
+        "Ember",
+        "Crunch",
+        "Flamethrower",
+        "Fire Blast",
+        "Rest"
+      ],
+      "modelFile": "assets/models/59.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Abra": {
+      "id": 63,
+      "bossOnly": false,
+      "type": [
+        "Psychic"
+      ],
+      "stats": [
+        25,
+        20,
+        15,
+        105,
+        55,
+        90
+      ],
+      "weight": 19.5,
+      "heightM": 0.9,
+      "color": "#c6a0df",
+      "role": "Artillery",
+      "combatRole": "Artillery",
+      "description": "Abra · Artillery with its own curated move pool.",
+      "ai": "ranged",
+      "ability": "synchronize",
+      "kit": [
+        "Confusion",
+        "Psychic",
+        "Reflect",
+        "Shadow Ball"
+      ],
+      "movePool": [
+        "Confusion",
+        "Psychic",
+        "Reflect",
+        "Shadow Ball"
+      ],
+      "rapid": [
+        "Confusion",
+        "Psychic"
+      ],
+      "charged": [
+        "Reflect",
+        "Shadow Ball"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "fan",
+          "tracking",
+          "rain",
+          "sweep"
+        ],
+        "range": 280,
+        "speed": 0.7,
+        "evade": 0.35,
+        "type": "Psychic"
+      },
+      "modelFile": "assets/models/63.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Alakazam": {
+      "name": "Alakazam",
+      "id": 65,
+      "type": [
+        "Psychic"
+      ],
+      "stats": [
+        55,
+        50,
+        45,
+        135,
+        95,
+        120
+      ],
+      "weight": 48,
+      "color": "#e9c871",
+      "role": "Psychic sniper",
+      "description": "Build Focus while kiting, consume it with Psychic, or cleanse and recover when pressured.",
+      "rapid": [
+        "Confusion",
+        "Psycho Cut"
+      ],
+      "charged": [
+        "Psychic",
+        "Recover"
+      ],
+      "ai": "sniper",
+      "bossProfile": {
+        "patterns": [
+          "tracking",
+          "crossfire",
+          "blink",
+          "sweep"
+        ],
+        "range": 390,
+        "speed": 0.7,
+        "evade": 0.85,
+        "type": "Psychic"
+      },
+      "kit": [
+        "Confusion",
+        "Psycho Cut",
+        "Psychic",
+        "Recover"
+      ],
+      "bossOnly": false,
+      "heightM": 1.5,
+      "combatRole": "Artillery",
+      "ability": "synchronize",
+      "movePool": [
+        "Confusion",
+        "Psycho Cut",
+        "Psychic",
+        "Recover",
+        "Psybeam"
+      ],
+      "modelFile": "assets/models/65.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Machop": {
+      "id": 66,
+      "bossOnly": false,
+      "type": [
+        "Fighting"
+      ],
+      "stats": [
+        70,
+        80,
+        50,
+        35,
+        35,
+        35
+      ],
+      "weight": 19.5,
+      "heightM": 0.8,
+      "color": "#b6c6aa",
+      "role": "Vanguard",
+      "combatRole": "Vanguard",
+      "description": "Machop · Vanguard with its own curated move pool.",
+      "ai": "brawler",
+      "ability": "guts",
+      "kit": [
+        "Brick Break",
+        "Cross Chop",
+        "Rest",
+        "Karate Chop"
+      ],
+      "movePool": [
+        "Brick Break",
+        "Cross Chop",
+        "Rest",
+        "Karate Chop"
+      ],
+      "rapid": [
+        "Brick Break",
+        "Cross Chop"
+      ],
+      "charged": [
+        "Rest",
+        "Karate Chop"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "charge",
+          "combo",
+          "stomp",
+          "fan"
+        ],
+        "range": 130,
+        "speed": 0.7,
+        "evade": 0.35,
+        "type": "Fighting"
+      },
+      "modelFile": "assets/models/66.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Machoke": {
+      "id": 67,
+      "bossOnly": false,
+      "type": [
+        "Fighting"
+      ],
+      "stats": [
+        80,
+        100,
+        70,
+        50,
+        60,
+        45
+      ],
+      "weight": 70.5,
+      "heightM": 1.5,
+      "color": "#b6c6aa",
+      "role": "Vanguard",
+      "combatRole": "Vanguard",
+      "description": "Machoke · Vanguard with its own curated move pool.",
+      "ai": "brawler",
+      "ability": "guts",
+      "kit": [
+        "Brick Break",
+        "Cross Chop",
+        "Rest",
+        "Karate Chop"
+      ],
+      "movePool": [
+        "Brick Break",
+        "Cross Chop",
+        "Rest",
+        "Karate Chop"
+      ],
+      "rapid": [
+        "Brick Break",
+        "Cross Chop"
+      ],
+      "charged": [
+        "Rest",
+        "Karate Chop"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "charge",
+          "combo",
+          "stomp",
+          "fan"
+        ],
+        "range": 130,
+        "speed": 0.7,
+        "evade": 0.35,
+        "type": "Fighting"
+      },
+      "modelFile": "assets/models/67.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Machamp": {
+      "name": "Machamp",
+      "id": 68,
+      "type": [
+        "Fighting"
+      ],
+      "stats": [
+        90,
+        130,
+        80,
+        65,
+        85,
+        55
+      ],
+      "weight": 130,
+      "color": "#9ab9bc",
+      "role": "Combo brawler",
+      "description": "Link punches into a three-hit stagger, then cash the combo into a heavy interrupt.",
+      "rapid": [
+        "Mach Punch",
+        "Bullet Punch"
+      ],
+      "charged": [
+        "Dynamic Punch",
+        "Close Combat"
+      ],
+      "ai": "brawler",
+      "bossProfile": {
+        "patterns": [
+          "charge",
+          "combo",
+          "stomp",
+          "strafe"
+        ],
+        "range": 105,
+        "speed": 0.85,
+        "evade": 0.6,
+        "type": "Fighting"
+      },
+      "kit": [
+        "Mach Punch",
+        "Bullet Punch",
+        "Dynamic Punch",
+        "Close Combat"
+      ],
+      "bossOnly": false,
+      "heightM": 1.6,
+      "combatRole": "Vanguard",
+      "ability": "guts",
+      "movePool": [
+        "Mach Punch",
+        "Bullet Punch",
+        "Dynamic Punch",
+        "Close Combat",
+        "Brick Break",
+        "Cross Chop",
+        "Rest",
+        "Karate Chop"
+      ],
+      "modelFile": "assets/models/68.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Geodude": {
+      "id": 74,
+      "bossOnly": false,
+      "type": [
+        "Rock",
+        "Ground"
+      ],
+      "stats": [
+        40,
+        80,
+        100,
+        30,
+        30,
+        20
+      ],
+      "weight": 20,
+      "heightM": 0.4,
+      "color": "#b9b5a2",
+      "role": "Defender",
+      "combatRole": "Defender",
+      "description": "Geodude · Defender with its own curated move pool.",
+      "ai": "tank",
+      "ability": "rock-head",
+      "kit": [
+        "Rock Throw",
+        "Tackle",
+        "Iron Defense",
+        "Double-Edge"
+      ],
+      "movePool": [
+        "Rock Throw",
+        "Tackle",
+        "Iron Defense",
+        "Double-Edge"
+      ],
+      "rapid": [
+        "Rock Throw",
+        "Tackle"
+      ],
+      "charged": [
+        "Iron Defense",
+        "Double-Edge"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "charge",
+          "stomp",
+          "rain",
+          "ring"
+        ],
+        "range": 280,
+        "speed": 0.45,
+        "evade": 0.35,
+        "type": "Rock"
+      },
+      "modelFile": "assets/models/74.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Golem": {
+      "name": "Golem",
+      "id": 76,
+      "bossOnly": false,
+      "type": [
+        "Rock",
+        "Ground"
+      ],
+      "stats": [
+        80,
+        120,
+        130,
+        55,
+        65,
+        45
+      ],
+      "weight": 300,
+      "color": "#c9b38c",
+      "role": "Rolling bastion",
+      "description": "Heavy charges, rockfall circles, and delayed shockwaves.",
+      "ai": "tank",
+      "rapid": [
+        "Rock Throw",
+        "Rock Slide"
+      ],
+      "charged": [
+        "Rest",
+        "Double-Edge"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "charge",
+          "rain",
+          "stomp",
+          "ring"
+        ],
+        "range": 200,
+        "speed": 0.45,
+        "evade": 0.15,
+        "type": "Rock",
+        "height": 3
+      },
+      "heightM": 1.4,
+      "combatRole": "Defender",
+      "ability": "rock-head",
+      "kit": [
+        "Rock Throw",
+        "Rock Slide",
+        "Rest",
+        "Double-Edge"
+      ],
+      "movePool": [
+        "Rock Throw",
+        "Rock Slide",
+        "Rest",
+        "Double-Edge"
+      ],
+      "modelFile": "assets/models/76.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Rapidash": {
+      "name": "Rapidash",
+      "id": 78,
+      "bossOnly": false,
+      "type": [
+        "Fire"
+      ],
+      "stats": [
+        65,
+        100,
+        70,
+        80,
+        80,
+        105
+      ],
+      "weight": 95,
+      "color": "#ef9c65",
+      "role": "Blazing racer",
+      "description": "Long straight charges alternate with strafing fire lanes.",
+      "ai": "charger",
+      "rapid": [
+        "Flamethrower",
+        "Ember"
+      ],
+      "charged": [
+        "Rest",
+        "Fire Blast"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "charge",
+          "strafe",
+          "crossfire",
+          "charge"
+        ],
+        "range": 280,
+        "speed": 1,
+        "evade": 0.6,
+        "type": "Fire",
+        "height": 3.1
+      },
+      "heightM": 1.7,
+      "combatRole": "Vanguard",
+      "ability": "run-away",
+      "kit": [
+        "Flamethrower",
+        "Ember",
+        "Rest",
+        "Fire Blast"
+      ],
+      "movePool": [
+        "Flamethrower",
+        "Ember",
+        "Rest",
+        "Fire Blast"
+      ],
+      "modelFile": "assets/models/78.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Dewgong": {
+      "id": 87,
+      "bossOnly": false,
+      "type": [
+        "Water",
+        "Ice"
+      ],
+      "stats": [
+        90,
+        70,
+        80,
+        70,
+        95,
+        70
+      ],
+      "weight": 120,
+      "heightM": 1.7,
+      "color": "#76c6d1",
+      "role": "Artillery",
+      "combatRole": "Artillery",
+      "description": "Dewgong · Artillery with its own curated move pool.",
+      "ai": "ranged",
+      "ability": "thick-fat",
+      "kit": [
+        "Water Pulse",
+        "Water Gun",
+        "Rest",
+        "Hydro Pump"
+      ],
+      "movePool": [
+        "Water Pulse",
+        "Water Gun",
+        "Rest",
+        "Hydro Pump"
+      ],
+      "rapid": [
+        "Water Pulse",
+        "Water Gun"
+      ],
+      "charged": [
+        "Rest",
+        "Hydro Pump"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "fan",
+          "tracking",
+          "rain",
+          "sweep"
+        ],
+        "range": 280,
+        "speed": 0.7,
+        "evade": 0.35,
+        "type": "Water"
+      },
+      "modelFile": "assets/models/87.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Cloyster": {
+      "name": "Cloyster",
+      "id": 91,
+      "bossOnly": false,
+      "type": [
+        "Water",
+        "Ice"
+      ],
+      "stats": [
+        50,
+        95,
+        180,
+        85,
+        45,
+        70
+      ],
+      "weight": 132.5,
+      "color": "#a3e7f4",
+      "role": "Shard fortress",
+      "description": "A strafing shell that fires needle fans and offset radial waves.",
+      "ai": "siege",
+      "rapid": [
+        "Water Pulse",
+        "Water Gun"
+      ],
+      "charged": [
+        "Rest",
+        "Hydro Pump"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "fan",
+          "ring",
+          "sweep",
+          "mines"
+        ],
+        "range": 340,
+        "speed": 0.5,
+        "evade": 0.5,
+        "type": "Ice",
+        "height": 3
+      },
+      "heightM": 1.5,
+      "combatRole": "Defender",
+      "ability": "shell-armor",
+      "kit": [
+        "Water Pulse",
+        "Water Gun",
+        "Rest",
+        "Hydro Pump"
+      ],
+      "movePool": [
+        "Water Pulse",
+        "Water Gun",
+        "Rest",
+        "Hydro Pump"
+      ],
+      "modelFile": "assets/models/91.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Gastly": {
+      "id": 92,
+      "bossOnly": false,
+      "type": [
+        "Ghost",
+        "Poison"
+      ],
+      "stats": [
+        30,
+        35,
+        30,
+        100,
+        35,
+        80
+      ],
+      "weight": 0.1,
+      "heightM": 1.3,
+      "color": "#b6c6aa",
+      "role": "Artillery",
+      "combatRole": "Artillery",
+      "description": "Gastly · Artillery with its own curated move pool.",
+      "ai": "ranged",
+      "ability": "levitate",
+      "kit": [
+        "Shadow Ball",
+        "Night Shade",
+        "Rest",
+        "Sludge Bomb"
+      ],
+      "movePool": [
+        "Shadow Ball",
+        "Night Shade",
+        "Rest",
+        "Sludge Bomb"
+      ],
+      "rapid": [
+        "Shadow Ball",
+        "Night Shade"
+      ],
+      "charged": [
+        "Rest",
+        "Sludge Bomb"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "fan",
+          "tracking",
+          "rain",
+          "sweep"
+        ],
+        "range": 280,
+        "speed": 0.7,
+        "evade": 0.35,
+        "type": "Ghost"
+      },
+      "modelFile": "assets/models/92.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Haunter": {
+      "id": 93,
+      "bossOnly": false,
+      "type": [
+        "Ghost",
+        "Poison"
+      ],
+      "stats": [
+        45,
+        50,
+        45,
+        115,
+        55,
+        95
+      ],
+      "weight": 0.1,
+      "heightM": 1.6,
+      "color": "#b6c6aa",
+      "role": "Artillery",
+      "combatRole": "Artillery",
+      "description": "Haunter · Artillery with its own curated move pool.",
+      "ai": "ranged",
+      "ability": "levitate",
+      "kit": [
+        "Shadow Ball",
+        "Shadow Punch",
+        "Rest",
+        "Night Shade"
+      ],
+      "movePool": [
+        "Shadow Ball",
+        "Shadow Punch",
+        "Rest",
+        "Night Shade"
+      ],
+      "rapid": [
+        "Shadow Ball",
+        "Shadow Punch"
+      ],
+      "charged": [
+        "Rest",
+        "Night Shade"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "fan",
+          "tracking",
+          "rain",
+          "sweep"
+        ],
+        "range": 280,
+        "speed": 0.7,
+        "evade": 0.35,
+        "type": "Ghost"
+      },
+      "modelFile": "assets/models/93.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Gengar": {
+      "name": "Gengar",
+      "id": 94,
+      "type": [
+        "Ghost",
+        "Poison"
+      ],
+      "stats": [
+        60,
+        65,
+        60,
+        130,
+        75,
+        110
+      ],
+      "weight": 40.5,
+      "color": "#aa86e4",
+      "role": "Ghost ambusher",
+      "description": "Poison an area, exploit debuffed foes with Hex, and shadow-step into a recovering boss.",
+      "rapid": [
+        "Hex",
+        "Sucker Punch"
+      ],
+      "charged": [
+        "Sludge Bomb",
+        "Shadow Ball"
+      ],
+      "ai": "ghost",
+      "bossProfile": {
+        "patterns": [
+          "blink",
+          "tracking",
+          "spiral",
+          "mines"
+        ],
+        "range": 300,
+        "speed": 0.85,
+        "evade": 0.9,
+        "type": "Ghost"
+      },
+      "kit": [
+        "Hex",
+        "Sucker Punch",
+        "Sludge Bomb",
+        "Shadow Ball"
+      ],
+      "bossOnly": false,
+      "heightM": 1.5,
+      "combatRole": "Artillery",
+      "ability": "cursed-body",
+      "movePool": [
+        "Hex",
+        "Sucker Punch",
+        "Sludge Bomb",
+        "Shadow Ball",
+        "Shadow Punch",
+        "Rest",
+        "Night Shade"
+      ],
+      "modelFile": "assets/models/94.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Onix": {
+      "id": 95,
+      "bossOnly": false,
+      "type": [
+        "Rock",
+        "Ground"
+      ],
+      "stats": [
+        35,
+        45,
+        160,
+        30,
+        45,
+        70
+      ],
+      "weight": 210,
+      "heightM": 8.8,
+      "color": "#b9b5a2",
+      "role": "Defender",
+      "combatRole": "Defender",
+      "description": "Onix · Defender with its own curated move pool.",
+      "ai": "tank",
+      "ability": "rock-head",
+      "kit": [
+        "Rock Throw",
+        "Rock Slide",
+        "Rest",
+        "Double-Edge"
+      ],
+      "movePool": [
+        "Rock Throw",
+        "Rock Slide",
+        "Rest",
+        "Double-Edge"
+      ],
+      "rapid": [
+        "Rock Throw",
+        "Rock Slide"
+      ],
+      "charged": [
+        "Rest",
+        "Double-Edge"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "charge",
+          "stomp",
+          "rain",
+          "ring"
+        ],
+        "range": 280,
+        "speed": 0.45,
+        "evade": 0.35,
+        "type": "Rock"
+      },
+      "modelFile": "assets/models/95.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Rhyhorn": {
+      "id": 111,
+      "bossOnly": false,
+      "type": [
+        "Ground",
+        "Rock"
+      ],
+      "stats": [
+        80,
+        85,
+        95,
+        30,
+        30,
+        25
+      ],
+      "weight": 115,
+      "heightM": 1,
+      "color": "#b6c6aa",
+      "role": "Defender",
+      "combatRole": "Defender",
+      "description": "Rhyhorn · Defender with its own curated move pool.",
+      "ai": "tank",
+      "ability": "lightning-rod",
+      "kit": [
+        "Earthquake",
+        "Mud Shot",
+        "Rest",
+        "Dig"
+      ],
+      "movePool": [
+        "Earthquake",
+        "Mud Shot",
+        "Rest",
+        "Dig"
+      ],
+      "rapid": [
+        "Earthquake",
+        "Mud Shot"
+      ],
+      "charged": [
+        "Rest",
+        "Dig"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "charge",
+          "stomp",
+          "rain",
+          "ring"
+        ],
+        "range": 280,
+        "speed": 0.45,
+        "evade": 0.35,
+        "type": "Ground"
+      },
+      "modelFile": "assets/models/111.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Rhydon": {
+      "name": "Rhydon",
+      "id": 112,
+      "bossOnly": false,
+      "type": [
+        "Ground",
+        "Rock"
+      ],
+      "stats": [
+        105,
+        130,
+        120,
+        45,
+        45,
+        40
+      ],
+      "weight": 120,
+      "color": "#d6b17c",
+      "role": "Drill juggernaut",
+      "description": "Long committed charges followed by a punishable recovery.",
+      "ai": "charger",
+      "rapid": [
+        "Earthquake",
+        "Mud Shot"
+      ],
+      "charged": [
+        "Rest",
+        "Dig"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "charge",
+          "stomp",
+          "crossfire",
+          "combo"
+        ],
+        "range": 150,
+        "speed": 0.64,
+        "evade": 0.25,
+        "type": "Ground",
+        "height": 3.6
+      },
+      "heightM": 1.9,
+      "combatRole": "Defender",
+      "ability": "lightning-rod",
+      "kit": [
+        "Earthquake",
+        "Mud Shot",
+        "Rest",
+        "Dig"
+      ],
+      "movePool": [
+        "Earthquake",
+        "Mud Shot",
+        "Rest",
+        "Dig"
+      ],
+      "modelFile": "assets/models/112.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Chansey": {
+      "id": 113,
+      "bossOnly": false,
+      "type": [
+        "Normal"
+      ],
+      "stats": [
+        250,
+        5,
+        5,
+        35,
+        105,
+        50
+      ],
+      "weight": 34.6,
+      "heightM": 1.1,
+      "color": "#b6c6aa",
+      "role": "Support",
+      "combatRole": "Support",
+      "description": "Chansey · Support with its own curated move pool.",
+      "ai": "ranged",
+      "ability": "natural-cure",
+      "kit": [
+        "Swift",
+        "Body Slam",
+        "Soft-Boiled",
+        "Tackle"
+      ],
+      "movePool": [
+        "Swift",
+        "Body Slam",
+        "Soft-Boiled",
+        "Tackle"
+      ],
+      "rapid": [
+        "Swift",
+        "Body Slam"
+      ],
+      "charged": [
+        "Soft-Boiled",
+        "Tackle"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "mines",
+          "tracking",
+          "ring",
+          "blink"
+        ],
+        "range": 280,
+        "speed": 0.7,
+        "evade": 0.35,
+        "type": "Normal"
+      },
+      "modelFile": "assets/models/113.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Starmie": {
+      "id": 121,
+      "bossOnly": false,
+      "type": [
+        "Water",
+        "Psychic"
+      ],
+      "stats": [
+        60,
+        75,
+        85,
+        100,
+        85,
+        115
+      ],
+      "weight": 80,
+      "heightM": 1.1,
+      "color": "#76c6d1",
+      "role": "Support",
+      "combatRole": "Support",
+      "description": "Starmie · Support with its own curated move pool.",
+      "ai": "ranged",
+      "ability": "illuminate",
+      "kit": [
+        "Water Pulse",
+        "Water Gun",
+        "Recover",
+        "Hydro Pump"
+      ],
+      "movePool": [
+        "Water Pulse",
+        "Water Gun",
+        "Recover",
+        "Hydro Pump"
+      ],
+      "rapid": [
+        "Water Pulse",
+        "Water Gun"
+      ],
+      "charged": [
+        "Recover",
+        "Hydro Pump"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "mines",
+          "tracking",
+          "ring",
+          "blink"
+        ],
+        "range": 280,
+        "speed": 0.7,
+        "evade": 0.35,
+        "type": "Water"
+      },
+      "modelFile": "assets/models/121.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Scyther": {
+      "name": "Scyther",
+      "id": 123,
+      "bossOnly": false,
+      "type": [
+        "Bug",
+        "Flying"
+      ],
+      "stats": [
+        70,
+        110,
+        80,
+        55,
+        80,
+        105
+      ],
+      "weight": 56,
+      "color": "#b5d87f",
+      "role": "Blade hunter",
+      "description": "A blade hunter: build short landed cuts against one target, then spend them on a crossing scissor opening.",
+      "ai": "brawler",
+      "rapid": [
+        "Fury Cutter",
+        "Wing Attack"
+      ],
+      "charged": [
+        "X-Scissor",
+        "Bug Buzz"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "charge",
+          "combo",
+          "strafe",
+          "crossfire"
+        ],
+        "range": 125,
+        "speed": 1,
+        "evade": 0.95,
+        "type": "Bug",
+        "height": 3.2
+      },
+      "heightM": 1.5,
+      "combatRole": "Skirmisher",
+      "ability": "swarm",
+      "kit": [
+        "Fury Cutter",
+        "Wing Attack",
+        "X-Scissor",
+        "Bug Buzz"
+      ],
+      "movePool": [
+        "Fury Cutter",
+        "Wing Attack",
+        "X-Scissor",
+        "Bug Buzz",
+        "Roost"
+      ],
+      "modelFile": "assets/models/123.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Electabuzz": {
+      "name": "Electabuzz",
+      "id": 125,
+      "bossOnly": false,
+      "type": [
+        "Electric"
+      ],
+      "stats": [
+        65,
+        83,
+        57,
+        95,
+        85,
+        105
+      ],
+      "weight": 30,
+      "color": "#f4dc75",
+      "role": "Thunder bruiser",
+      "description": "Closes in behind electric fans, then lunges and slams.",
+      "ai": "brawler",
+      "rapid": [
+        "Thunderbolt",
+        "Thunder Shock"
+      ],
+      "charged": [
+        "Rest",
+        "Electro Ball"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "fan",
+          "charge",
+          "stomp",
+          "combo"
+        ],
+        "range": 160,
+        "speed": 0.8,
+        "evade": 0.5,
+        "type": "Electric",
+        "height": 2.9
+      },
+      "heightM": 1.1,
+      "combatRole": "Ranger",
+      "ability": "static",
+      "kit": [
+        "Thunderbolt",
+        "Thunder Shock",
+        "Rest",
+        "Electro Ball"
+      ],
+      "movePool": [
+        "Thunderbolt",
+        "Thunder Shock",
+        "Rest",
+        "Electro Ball"
+      ],
+      "modelFile": "assets/models/125.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Pinsir": {
+      "name": "Pinsir",
+      "id": 127,
+      "bossOnly": false,
+      "type": [
+        "Bug"
+      ],
+      "stats": [
+        65,
+        125,
+        100,
+        55,
+        70,
+        85
+      ],
+      "weight": 55,
+      "color": "#b5d87f",
+      "role": "Pincer grappler",
+      "description": "Advances into lunges, two-hit combos, and ground slams.",
+      "ai": "brawler",
+      "rapid": [
+        "X-Scissor",
+        "Fury Cutter"
+      ],
+      "charged": [
+        "Rest",
+        "Bug Bite"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "charge",
+          "combo",
+          "stomp",
+          "fan"
+        ],
+        "range": 115,
+        "speed": 0.75,
+        "evade": 0.4,
+        "type": "Bug",
+        "height": 3
+      },
+      "heightM": 1.5,
+      "combatRole": "Skirmisher",
+      "ability": "hyper-cutter",
+      "kit": [
+        "X-Scissor",
+        "Fury Cutter",
+        "Rest",
+        "Bug Bite"
+      ],
+      "movePool": [
+        "X-Scissor",
+        "Fury Cutter",
+        "Rest",
+        "Bug Bite"
+      ],
+      "modelFile": "assets/models/127.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Gyarados": {
+      "name": "Gyarados",
+      "id": 130,
+      "bossOnly": false,
+      "type": [
+        "Water",
+        "Flying"
+      ],
+      "stats": [
+        95,
+        125,
+        79,
+        60,
+        100,
+        81
+      ],
+      "weight": 235,
+      "color": "#83d2e8",
+      "role": "Tempest serpent",
+      "description": "Waterfall charges leave water trails; Hyper Beam commits to a long windup and recovery.",
+      "ai": "flying",
+      "rapid": [
+        "Waterfall",
+        "Hyper Beam"
+      ],
+      "charged": [
+        "Protect",
+        "Dragon Tail"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "sweep",
+          "charge",
+          "ring",
+          "rain",
+          "hyper-beam"
+        ],
+        "range": 300,
+        "speed": 0.8,
+        "evade": 0.4,
+        "type": "Water",
+        "height": 4.5
+      },
+      "heightM": 6.5,
+      "combatRole": "Ranger",
+      "ability": "intimidate",
+      "kit": [
+        "Waterfall",
+        "Hyper Beam",
+        "Protect",
+        "Dragon Tail"
+      ],
+      "movePool": [
+        "Waterfall",
+        "Hyper Beam",
+        "Protect",
+        "Dragon Tail"
+      ],
+      "modelFile": "assets/models/130.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Lapras": {
+      "name": "Lapras",
+      "id": 131,
+      "bossOnly": false,
+      "type": [
+        "Water",
+        "Ice"
+      ],
+      "stats": [
+        130,
+        85,
+        80,
+        85,
+        95,
+        60
+      ],
+      "weight": 220,
+      "color": "#a3e7f4",
+      "role": "Glacial siege",
+      "description": "A glacial siege fighter: paddle through a slowing frost wake, then plant for ice and water cannons.",
+      "ai": "siege",
+      "rapid": [
+        "Ice Shard",
+        "Water Pulse"
+      ],
+      "charged": [
+        "Ice Beam",
+        "Hydro Pump"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "rain",
+          "crossfire",
+          "ring",
+          "tracking"
+        ],
+        "range": 350,
+        "speed": 0.42,
+        "evade": 0.25,
+        "type": "Ice",
+        "height": 3.7
+      },
+      "heightM": 2.5,
+      "combatRole": "Artillery",
+      "ability": "water-absorb",
+      "kit": [
+        "Ice Shard",
+        "Water Pulse",
+        "Ice Beam",
+        "Hydro Pump"
+      ],
+      "movePool": [
+        "Ice Shard",
+        "Water Pulse",
+        "Ice Beam",
+        "Hydro Pump",
+        "Water Gun",
+        "Rest"
+      ],
+      "modelFile": "assets/models/131.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Eevee": {
+      "name": "Eevee",
+      "id": 133,
+      "type": [
+        "Normal"
+      ],
+      "stats": [
+        55,
+        55,
+        50,
+        45,
+        65,
+        55
+      ],
+      "weight": 6.5,
+      "color": "#c79a70",
+      "role": "Agile skirmisher",
+      "description": "Pressure with seeking stars, dash into a speed boost, then commit to a recoil strike.",
+      "rapid": [
+        "Swift",
+        "Quick Attack"
+      ],
+      "charged": [
+        "Shadow Ball",
+        "Double-Edge"
+      ],
+      "ai": "skirmisher",
+      "bossProfile": {
+        "patterns": [
+          "strafe",
+          "tracking",
+          "charge",
+          "fan"
+        ],
+        "range": 260,
+        "speed": 0.9,
+        "evade": 0.85,
+        "type": "Normal"
+      },
+      "kit": [
+        "Swift",
+        "Quick Attack",
+        "Shadow Ball",
+        "Double-Edge"
+      ],
+      "bossOnly": false,
+      "heightM": 0.3,
+      "combatRole": "Support",
+      "ability": "run-away",
+      "movePool": [
+        "Swift",
+        "Quick Attack",
+        "Shadow Ball",
+        "Double-Edge",
+        "Body Slam",
+        "Rest",
+        "Tackle"
+      ],
+      "modelFile": "assets/models/133.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Vaporeon": {
+      "name": "Vaporeon",
+      "id": 134,
+      "bossOnly": false,
+      "type": [
+        "Water"
+      ],
+      "stats": [
+        130,
+        65,
+        60,
+        110,
+        95,
+        65
+      ],
+      "weight": 29,
+      "color": "#83d2e8",
+      "role": "Tidal trickster",
+      "description": "Retreats into water fans, predicted bursts, and a fresh angle.",
+      "ai": "blink",
+      "rapid": [
+        "Water Pulse",
+        "Water Gun"
+      ],
+      "charged": [
+        "Rest",
+        "Hydro Pump"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "rain",
+          "fan",
+          "blink",
+          "sweep"
+        ],
+        "range": 320,
+        "speed": 0.75,
+        "evade": 0.65,
+        "type": "Water",
+        "height": 2.8
+      },
+      "heightM": 1,
+      "combatRole": "Support",
+      "ability": "water-absorb",
+      "kit": [
+        "Water Pulse",
+        "Water Gun",
+        "Rest",
+        "Hydro Pump"
+      ],
+      "movePool": [
+        "Water Pulse",
+        "Water Gun",
+        "Rest",
+        "Hydro Pump"
+      ],
+      "modelFile": "assets/models/134.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Jolteon": {
+      "name": "Jolteon",
+      "id": 135,
+      "bossOnly": false,
+      "type": [
+        "Electric"
+      ],
+      "stats": [
+        65,
+        65,
+        60,
+        110,
+        95,
+        130
+      ],
+      "weight": 24.5,
+      "color": "#f4dc75",
+      "role": "Lightning duelist",
+      "description": "Rapid side steps, electric sweeps, and radial volleys.",
+      "ai": "skirmisher",
+      "rapid": [
+        "Thunderbolt",
+        "Thunder Shock"
+      ],
+      "charged": [
+        "Rest",
+        "Electro Ball"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "strafe",
+          "sweep",
+          "ring",
+          "charge"
+        ],
+        "range": 300,
+        "speed": 1,
+        "evade": 0.95,
+        "type": "Electric",
+        "height": 2.5
+      },
+      "heightM": 0.8,
+      "combatRole": "Skirmisher",
+      "ability": "volt-absorb",
+      "kit": [
+        "Thunderbolt",
+        "Thunder Shock",
+        "Rest",
+        "Electro Ball"
+      ],
+      "movePool": [
+        "Thunderbolt",
+        "Thunder Shock",
+        "Rest",
+        "Electro Ball"
+      ],
+      "modelFile": "assets/models/135.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Flareon": {
+      "id": 136,
+      "bossOnly": false,
+      "type": [
+        "Fire"
+      ],
+      "stats": [
+        65,
+        130,
+        60,
+        95,
+        110,
+        65
+      ],
+      "weight": 25,
+      "heightM": 0.9,
+      "color": "#ed9953",
+      "role": "Ranger",
+      "combatRole": "Ranger",
+      "description": "Flareon · Ranger with its own curated move pool.",
+      "ai": "ranged",
+      "ability": "flash-fire",
+      "kit": [
+        "Flamethrower",
+        "Ember",
+        "Rest",
+        "Fire Blast"
+      ],
+      "movePool": [
+        "Flamethrower",
+        "Ember",
+        "Rest",
+        "Fire Blast"
+      ],
+      "rapid": [
+        "Flamethrower",
+        "Ember"
+      ],
+      "charged": [
+        "Rest",
+        "Fire Blast"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "fan",
+          "tracking",
+          "rain",
+          "sweep"
+        ],
+        "range": 280,
+        "speed": 0.7,
+        "evade": 0.35,
+        "type": "Fire"
+      },
+      "modelFile": "assets/models/136.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Aerodactyl": {
+      "name": "Aerodactyl",
+      "id": 142,
+      "bossOnly": false,
+      "type": [
+        "Rock",
+        "Flying"
+      ],
+      "stats": [
+        80,
+        105,
+        65,
+        60,
+        75,
+        130
+      ],
+      "weight": 59,
+      "color": "#c5d9eb",
+      "role": "Aerial ambusher",
+      "description": "An aerial ambusher: cut into a fast dive, control with arcing rocks, then commit a Rock Head rush.",
+      "ai": "flying",
+      "rapid": [
+        "Rock Throw",
+        "Wing Attack"
+      ],
+      "charged": [
+        "Rock Slide",
+        "Double-Edge"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "strafe",
+          "charge",
+          "rain",
+          "crossfire"
+        ],
+        "range": 280,
+        "speed": 1.05,
+        "evade": 0.95,
+        "type": "Flying",
+        "height": 3.3
+      },
+      "heightM": 1.8,
+      "combatRole": "Skirmisher",
+      "ability": "rock-head",
+      "kit": [
+        "Rock Throw",
+        "Wing Attack",
+        "Rock Slide",
+        "Double-Edge"
+      ],
+      "movePool": [
+        "Rock Throw",
+        "Wing Attack",
+        "Rock Slide",
+        "Double-Edge",
+        "Roost"
+      ],
+      "modelFile": "assets/models/142.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Snorlax": {
+      "name": "Snorlax",
+      "id": 143,
+      "type": [
+        "Normal"
+      ],
+      "stats": [
+        160,
+        110,
+        65,
+        65,
+        110,
+        30
+      ],
+      "weight": 460,
+      "color": "#90b8ba",
+      "role": "Heavy tank",
+      "description": "Slow foes with Lick, guard through a tackle, slam an opening, or risk Rest to recover.",
+      "rapid": [
+        "Lick",
+        "Tackle"
+      ],
+      "charged": [
+        "Body Slam",
+        "Rest"
+      ],
+      "ai": "tank",
+      "bossProfile": {
+        "patterns": [
+          "stomp",
+          "charge",
+          "rain",
+          "ring"
+        ],
+        "range": 170,
+        "speed": 0.4,
+        "evade": 0.1,
+        "type": "Normal"
+      },
+      "kit": [
+        "Lick",
+        "Tackle",
+        "Body Slam",
+        "Rest"
+      ],
+      "bossOnly": false,
+      "heightM": 2.1,
+      "combatRole": "Defender",
+      "ability": "immunity",
+      "movePool": [
+        "Lick",
+        "Tackle",
+        "Body Slam",
+        "Rest",
+        "Double-Edge"
+      ],
+      "modelFile": "assets/models/143.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Articuno": {
+      "name": "Articuno",
+      "id": 144,
+      "bossOnly": false,
+      "type": [
+        "Ice",
+        "Flying"
+      ],
+      "stats": [
+        90,
+        85,
+        100,
+        95,
+        125,
+        85
+      ],
+      "weight": 55.4,
+      "color": "#a3e7f4",
+      "role": "Frost sovereign",
+      "description": "A frost sovereign: rise through a crescent glide, slow pursuit with icy wind, then plant for ice and flying finishers.",
+      "ai": "flying",
+      "rapid": [
+        "Ice Shard",
+        "Icy Wind"
+      ],
+      "charged": [
+        "Ice Beam",
+        "Hurricane"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "rain",
+          "sweep",
+          "mines",
+          "ring"
+        ],
+        "range": 350,
+        "speed": 0.78,
+        "evade": 0.65,
+        "type": "Ice",
+        "height": 3.7
+      },
+      "heightM": 1.7,
+      "combatRole": "Artillery",
+      "ability": "pressure",
+      "kit": [
+        "Ice Shard",
+        "Icy Wind",
+        "Ice Beam",
+        "Hurricane"
+      ],
+      "movePool": [
+        "Ice Shard",
+        "Icy Wind",
+        "Ice Beam",
+        "Hurricane",
+        "Roost"
+      ],
+      "modelFile": "assets/models/144.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Dragonite": {
+      "name": "Dragonite",
+      "id": 149,
+      "bossOnly": false,
+      "type": [
+        "Dragon",
+        "Flying"
+      ],
+      "stats": [
+        91,
+        134,
+        95,
+        100,
+        100,
+        80
+      ],
+      "weight": 210,
+      "color": "#a8b2ec",
+      "role": "Sky brawler",
+      "description": "A banking sky brawler: slow pursuit with breath, close for claws or wing coverage, then commit a tracking pulse volley.",
+      "ai": "flying",
+      "rapid": [
+        "Dragon Breath",
+        "Wing Attack"
+      ],
+      "charged": [
+        "Dragon Claw",
+        "Dragon Pulse"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "strafe",
+          "charge",
+          "sweep",
+          "ring"
+        ],
+        "range": 300,
+        "speed": 0.88,
+        "evade": 0.65,
+        "type": "Dragon",
+        "height": 3.6
+      },
+      "heightM": 2.2,
+      "combatRole": "Ranger",
+      "ability": "inner-focus",
+      "kit": [
+        "Dragon Breath",
+        "Wing Attack",
+        "Dragon Claw",
+        "Dragon Pulse"
+      ],
+      "movePool": [
+        "Dragon Breath",
+        "Wing Attack",
+        "Dragon Claw",
+        "Dragon Pulse",
+        "Roost"
+      ],
+      "modelFile": "assets/models/149.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Mewtwo": {
+      "name": "Mewtwo",
+      "id": 150,
+      "bossOnly": false,
+      "type": [
+        "Psychic"
+      ],
+      "stats": [
+        106,
+        110,
+        90,
+        154,
+        90,
+        130
+      ],
+      "weight": 122,
+      "color": "#e6a7de",
+      "role": "Psychic conductor",
+      "description": "A psychic conductor: phase to new angles, fan slowing Focus, cover with shadow orbs, then plant for a marked lance.",
+      "ai": "blink",
+      "rapid": [
+        "Confusion",
+        "Psybeam"
+      ],
+      "charged": [
+        "Shadow Ball",
+        "Psychic"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "blink",
+          "tracking",
+          "crossfire",
+          "spiral",
+          "rain"
+        ],
+        "range": 370,
+        "speed": 0.64,
+        "evade": 0.4,
+        "type": "Psychic",
+        "height": 3.4,
+        "blinkRecovery": 1.15,
+        "recoveryStop": true
+      },
+      "heightM": 2,
+      "combatRole": "Artillery",
+      "ability": "pressure",
+      "kit": [
+        "Confusion",
+        "Psybeam",
+        "Shadow Ball",
+        "Psychic"
+      ],
+      "movePool": [
+        "Confusion",
+        "Psybeam",
+        "Shadow Ball",
+        "Psychic",
+        "Recover"
+      ],
+      "modelFile": "assets/models/150.js",
+      "animationSource": "authored clips retained from original asset"
+    },
+    "Seviper": {
+      "id": 336,
+      "bossOnly": false,
+      "type": [
+        "Poison"
+      ],
+      "stats": [
+        73,
+        100,
+        60,
+        100,
+        60,
+        65
+      ],
+      "weight": 52.5,
+      "heightM": 2.7,
+      "color": "#ca89c7",
+      "role": "Skirmisher",
+      "combatRole": "Skirmisher",
+      "description": "Seviper · Skirmisher with its own curated move pool.",
+      "ai": "ranged",
+      "ability": "shed-skin",
+      "kit": [
+        "Poison Tail",
+        "Bite",
+        "Coil",
+        "Venoshock"
+      ],
+      "movePool": [
+        "Poison Tail",
+        "Bite",
+        "Coil",
+        "Venoshock"
+      ],
+      "rapid": [
+        "Poison Tail",
+        "Bite"
+      ],
+      "charged": [
+        "Coil",
+        "Venoshock"
+      ],
+      "bossProfile": {
+        "patterns": [
+          "strafe",
+          "charge",
+          "combo",
+          "crossfire"
+        ],
+        "range": 280,
+        "speed": 0.7,
+        "evade": 0.7,
+        "type": "Poison"
+      },
+      "modelFile": "assets/models/336.js",
+      "animationSource": "locally authored skeletal clips; source model had no animations"
+    }
+  },
+  "moves": {
+    "Thunder Shock": {
+      "type": "Electric",
+      "power": 40,
+      "rate": 0.3,
+      "speed": 570,
+      "description": "Fast electric ball. Builds up to 3 Static marks for 4.5 seconds.",
+      "cooldown": 0.65,
+      "mark": "static"
+    },
+    "Quick Attack": {
+      "type": "Normal",
+      "power": 40,
+      "rate": 0.5,
+      "speed": 620,
+      "physical": true,
+      "kind": "melee",
+      "reach": 105,
+      "dash": 820,
+      "description": "Dash and strike forward; brief invulnerability and a short speed boost.",
+      "cooldown": 3.2,
+      "evade": 0.14,
+      "haste": 1.25
+    },
+    "Electro Ball": {
+      "type": "Electric",
+      "power": 80,
+      "speed": 430,
+      "size": 15,
+      "description": "A large electric orb. Consumes Static marks for up to 66% bonus damage.",
+      "cooldown": 5,
+      "detonate": "static"
+    },
+    "Thunderbolt": {
+      "type": "Electric",
+      "power": 90,
+      "speed": 1000,
+      "size": 10,
+      "pierce": true,
+      "visual": "beam",
+      "description": "Lock your firing direction, then release a piercing electric lance. Can interrupt a boss windup.",
+      "cooldown": 8,
+      "windup": 0.38,
+      "interrupt": true,
+      "detonate": "static"
+    },
+    "Ember": {
+      "type": "Fire",
+      "power": 40,
+      "rate": 0.36,
+      "speed": 480,
+      "description": "Fireball that burns non-Fire targets for three ticks.",
+      "cooldown": 0.7,
+      "burn": 3
+    },
+    "Scratch": {
+      "type": "Normal",
+      "power": 40,
+      "rate": 0.32,
+      "physical": true,
+      "kind": "melee",
+      "reach": 100,
+      "description": "Lunging claw sweep. Deals 35% more damage to burning targets.",
+      "cooldown": 2.1,
+      "dash": 260,
+      "exploit": "burn"
+    },
+    "Flamethrower": {
+      "type": "Fire",
+      "power": 90,
+      "speed": 530,
+      "count": 5,
+      "spread": 0.16,
+      "life": 0.6,
+      "description": "Three short flame cones. Pressure a lane and keep your target burning.",
+      "cooldown": 6,
+      "pulses": 3,
+      "pulseInterval": 0.16,
+      "burn": 2
+    },
+    "Flame Burst": {
+      "type": "Fire",
+      "power": 70,
+      "speed": 400,
+      "size": 18,
+      "visual": "lob",
+      "stun": 0.32,
+      "description": "An arcing fireball leaves a burning patch for 3 seconds.",
+      "cooldown": 7.5,
+      "windup": 0.25,
+      "field": {
+        "type": "Fire",
+        "r": 95,
+        "duration": 3,
+        "power": 18,
+        "burn": 2
+      }
+    },
+    "Water Gun": {
+      "type": "Water",
+      "power": 40,
+      "rate": 0.3,
+      "speed": 550,
+      "description": "Quick water shot that briefly slows its target.",
+      "cooldown": 0.65,
+      "slow": 0.65
+    },
+    "Tackle": {
+      "type": "Normal",
+      "power": 40,
+      "rate": 0.55,
+      "physical": true,
+      "kind": "melee",
+      "reach": 110,
+      "dash": 700,
+      "description": "A forward body dash. Reduces incoming damage by 45% for 1.5 seconds.",
+      "cooldown": 3.5,
+      "guard": 1.5
+    },
+    "Water Pulse": {
+      "type": "Water",
+      "power": 60,
+      "speed": 450,
+      "size": 16,
+      "slow": 2.4,
+      "description": "Large slowing water orb with strong knockback. Create space or set up a heavy shot.",
+      "cooldown": 4.8,
+      "knockback": 1.6
+    },
+    "Hydro Pump": {
+      "type": "Water",
+      "power": 110,
+      "speed": 850,
+      "size": 18,
+      "pierce": true,
+      "visual": "beam",
+      "description": "A delayed piercing water cannon. Recoil shifts you backward; interrupts a boss windup.",
+      "cooldown": 8,
+      "windup": 0.4,
+      "backstep": 220,
+      "interrupt": true
+    },
+    "Vine Whip": {
+      "type": "Grass",
+      "power": 45,
+      "rate": 0.48,
+      "physical": true,
+      "kind": "melee",
+      "reach": 145,
+      "slow": 1.6,
+      "description": "Long forward vine sweep. Briefly roots the target, then slows it.",
+      "cooldown": 3.4,
+      "root": 0.5
+    },
+    "Razor Leaf": {
+      "type": "Grass",
+      "power": 55,
+      "rate": 0.48,
+      "speed": 620,
+      "physical": true,
+      "pierce": true,
+      "visual": "leaf",
+      "size": 9,
+      "description": "Fast piercing leaf blade. Reliable ranged pressure.",
+      "cooldown": 0.8
+    },
+    "Seed Bomb": {
+      "type": "Grass",
+      "power": 80,
+      "speed": 390,
+      "size": 19,
+      "physical": true,
+      "visual": "lob",
+      "stun": 0.4,
+      "description": "Heavy seed leaves a slowing bramble patch. Hits slowed or rooted foes 25% harder.",
+      "cooldown": 6,
+      "windup": 0.25,
+      "exploit": "slow",
+      "field": {
+        "type": "Grass",
+        "r": 110,
+        "duration": 3,
+        "power": 12,
+        "slow": 1.1
+      }
+    },
+    "Giga Drain": {
+      "type": "Grass",
+      "power": 75,
+      "speed": 380,
+      "homing": 2.5,
+      "drain": 0.45,
+      "size": 14,
+      "description": "Seeking orb that heals for 45% of actual damage. Deals 25% extra to slowed or rooted foes.",
+      "cooldown": 8,
+      "exploit": "slow"
+    },
+    "Hex": {
+      "type": "Ghost",
+      "power": 65,
+      "rate": 0.62,
+      "speed": 380,
+      "homing": 1.7,
+      "size": 9,
+      "description": "Homing spirit. Deals 30% extra damage to a poisoned, burned, slowed, or rooted target.",
+      "cooldown": 0.9,
+      "exploit": "status"
+    },
+    "Shadow Claw": {
+      "type": "Ghost",
+      "power": 70,
+      "rate": 0.55,
+      "physical": true,
+      "kind": "melee",
+      "reach": 115,
+      "description": "A strong spectral claw sweep.",
+      "cooldown": 1.8
+    },
+    "Shadow Ball": {
+      "type": "Ghost",
+      "power": 80,
+      "speed": 430,
+      "homing": 1.1,
+      "size": 17,
+      "description": "Large seeking shadow orb. Long-range pressure with light tracking.",
+      "cooldown": 6,
+      "windup": 0.25
+    },
+    "Sludge Bomb": {
+      "type": "Poison",
+      "power": 90,
+      "speed": 370,
+      "size": 18,
+      "visual": "lob",
+      "poison": 3,
+      "description": "Arcing poison bomb leaves a toxic pool. Set up Hex against poisoned foes.",
+      "cooldown": 7,
+      "windup": 0.25,
+      "field": {
+        "type": "Poison",
+        "r": 100,
+        "duration": 3,
+        "power": 12,
+        "poison": 3
+      }
+    },
+    "Confusion": {
+      "type": "Psychic",
+      "power": 50,
+      "rate": 0.45,
+      "speed": 690,
+      "pierce": true,
+      "visual": "beam",
+      "life": 1.5,
+      "description": "Piercing psychic dart. Builds Focus marks to empower Psychic.",
+      "cooldown": 0.75,
+      "mark": "focus"
+    },
+    "Psycho Cut": {
+      "type": "Psychic",
+      "power": 70,
+      "rate": 0.58,
+      "speed": 580,
+      "physical": true,
+      "visual": "slash",
+      "pierce": true,
+      "description": "Throw a piercing crescent while stepping backward. Builds Focus for Psychic.",
+      "cooldown": 3.2,
+      "backstep": 520,
+      "mark": "focus"
+    },
+    "Psychic": {
+      "type": "Psychic",
+      "power": 90,
+      "speed": 1100,
+      "size": 14,
+      "pierce": true,
+      "visual": "beam",
+      "stun": 0.45,
+      "life": 1.6,
+      "description": "Delayed psychic lance. Consumes Focus marks for bonus damage and interrupts a boss windup.",
+      "cooldown": 7.5,
+      "windup": 0.45,
+      "detonate": "focus",
+      "interrupt": true
+    },
+    "Recover": {
+      "type": "Normal",
+      "power": 0,
+      "kind": "heal",
+      "heal": 0.25,
+      "description": "Recover 25% HP, clear burn/poison/slow/root, and briefly reduce incoming damage.",
+      "cooldown": 17,
+      "cleanse": true,
+      "guard": 0.8
+    },
+    "Mach Punch": {
+      "type": "Fighting",
+      "power": 40,
+      "rate": 0.38,
+      "physical": true,
+      "kind": "melee",
+      "reach": 110,
+      "dash": 500,
+      "description": "Gap-closing punch. Builds a short-lived combo; every third combo hit staggers.",
+      "cooldown": 0.85,
+      "combo": true
+    },
+    "Bullet Punch": {
+      "type": "Steel",
+      "power": 40,
+      "rate": 0.3,
+      "physical": true,
+      "kind": "melee",
+      "reach": 100,
+      "description": "Fast steel strike with a short guard window. Builds the melee combo.",
+      "cooldown": 1.3,
+      "combo": true,
+      "guard": 0.55
+    },
+    "Dynamic Punch": {
+      "type": "Fighting",
+      "power": 100,
+      "physical": true,
+      "kind": "melee",
+      "reach": 145,
+      "stun": 0.65,
+      "dash": 380,
+      "description": "Heavy stunning lunge. Consumes combo stacks for bonus damage and interrupts a boss windup.",
+      "cooldown": 6,
+      "windup": 0.3,
+      "consumeCombo": true,
+      "interrupt": true
+    },
+    "Close Combat": {
+      "type": "Fighting",
+      "power": 120,
+      "physical": true,
+      "kind": "melee",
+      "reach": 130,
+      "count": 3,
+      "interval": 0.13,
+      "description": "Three-hit close combo. Stay in reach; each hit advances your combo chain.",
+      "cooldown": 7.5,
+      "combo": true
+    },
+    "Swift": {
+      "type": "Normal",
+      "power": 60,
+      "rate": 0.55,
+      "speed": 460,
+      "homing": 3,
+      "visual": "star",
+      "count": 3,
+      "interval": 0.07,
+      "description": "Three seeking stars. Reliable pressure while moving; total damage is split across the burst.",
+      "cooldown": 0.85
+    },
+    "Double-Edge": {
+      "type": "Normal",
+      "power": 120,
+      "physical": true,
+      "kind": "melee",
+      "reach": 145,
+      "dash": 900,
+      "recoil": 0.2,
+      "description": "A heavy committed dash. Deals 20% extra during a speed boost, but inflicts 20% damage recoil.",
+      "cooldown": 6,
+      "exploit": "haste"
+    },
+    "Lick": {
+      "type": "Ghost",
+      "power": 30,
+      "rate": 0.4,
+      "physical": true,
+      "kind": "melee",
+      "reach": 120,
+      "slow": 2.4,
+      "description": "Short ghost-type strike. Slows the target to set up Body Slam.",
+      "cooldown": 0.8
+    },
+    "Body Slam": {
+      "type": "Normal",
+      "power": 85,
+      "physical": true,
+      "kind": "radial",
+      "reach": 155,
+      "stun": 0.6,
+      "description": "Staggering shockwave all around you. Punishes slowed foes and interrupts a boss windup.",
+      "cooldown": 6.5,
+      "windup": 0.28,
+      "interrupt": true,
+      "exploit": "slow"
+    },
+    "Rest": {
+      "type": "Psychic",
+      "power": 0,
+      "kind": "heal",
+      "heal": 0.3,
+      "recovery": 0.9,
+      "description": "Heal 30% HP and clear statuses, then remain vulnerable during a 0.9-second recovery.",
+      "cooldown": 20,
+      "cleanse": true
+    },
+    "Wing Attack": {
+      "type": "Flying",
+      "power": 60,
+      "rate": 0.48,
+      "physical": true,
+      "kind": "melee",
+      "reach": 145,
+      "description": "A lunging wing sweep that pushes the target away.",
+      "cooldown": 3,
+      "knockback": 1.8,
+      "dash": 280
+    },
+    "Fire Blast": {
+      "type": "Fire",
+      "power": 110,
+      "speed": 480,
+      "count": 5,
+      "spread": 0.12,
+      "size": 13,
+      "description": "Delayed five-fireball fan. Heavy pressure that burns non-Fire targets.",
+      "cooldown": 8,
+      "windup": 0.4,
+      "burn": 3
+    },
+    "Bite": {
+      "type": "Dark",
+      "power": 60,
+      "rate": 0.5,
+      "physical": true,
+      "kind": "melee",
+      "reach": 110,
+      "stun": 0.16,
+      "description": "Close dark-type bite. A fast opportunity to interrupt a boss windup.",
+      "cooldown": 2.4,
+      "interrupt": true
+    },
+    "Solar Beam": {
+      "type": "Grass",
+      "power": 120,
+      "speed": 1000,
+      "size": 17,
+      "visual": "beam",
+      "pierce": true,
+      "life": 1.5,
+      "description": "Commit to a long windup for a piercing solar lance. Stronger against slowed foes.",
+      "cooldown": 9,
+      "windup": 0.65,
+      "interrupt": true,
+      "exploit": "slow"
+    },
+    "Sucker Punch": {
+      "type": "Dark",
+      "power": 70,
+      "rate": 0.6,
+      "physical": true,
+      "kind": "melee",
+      "reach": 115,
+      "dash": 0,
+      "description": "Shadow-step forward and strike. Deals 35% extra while a boss is recovering.",
+      "cooldown": 4.2,
+      "blink": 150,
+      "evade": 0.16,
+      "exploit": "recovery"
+    },
+    "Boss Fire Shot": {
+      "type": "Fire",
+      "power": 48,
+      "rate": 0.6,
+      "speed": 430,
+      "size": 10,
+      "life": 2.7,
+      "description": "Boss elemental projectile.",
+      "cooldown": 1.1
+    },
+    "Boss Fire Strike": {
+      "type": "Fire",
+      "power": 65,
+      "rate": 0.7,
+      "kind": "melee",
+      "reach": 135,
+      "physical": false,
+      "description": "Boss close strike.",
+      "cooldown": 1.8
+    },
+    "Boss Fire Burst": {
+      "type": "Fire",
+      "power": 70,
+      "cost": 50,
+      "speed": 490,
+      "size": 13,
+      "life": 2.5,
+      "description": "Boss heavy projectile.",
+      "cooldown": 6.5
+    },
+    "Boss Fire Wave": {
+      "type": "Fire",
+      "power": 65,
+      "cost": 50,
+      "kind": "radial",
+      "reach": 165,
+      "description": "Boss radial shockwave.",
+      "cooldown": 6.5
+    },
+    "Boss Electric Shot": {
+      "type": "Electric",
+      "power": 48,
+      "rate": 0.6,
+      "speed": 430,
+      "size": 10,
+      "life": 2.7,
+      "description": "Boss elemental projectile.",
+      "cooldown": 1.1
+    },
+    "Boss Electric Strike": {
+      "type": "Electric",
+      "power": 65,
+      "rate": 0.7,
+      "kind": "melee",
+      "reach": 135,
+      "physical": false,
+      "description": "Boss close strike.",
+      "cooldown": 1.8
+    },
+    "Boss Electric Burst": {
+      "type": "Electric",
+      "power": 70,
+      "cost": 50,
+      "speed": 490,
+      "size": 13,
+      "life": 2.5,
+      "description": "Boss heavy projectile.",
+      "cooldown": 6.5
+    },
+    "Boss Electric Wave": {
+      "type": "Electric",
+      "power": 65,
+      "cost": 50,
+      "kind": "radial",
+      "reach": 165,
+      "description": "Boss radial shockwave.",
+      "cooldown": 6.5
+    },
+    "Boss Water Shot": {
+      "type": "Water",
+      "power": 48,
+      "rate": 0.6,
+      "speed": 430,
+      "size": 10,
+      "life": 2.7,
+      "description": "Boss elemental projectile.",
+      "cooldown": 1.1
+    },
+    "Boss Water Strike": {
+      "type": "Water",
+      "power": 65,
+      "rate": 0.7,
+      "kind": "melee",
+      "reach": 135,
+      "physical": false,
+      "description": "Boss close strike.",
+      "cooldown": 1.8
+    },
+    "Boss Water Burst": {
+      "type": "Water",
+      "power": 70,
+      "cost": 50,
+      "speed": 490,
+      "size": 13,
+      "life": 2.5,
+      "description": "Boss heavy projectile.",
+      "cooldown": 6.5
+    },
+    "Boss Water Wave": {
+      "type": "Water",
+      "power": 65,
+      "cost": 50,
+      "kind": "radial",
+      "reach": 165,
+      "description": "Boss radial shockwave.",
+      "cooldown": 6.5
+    },
+    "Boss Ice Shot": {
+      "type": "Ice",
+      "power": 48,
+      "rate": 0.6,
+      "speed": 430,
+      "size": 10,
+      "life": 2.7,
+      "description": "Boss elemental projectile.",
+      "cooldown": 1.1
+    },
+    "Boss Ice Strike": {
+      "type": "Ice",
+      "power": 65,
+      "rate": 0.7,
+      "kind": "melee",
+      "reach": 135,
+      "physical": false,
+      "description": "Boss close strike.",
+      "cooldown": 1.8
+    },
+    "Boss Ice Burst": {
+      "type": "Ice",
+      "power": 70,
+      "cost": 50,
+      "speed": 490,
+      "size": 13,
+      "life": 2.5,
+      "description": "Boss heavy projectile.",
+      "cooldown": 6.5
+    },
+    "Boss Ice Wave": {
+      "type": "Ice",
+      "power": 65,
+      "cost": 50,
+      "kind": "radial",
+      "reach": 165,
+      "description": "Boss radial shockwave.",
+      "cooldown": 6.5
+    },
+    "Boss Bug Shot": {
+      "type": "Bug",
+      "power": 48,
+      "rate": 0.6,
+      "speed": 430,
+      "size": 10,
+      "life": 2.7,
+      "description": "Boss elemental projectile.",
+      "cooldown": 1.1
+    },
+    "Boss Bug Strike": {
+      "type": "Bug",
+      "power": 65,
+      "rate": 0.7,
+      "kind": "melee",
+      "reach": 135,
+      "physical": true,
+      "description": "Boss close strike.",
+      "cooldown": 1.8
+    },
+    "Boss Bug Burst": {
+      "type": "Bug",
+      "power": 70,
+      "cost": 50,
+      "speed": 490,
+      "size": 13,
+      "life": 2.5,
+      "description": "Boss heavy projectile.",
+      "cooldown": 6.5
+    },
+    "Boss Bug Wave": {
+      "type": "Bug",
+      "power": 65,
+      "cost": 50,
+      "kind": "radial",
+      "reach": 165,
+      "description": "Boss radial shockwave.",
+      "cooldown": 6.5
+    },
+    "Boss Rock Shot": {
+      "type": "Rock",
+      "power": 48,
+      "rate": 0.6,
+      "speed": 430,
+      "size": 10,
+      "life": 2.7,
+      "description": "Boss elemental projectile.",
+      "cooldown": 1.1
+    },
+    "Boss Rock Strike": {
+      "type": "Rock",
+      "power": 65,
+      "rate": 0.7,
+      "kind": "melee",
+      "reach": 135,
+      "physical": true,
+      "description": "Boss close strike.",
+      "cooldown": 1.8
+    },
+    "Boss Rock Burst": {
+      "type": "Rock",
+      "power": 70,
+      "cost": 50,
+      "speed": 490,
+      "size": 13,
+      "life": 2.5,
+      "description": "Boss heavy projectile.",
+      "cooldown": 6.5
+    },
+    "Boss Rock Wave": {
+      "type": "Rock",
+      "power": 65,
+      "cost": 50,
+      "kind": "radial",
+      "reach": 165,
+      "description": "Boss radial shockwave.",
+      "cooldown": 6.5
+    },
+    "Boss Ground Shot": {
+      "type": "Ground",
+      "power": 48,
+      "rate": 0.6,
+      "speed": 430,
+      "size": 10,
+      "life": 2.7,
+      "description": "Boss elemental projectile.",
+      "cooldown": 1.1
+    },
+    "Boss Ground Strike": {
+      "type": "Ground",
+      "power": 65,
+      "rate": 0.7,
+      "kind": "melee",
+      "reach": 135,
+      "physical": true,
+      "description": "Boss close strike.",
+      "cooldown": 1.8
+    },
+    "Boss Ground Burst": {
+      "type": "Ground",
+      "power": 70,
+      "cost": 50,
+      "speed": 490,
+      "size": 13,
+      "life": 2.5,
+      "description": "Boss heavy projectile.",
+      "cooldown": 6.5
+    },
+    "Boss Ground Wave": {
+      "type": "Ground",
+      "power": 65,
+      "cost": 50,
+      "kind": "radial",
+      "reach": 165,
+      "description": "Boss radial shockwave.",
+      "cooldown": 6.5
+    },
+    "Boss Poison Shot": {
+      "type": "Poison",
+      "power": 48,
+      "rate": 0.6,
+      "speed": 430,
+      "size": 10,
+      "life": 2.7,
+      "description": "Boss elemental projectile.",
+      "cooldown": 1.1
+    },
+    "Boss Poison Strike": {
+      "type": "Poison",
+      "power": 65,
+      "rate": 0.7,
+      "kind": "melee",
+      "reach": 135,
+      "physical": false,
+      "description": "Boss close strike.",
+      "cooldown": 1.8
+    },
+    "Boss Poison Burst": {
+      "type": "Poison",
+      "power": 70,
+      "cost": 50,
+      "speed": 490,
+      "size": 13,
+      "life": 2.5,
+      "description": "Boss heavy projectile.",
+      "cooldown": 6.5
+    },
+    "Boss Poison Wave": {
+      "type": "Poison",
+      "power": 65,
+      "cost": 50,
+      "kind": "radial",
+      "reach": 165,
+      "description": "Boss radial shockwave.",
+      "cooldown": 6.5
+    },
+    "Boss Dragon Shot": {
+      "type": "Dragon",
+      "power": 48,
+      "rate": 0.6,
+      "speed": 430,
+      "size": 10,
+      "life": 2.7,
+      "description": "Boss elemental projectile.",
+      "cooldown": 1.1
+    },
+    "Boss Dragon Strike": {
+      "type": "Dragon",
+      "power": 65,
+      "rate": 0.7,
+      "kind": "melee",
+      "reach": 135,
+      "physical": false,
+      "description": "Boss close strike.",
+      "cooldown": 1.8
+    },
+    "Boss Dragon Burst": {
+      "type": "Dragon",
+      "power": 70,
+      "cost": 50,
+      "speed": 490,
+      "size": 13,
+      "life": 2.5,
+      "description": "Boss heavy projectile.",
+      "cooldown": 6.5
+    },
+    "Boss Dragon Wave": {
+      "type": "Dragon",
+      "power": 65,
+      "cost": 50,
+      "kind": "radial",
+      "reach": 165,
+      "description": "Boss radial shockwave.",
+      "cooldown": 6.5
+    },
+    "Boss Flying Shot": {
+      "type": "Flying",
+      "power": 48,
+      "rate": 0.6,
+      "speed": 430,
+      "size": 10,
+      "life": 2.7,
+      "description": "Boss elemental projectile.",
+      "cooldown": 1.1
+    },
+    "Boss Flying Strike": {
+      "type": "Flying",
+      "power": 65,
+      "rate": 0.7,
+      "kind": "melee",
+      "reach": 135,
+      "physical": true,
+      "description": "Boss close strike.",
+      "cooldown": 1.8
+    },
+    "Boss Flying Burst": {
+      "type": "Flying",
+      "power": 70,
+      "cost": 50,
+      "speed": 490,
+      "size": 13,
+      "life": 2.5,
+      "description": "Boss heavy projectile.",
+      "cooldown": 6.5
+    },
+    "Boss Flying Wave": {
+      "type": "Flying",
+      "power": 65,
+      "cost": 50,
+      "kind": "radial",
+      "reach": 165,
+      "description": "Boss radial shockwave.",
+      "cooldown": 6.5
+    },
+    "Boss Psychic Shot": {
+      "type": "Psychic",
+      "power": 48,
+      "rate": 0.6,
+      "speed": 430,
+      "size": 10,
+      "life": 2.7,
+      "description": "Boss elemental projectile.",
+      "cooldown": 1.1
+    },
+    "Boss Psychic Strike": {
+      "type": "Psychic",
+      "power": 65,
+      "rate": 0.7,
+      "kind": "melee",
+      "reach": 135,
+      "physical": false,
+      "description": "Boss close strike.",
+      "cooldown": 1.8
+    },
+    "Boss Psychic Burst": {
+      "type": "Psychic",
+      "power": 70,
+      "cost": 50,
+      "speed": 490,
+      "size": 13,
+      "life": 2.5,
+      "description": "Boss heavy projectile.",
+      "cooldown": 6.5
+    },
+    "Boss Psychic Wave": {
+      "type": "Psychic",
+      "power": 65,
+      "cost": 50,
+      "kind": "radial",
+      "reach": 165,
+      "description": "Boss radial shockwave.",
+      "cooldown": 6.5
+    },
+    "Bubble Beam": {
+      "type": "Water",
+      "power": 65,
+      "physical": false,
+      "cooldown": 4.5,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Bubble Beam · adapted real-time battle move.",
+      "sourceMoveId": 61,
+      "sourcePower": 65
+    },
+    "Waterfall": {
+      "type": "Water",
+      "power": 80,
+      "physical": true,
+      "cooldown": 8,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Waterfall · adapted real-time battle move.",
+      "sourceMoveId": 127,
+      "sourcePower": 80
+    },
+    "Aqua Tail": {
+      "type": "Water",
+      "power": 90,
+      "physical": true,
+      "cooldown": 5,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Aqua Tail · adapted real-time battle move.",
+      "sourceMoveId": 401,
+      "sourcePower": 90,
+      "kind": "melee",
+      "reach": 90,
+      "dash": 460,
+      "stun": 0.25
+    },
+    "Mega Drain": {
+      "type": "Grass",
+      "power": 40,
+      "physical": false,
+      "cooldown": 8,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Mega Drain · adapted real-time battle move.",
+      "sourceMoveId": 72,
+      "sourcePower": 40,
+      "drain": 0.45
+    },
+    "Rock Throw": {
+      "type": "Rock",
+      "power": 50,
+      "physical": true,
+      "cooldown": 0.85,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Rock Throw · adapted real-time battle move.",
+      "sourceMoveId": 88,
+      "sourcePower": 50
+    },
+    "Rock Slide": {
+      "type": "Rock",
+      "power": 75,
+      "physical": true,
+      "cooldown": 4.5,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Rock Slide · adapted real-time battle move.",
+      "sourceMoveId": 157,
+      "sourcePower": 75
+    },
+    "Stone Edge": {
+      "type": "Rock",
+      "power": 100,
+      "physical": true,
+      "cooldown": 8,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Stone Edge · adapted real-time battle move.",
+      "sourceMoveId": 444,
+      "sourcePower": 100,
+      "windup": 0.45,
+      "interrupt": true
+    },
+    "Rock Blast": {
+      "type": "Rock",
+      "power": 25,
+      "physical": true,
+      "cooldown": 0.85,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Rock Blast · adapted real-time battle move.",
+      "sourceMoveId": 350,
+      "sourcePower": 25
+    },
+    "Earthquake": {
+      "type": "Ground",
+      "power": 100,
+      "physical": true,
+      "cooldown": 8,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Earthquake · adapted real-time battle move.",
+      "sourceMoveId": 89,
+      "sourcePower": 100,
+      "kind": "radial",
+      "reach": 190,
+      "windup": 0.5,
+      "stun": 0.3,
+      "interrupt": true
+    },
+    "Mud Shot": {
+      "type": "Ground",
+      "power": 55,
+      "physical": false,
+      "cooldown": 4.5,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Mud Shot · adapted real-time battle move.",
+      "sourceMoveId": 341,
+      "sourcePower": 55
+    },
+    "Dig": {
+      "type": "Ground",
+      "power": 80,
+      "physical": true,
+      "cooldown": 8,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Dig · adapted real-time battle move.",
+      "sourceMoveId": 91,
+      "sourcePower": 80
+    },
+    "Psybeam": {
+      "type": "Psychic",
+      "power": 65,
+      "physical": false,
+      "cooldown": 4.5,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Psybeam · adapted real-time battle move.",
+      "sourceMoveId": 60,
+      "sourcePower": 65
+    },
+    "Psyshock": {
+      "type": "Psychic",
+      "power": 80,
+      "physical": false,
+      "cooldown": 8,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Psyshock · adapted real-time battle move.",
+      "sourceMoveId": 473,
+      "sourcePower": 80
+    },
+    "Shadow Punch": {
+      "type": "Ghost",
+      "power": 60,
+      "physical": true,
+      "cooldown": 2,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Shadow Punch · adapted real-time battle move.",
+      "sourceMoveId": 325,
+      "sourcePower": 60,
+      "kind": "melee",
+      "reach": 90,
+      "dash": 460,
+      "stun": 0.07
+    },
+    "Night Shade": {
+      "type": "Ghost",
+      "power": 0,
+      "physical": false,
+      "cooldown": 0.85,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Night Shade · adapted real-time battle move.",
+      "sourceMoveId": 101,
+      "sourcePower": null
+    },
+    "Poison Jab": {
+      "type": "Poison",
+      "power": 80,
+      "physical": true,
+      "cooldown": 5,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Poison Jab · adapted real-time battle move.",
+      "sourceMoveId": 398,
+      "sourcePower": 80,
+      "kind": "melee",
+      "reach": 90,
+      "dash": 460,
+      "stun": 0.07,
+      "poison": 3
+    },
+    "Acid": {
+      "type": "Poison",
+      "power": 40,
+      "physical": false,
+      "cooldown": 0.85,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Acid · adapted real-time battle move.",
+      "sourceMoveId": 51,
+      "sourcePower": 40
+    },
+    "Poison Sting": {
+      "type": "Poison",
+      "power": 15,
+      "physical": true,
+      "cooldown": 0.85,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Poison Sting · adapted real-time battle move.",
+      "sourceMoveId": 40,
+      "sourcePower": 15,
+      "poison": 3
+    },
+    "Brick Break": {
+      "type": "Fighting",
+      "power": 75,
+      "physical": true,
+      "cooldown": 5,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Brick Break · adapted real-time battle move.",
+      "sourceMoveId": 280,
+      "sourcePower": 75,
+      "kind": "melee",
+      "reach": 90,
+      "dash": 460,
+      "stun": 0.07
+    },
+    "Cross Chop": {
+      "type": "Fighting",
+      "power": 100,
+      "physical": true,
+      "cooldown": 5,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Cross Chop · adapted real-time battle move.",
+      "sourceMoveId": 238,
+      "sourcePower": 100,
+      "kind": "melee",
+      "reach": 90,
+      "dash": 460,
+      "stun": 0.25
+    },
+    "Karate Chop": {
+      "type": "Fighting",
+      "power": 50,
+      "physical": true,
+      "cooldown": 2,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Karate Chop · adapted real-time battle move.",
+      "sourceMoveId": 2,
+      "sourcePower": 50,
+      "kind": "melee",
+      "reach": 90,
+      "dash": 460,
+      "stun": 0.07
+    },
+    "Double Kick": {
+      "type": "Fighting",
+      "power": 30,
+      "physical": true,
+      "cooldown": 2,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Double Kick · adapted real-time battle move.",
+      "sourceMoveId": 24,
+      "sourcePower": 30,
+      "kind": "melee",
+      "reach": 90,
+      "dash": 460,
+      "stun": 0.07
+    },
+    "Air Slash": {
+      "type": "Flying",
+      "power": 75,
+      "physical": false,
+      "cooldown": 4.5,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Air Slash · adapted real-time battle move.",
+      "sourceMoveId": 403,
+      "sourcePower": 75
+    },
+    "Gust": {
+      "type": "Flying",
+      "power": 40,
+      "physical": false,
+      "cooldown": 0.85,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Gust · adapted real-time battle move.",
+      "sourceMoveId": 16,
+      "sourcePower": 40
+    },
+    "Peck": {
+      "type": "Flying",
+      "power": 35,
+      "physical": true,
+      "cooldown": 2,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Peck · adapted real-time battle move.",
+      "sourceMoveId": 64,
+      "sourcePower": 35,
+      "kind": "melee",
+      "reach": 90,
+      "dash": 460,
+      "stun": 0.07
+    },
+    "Drill Peck": {
+      "type": "Flying",
+      "power": 80,
+      "physical": true,
+      "cooldown": 5,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Drill Peck · adapted real-time battle move.",
+      "sourceMoveId": 65,
+      "sourcePower": 80,
+      "kind": "melee",
+      "reach": 90,
+      "dash": 460,
+      "stun": 0.07
+    },
+    "Aerial Ace": {
+      "type": "Flying",
+      "power": 60,
+      "physical": true,
+      "cooldown": 2,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Aerial Ace · adapted real-time battle move.",
+      "sourceMoveId": 332,
+      "sourcePower": 60,
+      "kind": "melee",
+      "reach": 90,
+      "dash": 460,
+      "stun": 0.07
+    },
+    "Bug Buzz": {
+      "type": "Bug",
+      "power": 90,
+      "physical": false,
+      "cooldown": 8,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Bug Buzz · adapted real-time battle move.",
+      "sourceMoveId": 405,
+      "sourcePower": 90,
+      "windup": 0.45,
+      "interrupt": true
+    },
+    "X-Scissor": {
+      "type": "Bug",
+      "power": 80,
+      "physical": true,
+      "cooldown": 5,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "X-Scissor · adapted real-time battle move.",
+      "sourceMoveId": 404,
+      "sourcePower": 80,
+      "kind": "melee",
+      "reach": 90,
+      "dash": 460,
+      "stun": 0.07
+    },
+    "Fury Cutter": {
+      "type": "Bug",
+      "power": 40,
+      "physical": true,
+      "cooldown": 2,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Fury Cutter · adapted real-time battle move.",
+      "sourceMoveId": 210,
+      "sourcePower": 40,
+      "kind": "melee",
+      "reach": 90,
+      "dash": 460,
+      "stun": 0.07
+    },
+    "Pin Missile": {
+      "type": "Bug",
+      "power": 25,
+      "physical": true,
+      "cooldown": 0.85,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Pin Missile · adapted real-time battle move.",
+      "sourceMoveId": 42,
+      "sourcePower": 25
+    },
+    "Bug Bite": {
+      "type": "Bug",
+      "power": 60,
+      "physical": true,
+      "cooldown": 2,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Bug Bite · adapted real-time battle move.",
+      "sourceMoveId": 450,
+      "sourcePower": 60,
+      "kind": "melee",
+      "reach": 90,
+      "dash": 460,
+      "stun": 0.07
+    },
+    "Ice Beam": {
+      "type": "Ice",
+      "power": 90,
+      "physical": false,
+      "cooldown": 8,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Ice Beam · adapted real-time battle move.",
+      "sourceMoveId": 58,
+      "sourcePower": 90,
+      "windup": 0.45,
+      "interrupt": true
+    },
+    "Aurora Beam": {
+      "type": "Ice",
+      "power": 65,
+      "physical": false,
+      "cooldown": 4.5,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Aurora Beam · adapted real-time battle move.",
+      "sourceMoveId": 62,
+      "sourcePower": 65
+    },
+    "Ice Shard": {
+      "type": "Ice",
+      "power": 40,
+      "physical": true,
+      "cooldown": 0.8,
+      "speed": 700,
+      "size": 9,
+      "life": 1.5,
+      "description": "Ice Shard · adapted real-time battle move.",
+      "sourceMoveId": 420,
+      "sourcePower": 40
+    },
+    "Blizzard": {
+      "type": "Ice",
+      "power": 110,
+      "physical": false,
+      "cooldown": 8,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Blizzard · adapted real-time battle move.",
+      "sourceMoveId": 59,
+      "sourcePower": 110,
+      "windup": 0.45,
+      "interrupt": true
+    },
+    "Icy Wind": {
+      "type": "Ice",
+      "power": 55,
+      "physical": false,
+      "cooldown": 4.5,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Icy Wind · adapted real-time battle move.",
+      "sourceMoveId": 196,
+      "sourcePower": 55
+    },
+    "Dragon Pulse": {
+      "type": "Dragon",
+      "power": 85,
+      "physical": false,
+      "cooldown": 8,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Dragon Pulse · adapted real-time battle move.",
+      "sourceMoveId": 406,
+      "sourcePower": 85
+    },
+    "Dragon Breath": {
+      "type": "Dragon",
+      "power": 60,
+      "physical": false,
+      "cooldown": 4.5,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Dragon Breath · adapted real-time battle move.",
+      "sourceMoveId": 225,
+      "sourcePower": 60
+    },
+    "Dragon Claw": {
+      "type": "Dragon",
+      "power": 80,
+      "physical": true,
+      "cooldown": 5,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Dragon Claw · adapted real-time battle move.",
+      "sourceMoveId": 337,
+      "sourcePower": 80,
+      "kind": "melee",
+      "reach": 90,
+      "dash": 460,
+      "stun": 0.07
+    },
+    "Dragon Tail": {
+      "type": "Dragon",
+      "power": 60,
+      "physical": true,
+      "cooldown": 2,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Dragon Tail · adapted real-time battle move.",
+      "sourceMoveId": 525,
+      "sourcePower": 60,
+      "kind": "melee",
+      "reach": 90,
+      "dash": 460,
+      "stun": 0.07
+    },
+    "Dragon Rage": {
+      "type": "Dragon",
+      "power": 0,
+      "physical": false,
+      "cooldown": 0.85,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Dragon Rage · adapted real-time battle move.",
+      "sourceMoveId": 82,
+      "sourcePower": null
+    },
+    "Hyper Beam": {
+      "type": "Normal",
+      "power": 150,
+      "physical": false,
+      "cooldown": 8,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Hyper Beam · adapted real-time battle move.",
+      "sourceMoveId": 63,
+      "sourcePower": 150,
+      "windup": 0.45,
+      "interrupt": true
+    },
+    "Crunch": {
+      "type": "Dark",
+      "power": 80,
+      "physical": true,
+      "cooldown": 5,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Crunch · adapted real-time battle move.",
+      "sourceMoveId": 242,
+      "sourcePower": 80,
+      "kind": "melee",
+      "reach": 90,
+      "dash": 460,
+      "stun": 0.07
+    },
+    "Iron Tail": {
+      "type": "Steel",
+      "power": 100,
+      "physical": true,
+      "cooldown": 5,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Iron Tail · adapted real-time battle move.",
+      "sourceMoveId": 231,
+      "sourcePower": 100,
+      "kind": "melee",
+      "reach": 90,
+      "dash": 460,
+      "stun": 0.25
+    },
+    "Metal Claw": {
+      "type": "Steel",
+      "power": 50,
+      "physical": true,
+      "cooldown": 2,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Metal Claw · adapted real-time battle move.",
+      "sourceMoveId": 232,
+      "sourcePower": 50,
+      "kind": "melee",
+      "reach": 90,
+      "dash": 460,
+      "stun": 0.07
+    },
+    "Synthesis": {
+      "type": "Grass",
+      "power": 0,
+      "physical": false,
+      "cooldown": 18,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Synthesis · adapted real-time battle move.",
+      "sourceMoveId": 235,
+      "sourcePower": null,
+      "kind": "heal",
+      "heal": 0.25,
+      "cleanse": false
+    },
+    "Roost": {
+      "type": "Flying",
+      "power": 0,
+      "physical": false,
+      "cooldown": 18,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Roost · adapted real-time battle move.",
+      "sourceMoveId": 355,
+      "sourcePower": null,
+      "kind": "heal",
+      "heal": 0.25,
+      "cleanse": false
+    },
+    "Soft-Boiled": {
+      "type": "Normal",
+      "power": 0,
+      "physical": false,
+      "cooldown": 18,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Soft-Boiled · adapted real-time battle move.",
+      "sourceMoveId": 135,
+      "sourcePower": null,
+      "kind": "heal",
+      "heal": 0.25,
+      "cleanse": false
+    },
+    "Protect": {
+      "type": "Normal",
+      "power": 0,
+      "physical": false,
+      "cooldown": 10,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Protect · adapted real-time battle move.",
+      "sourceMoveId": 182,
+      "sourcePower": null,
+      "kind": "utility",
+      "guard": 2
+    },
+    "Withdraw": {
+      "type": "Water",
+      "power": 0,
+      "physical": false,
+      "cooldown": 10,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Withdraw · adapted real-time battle move.",
+      "sourceMoveId": 110,
+      "sourcePower": null,
+      "kind": "utility",
+      "guard": 2
+    },
+    "Iron Defense": {
+      "type": "Steel",
+      "power": 0,
+      "physical": false,
+      "cooldown": 10,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Iron Defense · adapted real-time battle move.",
+      "sourceMoveId": 334,
+      "sourcePower": null,
+      "kind": "utility",
+      "guard": 2
+    },
+    "Reflect": {
+      "type": "Psychic",
+      "power": 0,
+      "physical": false,
+      "cooldown": 10,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Reflect · adapted real-time battle move.",
+      "sourceMoveId": 115,
+      "sourcePower": null,
+      "kind": "utility",
+      "guard": 2
+    },
+    "Agility": {
+      "type": "Psychic",
+      "power": 0,
+      "physical": false,
+      "cooldown": 7,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Agility · adapted real-time battle move.",
+      "sourceMoveId": 97,
+      "sourcePower": null,
+      "kind": "utility",
+      "haste": 3
+    },
+    "Calm Mind": {
+      "type": "Psychic",
+      "power": 0,
+      "physical": false,
+      "cooldown": 10,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Calm Mind · adapted real-time battle move.",
+      "sourceMoveId": 347,
+      "sourcePower": null,
+      "kind": "utility",
+      "guard": 2
+    },
+    "Thunder Wave": {
+      "type": "Electric",
+      "power": 0,
+      "physical": false,
+      "cooldown": 10,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Thunder Wave · adapted real-time battle move.",
+      "sourceMoveId": 86,
+      "sourcePower": null,
+      "kind": "utility",
+      "guard": 2,
+      "slow": 2.5
+    },
+    "Stun Spore": {
+      "type": "Grass",
+      "power": 0,
+      "physical": false,
+      "cooldown": 10,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Stun Spore · adapted real-time battle move.",
+      "sourceMoveId": 78,
+      "sourcePower": null,
+      "kind": "utility",
+      "guard": 2,
+      "slow": 2.5
+    },
+    "Poison Powder": {
+      "type": "Poison",
+      "power": 0,
+      "physical": false,
+      "cooldown": 10,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Poison Powder · adapted real-time battle move.",
+      "sourceMoveId": 77,
+      "sourcePower": null,
+      "kind": "utility",
+      "targetPoison": 3,
+      "reach": 500,
+      "poison": 3
+    },
+    "Toxic": {
+      "type": "Poison",
+      "power": 0,
+      "physical": false,
+      "cooldown": 10,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Toxic · adapted real-time battle move.",
+      "sourceMoveId": 92,
+      "sourcePower": null,
+      "kind": "utility",
+      "targetPoison": 3,
+      "reach": 500,
+      "poison": 3
+    },
+    "Leech Seed": {
+      "type": "Grass",
+      "power": 35,
+      "physical": false,
+      "cooldown": 8,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Leech Seed · adapted real-time battle move.",
+      "sourceMoveId": 73,
+      "sourcePower": null,
+      "drain": 0.45
+    },
+    "Disable": {
+      "type": "Normal",
+      "power": 0,
+      "physical": false,
+      "cooldown": 10,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Disable · adapted real-time battle move.",
+      "sourceMoveId": 50,
+      "sourcePower": null,
+      "kind": "utility",
+      "disable": 3,
+      "reach": 500
+    },
+    "Hurricane": {
+      "type": "Flying",
+      "power": 110,
+      "physical": false,
+      "cooldown": 8,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Hurricane · adapted real-time battle move.",
+      "sourceMoveId": 542,
+      "sourcePower": 110,
+      "windup": 0.45,
+      "interrupt": true
+    },
+    "Poison Tail": {
+      "type": "Poison",
+      "power": 50,
+      "physical": true,
+      "cooldown": 1.9,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Poison Tail · adapted real-time battle move.",
+      "sourceMoveId": 342,
+      "sourcePower": 50,
+      "kind": "melee",
+      "reach": 120,
+      "dash": 0,
+      "stun": 0.07,
+      "poison": 3
+    },
+    "Coil": {
+      "type": "Poison",
+      "power": 0,
+      "physical": false,
+      "cooldown": 9,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Coil · adapted real-time battle move.",
+      "sourceMoveId": 489,
+      "sourcePower": null,
+      "kind": "utility",
+      "buff": 4,
+      "guard": 2
+    },
+    "Venoshock": {
+      "type": "Poison",
+      "power": 65,
+      "physical": false,
+      "cooldown": 6,
+      "speed": 580,
+      "size": 9,
+      "life": 1.5,
+      "description": "Venoshock · adapted real-time battle move.",
+      "sourceMoveId": 474,
+      "sourcePower": 65,
+      "exploit": "poison"
+    }
+  },
+  "typeChart": {
+    "Ground": {
+      "Poison": 2,
+      "Rock": 2,
+      "Steel": 2,
+      "Fire": 2,
+      "Electric": 2,
+      "Bug": 0.5,
+      "Grass": 0.5,
+      "Flying": 0
+    },
+    "Electric": {
+      "Flying": 2,
+      "Water": 2,
+      "Grass": 0.5,
+      "Electric": 0.5,
+      "Dragon": 0.5,
+      "Ground": 0
+    },
+    "Bug": {
+      "Grass": 2,
+      "Psychic": 2,
+      "Dark": 2,
+      "Fighting": 0.5,
+      "Flying": 0.5,
+      "Poison": 0.5,
+      "Ghost": 0.5,
+      "Steel": 0.5,
+      "Fire": 0.5,
+      "Fairy": 0.5
+    },
+    "Ice": {
+      "Flying": 2,
+      "Ground": 2,
+      "Grass": 2,
+      "Dragon": 2,
+      "Steel": 0.5,
+      "Fire": 0.5,
+      "Water": 0.5,
+      "Ice": 0.5
+    },
+    "Dragon": {
+      "Dragon": 2,
+      "Steel": 0.5,
+      "Fairy": 0
+    },
+    "Psychic": {
+      "Fighting": 2,
+      "Poison": 2,
+      "Steel": 0.5,
+      "Psychic": 0.5,
+      "Dark": 0
+    },
+    "Fighting": {
+      "Normal": 2,
+      "Rock": 2,
+      "Steel": 2,
+      "Ice": 2,
+      "Dark": 2,
+      "Flying": 0.5,
+      "Poison": 0.5,
+      "Bug": 0.5,
+      "Psychic": 0.5,
+      "Fairy": 0.5,
+      "Ghost": 0
+    },
+    "Water": {
+      "Ground": 2,
+      "Rock": 2,
+      "Fire": 2,
+      "Water": 0.5,
+      "Grass": 0.5,
+      "Dragon": 0.5
+    },
+    "Poison": {
+      "Grass": 2,
+      "Fairy": 2,
+      "Poison": 0.5,
+      "Ground": 0.5,
+      "Rock": 0.5,
+      "Ghost": 0.5,
+      "Steel": 0
+    },
+    "Normal": {
+      "Rock": 0.5,
+      "Steel": 0.5,
+      "Ghost": 0
+    },
+    "Flying": {
+      "Fighting": 2,
+      "Bug": 2,
+      "Grass": 2,
+      "Rock": 0.5,
+      "Steel": 0.5,
+      "Electric": 0.5
+    },
+    "Ghost": {
+      "Ghost": 2,
+      "Psychic": 2,
+      "Dark": 0.5,
+      "Normal": 0
+    },
+    "Rock": {
+      "Flying": 2,
+      "Bug": 2,
+      "Fire": 2,
+      "Ice": 2,
+      "Fighting": 0.5,
+      "Ground": 0.5,
+      "Steel": 0.5
+    },
+    "Dark": {
+      "Ghost": 2,
+      "Psychic": 2,
+      "Fighting": 0.5,
+      "Dark": 0.5,
+      "Fairy": 0.5
+    },
+    "Steel": {
+      "Rock": 2,
+      "Ice": 2,
+      "Fairy": 2,
+      "Steel": 0.5,
+      "Fire": 0.5,
+      "Water": 0.5,
+      "Electric": 0.5
+    },
+    "Fairy": {
+      "Fighting": 2,
+      "Dragon": 2,
+      "Dark": 2,
+      "Poison": 0.5,
+      "Steel": 0.5,
+      "Fire": 0.5
+    },
+    "Grass": {
+      "Ground": 2,
+      "Rock": 2,
+      "Water": 2,
+      "Flying": 0.5,
+      "Poison": 0.5,
+      "Bug": 0.5,
+      "Steel": 0.5,
+      "Fire": 0.5,
+      "Grass": 0.5,
+      "Dragon": 0.5
+    },
+    "Fire": {
+      "Bug": 2,
+      "Steel": 2,
+      "Grass": 2,
+      "Ice": 2,
+      "Rock": 0.5,
+      "Fire": 0.5,
+      "Water": 0.5,
+      "Dragon": 0.5
+    }
+  },
+  "sources": {
+    "stats": "Arcade canonical catalog",
+    "moves": "Local PokéAPI move metadata and War curated learnsets",
+    "extras": "2026-10-27"
+  }
+}

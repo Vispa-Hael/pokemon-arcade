@@ -1,0 +1,52 @@
+{
+  "coil": {
+    "bones": 16,
+    "coil": 0.12613564150633869,
+    "tipTravel": 0.5946953601145581,
+    "finite": true,
+    "independent": true,
+    "frozen": true,
+    "stamina": 76
+  },
+  "recovery": {
+    "guarded": true,
+    "coil": 0,
+    "swing": 0,
+    "residual": 0
+  },
+  "tail": {
+    "damage": 25.19999999999999,
+    "poison": 3,
+    "swing": 0.5096038733950601,
+    "inv": 0,
+    "stamina": 88
+  },
+  "chain": {
+    "coils": 3,
+    "tail": true,
+    "venom": 4,
+    "hits": 25
+  },
+  "boss": {
+    "coil": true,
+    "tail": true,
+    "venom": true,
+    "history": [
+      "coil",
+      "poison-tail",
+      "venoshock",
+      "venoshock",
+      "coil",
+      "poison-tail",
+      "venoshock",
+      "venoshock",
+      "coil"
+    ]
+  },
+  "army": {
+    "units": 110,
+    "initialModels": 110,
+    "models": 110,
+    "finite": true
+  }
+}

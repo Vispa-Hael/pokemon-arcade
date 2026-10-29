@@ -1,0 +1,903 @@
+{
+  "version": 1,
+  "pins": {
+    "kanto": "00d96f7f18894055e7f1db44fa0df6462e5e4c8a",
+    "seviper": "429de1288cea0d43f5b4f56305d2276e94239d65"
+  },
+  "models": [
+    {
+      "id": 1,
+      "name": "Bulbasaur",
+      "file": "models/1.glb",
+      "bytes": 4436540,
+      "sha256": "655d63cef5edb8606d8aa38c95e32080e687b9a8550dce5cceddbaf769221306",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 2,
+      "name": "Ivysaur",
+      "file": "models/2.glb",
+      "bytes": 6050020,
+      "sha256": "baa7035a03c8d7d221e9205563073b83b89efba0a63b4ec3595674426d93ceee",
+      "source": "https://raw.githubusercontent.com/06wj/pokemon/00d96f7f18894055e7f1db44fa0df6462e5e4c8a/public/models/002/model.glb",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 3,
+      "name": "Venusaur",
+      "file": "models/3.glb",
+      "bytes": 8046340,
+      "sha256": "af4ebb0595c10597faabcfc223d12a441d164a252b196b673dd98b42e666745b",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 4,
+      "name": "Charmander",
+      "file": "models/4.glb",
+      "bytes": 3173596,
+      "sha256": "80330893c87d6b6a64ce6a83c6b620a7736488032c165c39612b7580e62920ed",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 5,
+      "name": "Charmeleon",
+      "file": "models/5.glb",
+      "bytes": 3853812,
+      "sha256": "119252b51825cfd60520dd6a65120938e988c5fe92c098be1a5002118d66d920",
+      "source": "https://raw.githubusercontent.com/06wj/pokemon/00d96f7f18894055e7f1db44fa0df6462e5e4c8a/public/models/005/model.glb",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 6,
+      "name": "Charizard",
+      "file": "models/6.glb",
+      "bytes": 7238092,
+      "sha256": "3282da7efe1e4a070d37a648d5af3d105365ec1a6320a4f572bb1b4307f5ba0a",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 7,
+      "name": "Squirtle",
+      "file": "models/7.glb",
+      "bytes": 4546268,
+      "sha256": "aaafb1ac704552e781765fadd8adf3ade1a94587ab1c1a418295579390f944e9",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 8,
+      "name": "Wartortle",
+      "file": "models/8.glb",
+      "bytes": 4535740,
+      "sha256": "68c1277cf570426484564d7ea0ee55d4ca2bf17323021567ebe9eaed2bff38c0",
+      "source": "https://raw.githubusercontent.com/06wj/pokemon/00d96f7f18894055e7f1db44fa0df6462e5e4c8a/public/models/008/model.glb",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 9,
+      "name": "Blastoise",
+      "file": "models/9.glb",
+      "bytes": 7597532,
+      "sha256": "759ad9d4c1851d3950e87a0bd747a40c5c8c8ed406b31bd5a4b4b67bbcb635b0",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 12,
+      "name": "Butterfree",
+      "file": "models/12.glb",
+      "bytes": 682356,
+      "sha256": "30287d72ac18bede9be36a217a517816c004d54ac668a42708f37d394058ff88",
+      "source": "https://raw.githubusercontent.com/06wj/pokemon/00d96f7f18894055e7f1db44fa0df6462e5e4c8a/public/models/012/model.glb",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 15,
+      "name": "Beedrill",
+      "file": "models/15.glb",
+      "bytes": 684720,
+      "sha256": "15395ba2574fef8780a7d2086a26cede930413b08982aac7a93193a1eb8513e0",
+      "source": "https://raw.githubusercontent.com/06wj/pokemon/00d96f7f18894055e7f1db44fa0df6462e5e4c8a/public/models/015/model.glb",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 18,
+      "name": "Pidgeot",
+      "file": "models/18.glb",
+      "bytes": 1268292,
+      "sha256": "d14e888f807920d063a80cbe9c24f4da7c894e45c608c5fb11e22d78bb1f4130",
+      "source": "https://raw.githubusercontent.com/06wj/pokemon/00d96f7f18894055e7f1db44fa0df6462e5e4c8a/public/models/018/model.glb",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 22,
+      "name": "Fearow",
+      "file": "models/22.glb",
+      "bytes": 1246888,
+      "sha256": "b6447283ee086d005c377165ced5b10d7e14fe59d22bf6dfc6697577021ada58",
+      "source": "https://raw.githubusercontent.com/06wj/pokemon/00d96f7f18894055e7f1db44fa0df6462e5e4c8a/public/models/022/model.glb",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 25,
+      "name": "Pikachu",
+      "file": "models/25.glb",
+      "bytes": 7344736,
+      "sha256": "5c9e14325cd7f2d4fcf8b9a6ba3a3bcd0c5947c2fd5b102de24643014a9c758c",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 26,
+      "name": "Raichu",
+      "file": "models/26.glb",
+      "bytes": 5769908,
+      "sha256": "7c45392537e65810f9f61378787748e9a26e54724fffc7f8c48d80f15523ca20",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 31,
+      "name": "Nidoqueen",
+      "file": "models/31.glb",
+      "bytes": 802540,
+      "sha256": "30ed20188ccbed0b98baceec05d6ba27599473a0b5b00327b4b834c4320f51d1",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 34,
+      "name": "Nidoking",
+      "file": "models/34.glb",
+      "bytes": 856844,
+      "sha256": "5e4006918f6b3cce210a42471abadbe7d9ea1dfcd43cf0383c65236b00f565db",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 38,
+      "name": "Ninetales",
+      "file": "models/38.glb",
+      "bytes": 6202404,
+      "sha256": "f90e246daadf45168884fad084f97d1d59dbe75fd24bf42b43a1a3307c1e5026",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 54,
+      "name": "Psyduck",
+      "file": "models/54.glb",
+      "bytes": 3747856,
+      "sha256": "052ee4ea5f6c013623a6649b2c43ff6fc26960e234d3b8aa160047e3ef6fd70d",
+      "source": "https://raw.githubusercontent.com/06wj/pokemon/00d96f7f18894055e7f1db44fa0df6462e5e4c8a/public/models/054/model.glb",
+      "originalSha256": "052ee4ea5f6c013623a6649b2c43ff6fc26960e234d3b8aa160047e3ef6fd70d",
+      "animationSource": "authored clips retained from original asset",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ]
+    },
+    {
+      "id": 59,
+      "name": "Arcanine",
+      "file": "models/59.glb",
+      "bytes": 8033232,
+      "sha256": "ae85c50f1020467b12b3b177f6bd9f0138d23dacf20cab90547ef02b16111122",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 63,
+      "name": "Abra",
+      "file": "models/63.glb",
+      "bytes": 971952,
+      "sha256": "e37e701b6ef6ec5a03023c3039811cfbfd8cdcfeecc0b895dc033dc62f0c7885",
+      "source": "https://raw.githubusercontent.com/06wj/pokemon/00d96f7f18894055e7f1db44fa0df6462e5e4c8a/public/models/063/model.glb",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 65,
+      "name": "Alakazam",
+      "file": "models/65.glb",
+      "bytes": 1569892,
+      "sha256": "9409c76f9b20c2f9972c9af143bc167f4cb861810278f56ae6ae3dd82713b761",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 66,
+      "name": "Machop",
+      "file": "models/66.glb",
+      "bytes": 849952,
+      "sha256": "889b745b0ea48a8a2a1abd96c3a6dd58f3f9152955ad028325eac0180cfacd66",
+      "source": "https://raw.githubusercontent.com/06wj/pokemon/00d96f7f18894055e7f1db44fa0df6462e5e4c8a/public/models/066/model.glb",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 67,
+      "name": "Machoke",
+      "file": "models/67.glb",
+      "bytes": 928740,
+      "sha256": "e407b5c047ee2013b10dd383ded9e64ce4dd2ab616c786e4c7c961f895a5f4bd",
+      "source": "https://raw.githubusercontent.com/06wj/pokemon/00d96f7f18894055e7f1db44fa0df6462e5e4c8a/public/models/067/model.glb",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 68,
+      "name": "Machamp",
+      "file": "models/68.glb",
+      "bytes": 1520024,
+      "sha256": "134862d4292286fc784b9f4099b1366fe8979fb37efaa802b6eaaa2cad40f256",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 74,
+      "name": "Geodude",
+      "file": "models/74.glb",
+      "bytes": 6885560,
+      "sha256": "71a92bcf9c6823cc0c310413a35e37320e52db171d0fd58aa909fd09bd6b5e30",
+      "source": "https://raw.githubusercontent.com/06wj/pokemon/00d96f7f18894055e7f1db44fa0df6462e5e4c8a/public/models/074/model.glb",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 76,
+      "name": "Golem",
+      "file": "models/76.glb",
+      "bytes": 7384708,
+      "sha256": "4fee12e82fd788394e0fd87eb4eecaa9abf053ab27d9f258aed76643f665985a",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 78,
+      "name": "Rapidash",
+      "file": "models/78.glb",
+      "bytes": 1461120,
+      "sha256": "403c1c8155cd89117bee2ccfa9cbdeab36999bd20847491a101daa7c309c943f",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 87,
+      "name": "Dewgong",
+      "file": "models/87.glb",
+      "bytes": 3275804,
+      "sha256": "899edd2f543e027e8c4e2fe6023f7dd21d9199c031a84a2078a12e055e82d372",
+      "source": "https://raw.githubusercontent.com/06wj/pokemon/00d96f7f18894055e7f1db44fa0df6462e5e4c8a/public/models/087/model.glb",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 91,
+      "name": "Cloyster",
+      "file": "models/91.glb",
+      "bytes": 4534844,
+      "sha256": "f463c74a1abdc81e35ec9480974a7deb7fabc23d86731b36d45e74775653feb6",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 92,
+      "name": "Gastly",
+      "file": "models/92.glb",
+      "bytes": 1627348,
+      "sha256": "9bc3cd508a6bf01ec83b0e9c94d9ec3da6b9a25482196e603c449050deea6820",
+      "source": "https://raw.githubusercontent.com/06wj/pokemon/00d96f7f18894055e7f1db44fa0df6462e5e4c8a/public/models/092/model.glb",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 93,
+      "name": "Haunter",
+      "file": "models/93.glb",
+      "bytes": 2142604,
+      "sha256": "f1c16d6a70a9fd8fdf03ec093c9643681b3aeab680a9479d30f532bb8d2f0d33",
+      "source": "https://raw.githubusercontent.com/06wj/pokemon/00d96f7f18894055e7f1db44fa0df6462e5e4c8a/public/models/093/model.glb",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 94,
+      "name": "Gengar",
+      "file": "models/94.glb",
+      "bytes": 2562652,
+      "sha256": "c631fdac52a9d91775983a63187b748a0c4e765038bc2f657ffc1a480ee1d557",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 95,
+      "name": "Onix",
+      "file": "models/95.glb",
+      "bytes": 699472,
+      "sha256": "dde5db70bb22154a2c4cbd06fa2ccc4795051246455679d59936b2d636d0658f",
+      "source": "https://raw.githubusercontent.com/06wj/pokemon/00d96f7f18894055e7f1db44fa0df6462e5e4c8a/public/models/095/model.glb",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 111,
+      "name": "Rhyhorn",
+      "file": "models/111.glb",
+      "bytes": 5923620,
+      "sha256": "da7a94967c4b4a1411e9c136a481a6f70311e641aa240ec07f424cc2713617b2",
+      "source": "https://raw.githubusercontent.com/06wj/pokemon/00d96f7f18894055e7f1db44fa0df6462e5e4c8a/public/models/111/model.glb",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 112,
+      "name": "Rhydon",
+      "file": "models/112.glb",
+      "bytes": 5710280,
+      "sha256": "ad8c03c33b8ceabe370a26e11173588065591b4ca81f86c9da54cfab7034223a",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 113,
+      "name": "Chansey",
+      "file": "models/113.glb",
+      "bytes": 3246320,
+      "sha256": "b6dc66b8b9ae663a27742623a40a0a29e662a305524820363f492d5f2c04c6a6",
+      "source": "https://raw.githubusercontent.com/06wj/pokemon/00d96f7f18894055e7f1db44fa0df6462e5e4c8a/public/models/113/model.glb",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 121,
+      "name": "Starmie",
+      "file": "models/121.glb",
+      "bytes": 660408,
+      "sha256": "b60ad9a10029afa1fc981357e107ad45548a3068846913394aa9bd1f922d3adf",
+      "source": "https://raw.githubusercontent.com/06wj/pokemon/00d96f7f18894055e7f1db44fa0df6462e5e4c8a/public/models/121/model.glb",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 123,
+      "name": "Scyther",
+      "file": "models/123.glb",
+      "bytes": 3290148,
+      "sha256": "4039c8ce51041e4d367f4c79ffbffc3dbc22e5e17f4edceef01022a18036a324",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 125,
+      "name": "Electabuzz",
+      "file": "models/125.glb",
+      "bytes": 5377068,
+      "sha256": "58700ca3733e20903eb5071fa9da229e1ef1ce07a6875537fa057d60bdf18569",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 127,
+      "name": "Pinsir",
+      "file": "models/127.glb",
+      "bytes": 895864,
+      "sha256": "8e7368488cb31aaf8acb89d39b05d622ec39ae2fcd6926fd5cd6a8190ec5dbeb",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 130,
+      "name": "Gyarados",
+      "file": "models/130.glb",
+      "bytes": 5668360,
+      "sha256": "058efa0b961869bfff9b3c87c4655ae9b384af543ef7d073245fc52c950882a7",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 131,
+      "name": "Lapras",
+      "file": "models/131.glb",
+      "bytes": 4806472,
+      "sha256": "d234d68b7794937cf825ecc84c162fe0156f4d009c28dfb7f3a895e2df3fa3bf",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 133,
+      "name": "Eevee",
+      "file": "models/133.glb",
+      "bytes": 3344216,
+      "sha256": "9760a789048a76192afbf18dd1d5dbc6a780b0267a7ff953396384debaa19bd9",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 134,
+      "name": "Vaporeon",
+      "file": "models/134.glb",
+      "bytes": 4825716,
+      "sha256": "4e4e93c8890fc3f685a9dc931a6eeaf39ab086ac0b039922af5ea53a028a0836",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 135,
+      "name": "Jolteon",
+      "file": "models/135.glb",
+      "bytes": 5929108,
+      "sha256": "216ecc41df1c784d883a4bb2c7e098b82ab6a0307eadf0be27a76d037ab978aa",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 136,
+      "name": "Flareon",
+      "file": "models/136.glb",
+      "bytes": 5507192,
+      "sha256": "1c1de95bda4c90a6d3f352df8bc931bba00b44d6e9bc1b0285bc255913eff992",
+      "source": "https://raw.githubusercontent.com/06wj/pokemon/00d96f7f18894055e7f1db44fa0df6462e5e4c8a/public/models/136/model.glb",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 142,
+      "name": "Aerodactyl",
+      "file": "models/142.glb",
+      "bytes": 965400,
+      "sha256": "311bd8a0e399b97cee3e9746f70d43ce7827c05a5450d14dd937f7cc3f7c19a9",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 143,
+      "name": "Snorlax",
+      "file": "models/143.glb",
+      "bytes": 2963412,
+      "sha256": "b49437acbb7485d092373940ca66425318660fe1237663160a6f8386ec5620ae",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 144,
+      "name": "Articuno",
+      "file": "models/144.glb",
+      "bytes": 7081264,
+      "sha256": "ba316f3ad4d40be1baac1dc06701b7c6286beb32d7ad9bd836da1dbf5aba8de7",
+      "source": "https://raw.githubusercontent.com/06wj/pokemon/00d96f7f18894055e7f1db44fa0df6462e5e4c8a/public/models/144/model.glb",
+      "originalSha256": "ba316f3ad4d40be1baac1dc06701b7c6286beb32d7ad9bd836da1dbf5aba8de7",
+      "animationSource": "authored clips retained from original asset",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ]
+    },
+    {
+      "id": 149,
+      "name": "Dragonite",
+      "file": "models/149.glb",
+      "bytes": 6089268,
+      "sha256": "159d58225012cd6919eda06119c3b8e0a607da57627e2ca3fbfbb329a671f7cb",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 150,
+      "name": "Mewtwo",
+      "file": "models/150.glb",
+      "bytes": 3707764,
+      "sha256": "f29ed4c0081a5e600543e3ae35476af596418ca3dbcb6bdf9bbfa73f842542b2",
+      "source": "Existing Arena model collection (copied asset only)",
+      "animations": [
+        "attack",
+        "happy",
+        "idle",
+        "run",
+        "sleep",
+        "walk"
+      ],
+      "animationSource": "authored clips retained from original asset"
+    },
+    {
+      "id": 336,
+      "name": "Seviper",
+      "file": "models/336.glb",
+      "bytes": 373360,
+      "sha256": "4a6e7568782e34738b0c43bc5498577dc4f3b081b2d55c668f31daaaacf3ee7b",
+      "source": "https://raw.githubusercontent.com/Pokemon-3D-api/assets/429de1288cea0d43f5b4f56305d2276e94239d65/models/opt/regular/336.glb",
+      "originalSha256": "025429fa95bd72f41c713ee86fa3bb314acbedfabfbf1ee316bdcabd8b8cbec4",
+      "animationSource": "locally authored skeletal clips; source model had no animations",
+      "author": "nguyenlouis32",
+      "license": "CC-BY-4.0",
+      "sourcePage": "https://sketchfab.com/3d-models/seviper-802b0d18ce4247ab92ae8254cb2d0539",
+      "modifications": "Draco decoded at import; idle, walk, run, attack, happy and sleep skeletal clips added locally; original textures and rig retained",
+      "animations": [
+        "idle",
+        "walk",
+        "run",
+        "attack",
+        "happy",
+        "sleep"
+      ]
+    }
+  ]
+}

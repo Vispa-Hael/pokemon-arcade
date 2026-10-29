@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "species": {
+    "Gyarados": {
+      "modelSha256": "058efa0b961869bfff9b3c87c4655ae9b384af543ef7d073245fc52c950882a7",
+      "referenceBone": "upper_jaw",
+      "referencePose": "idle at time zero, measured in the native Three.js renderer",
+      "idleBone": {
+        "right": -0.004476072057547387,
+        "height": 0.5552121367013568,
+        "forward": 1.0698132640735216
+      },
+      "beamMuzzle": {
+        "right": -0.0045,
+        "height": 0.5552,
+        "forward": 1.16
+      },
+      "note": "Offsets are fractions of normalized species height. Forward clearance places the launch beyond the jaw mesh."
+    }
+  }
+}

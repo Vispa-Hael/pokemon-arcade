@@ -11,3 +11,13 @@ work/
 .env.*
 !.env.example
 *.local
+
+# Tank's existing browser distribution is its editable source, not a generated build.
+!games/pokemon-tank/poke-tank/dist/
+!games/pokemon-tank/poke-tank/dist/**
+games/pokemon-tank/poke-tank/.openai/
+games/pokemon-tank/*.tar.gz
+!games/starting-eleven/eleven/dist/
+!games/starting-eleven/eleven/dist/**
+games/starting-eleven/eleven/.openai/
+games/starting-eleven/*.tar.gz

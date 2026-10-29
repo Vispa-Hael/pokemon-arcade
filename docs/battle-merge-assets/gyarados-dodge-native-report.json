@@ -1,0 +1,29 @@
+{
+  "result": {
+    "kind": "serpent-turn",
+    "stamina": 66,
+    "side": 53.884381854884566,
+    "rotation": [
+      -0.08758368872374026,
+      0,
+      0.31931485543635313,
+      "XYZ"
+    ],
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "frozen": true,
+    "finite": true
+  },
+  "recovery": {
+    "done": true,
+    "finite": true,
+    "position": [
+      0,
+      0,
+      0
+    ]
+  }
+}

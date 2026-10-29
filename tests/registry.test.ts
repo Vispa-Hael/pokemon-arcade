@@ -7,8 +7,8 @@ const games=Object.values(modules).map(m=>m.default);
 const registration:GameRegistration={id:'test-game',name:'Test game',version:'1.2.3',route:'/games/test-game',capabilities:{launch:'inline',pokemonData:'shared-catalog',saves:'none'}};
 afterEach(()=>vi.restoreAllMocks());
 it('supports minimal metadata without gameplay, player services or hub presentation',()=>{const registry=registerMetadata([registration]);expect(registry.get('test-game')).toBe(registration);expect([...registry.keys()]).toEqual(['test-game']);expect(registerMetadata([]).size).toBe(0);});
-it('keeps all six stable IDs and routes and declares their existing integration boundaries',()=>{
- const expected={arena:['iframe','independent','none'],chess:['iframe','independent','game'],guess:['inline','shared-catalog','hub'],'jungle-caravan':['inline','shared-catalog','hub'],'pocket-capsule-monsters':['inline','shared-catalog','hub'],'pokemon-skate':['iframe','independent','game']};
+it('keeps the original six IDs and the three new standalone routes and declares their existing integration boundaries',()=>{
+ const expected={arena:['iframe','independent','none'],chess:['iframe','independent','game'],guess:['inline','shared-catalog','hub'],'jungle-caravan':['inline','shared-catalog','hub'],'pocket-capsule-monsters':['inline','shared-catalog','hub'],'pokemon-skate':['iframe','independent','game'],'pokemon-tank':['iframe','independent','game'],'pokemon-war':['iframe','independent','none'],'starting-eleven':['iframe','independent','game']};
  const registry=createRegistry(games);expect([...registry.keys()].sort()).toEqual(Object.keys(expected).sort());
  for(const [id,[launch,pokemonData,saves]] of Object.entries(expected)){const game=registry.get(id)!;expect(game.route).toBe('/games/'+id);expect(routeGame('#'+game.route)).toBe(id);expect(game.capabilities).toEqual({launch,pokemonData,saves});expect(()=>validateRegistration(game)).not.toThrow();}
 });
@@ -23,3 +23,4 @@ it('registration does not mount games, read or rewrite saves, scores or settings
  createRegistry(entries);expect(mount).not.toHaveBeenCalled();expect(read).not.toHaveBeenCalled();expect(write).not.toHaveBeenCalled();expect(remove).not.toHaveBeenCalled();expect(entries.map(game=>JSON.stringify(game))).toEqual(before);
  for(const [key,value] of Object.entries(saved))expect(localStorage.getItem(key)).toBe(value);
 });
+

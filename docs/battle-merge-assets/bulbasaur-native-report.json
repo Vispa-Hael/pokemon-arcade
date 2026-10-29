@@ -1,0 +1,22 @@
+{
+  "opening": {
+    "kind": "vine-vault",
+    "anchor": {
+      "x": 490,
+      "y": 370
+    },
+    "catches": 1,
+    "stamina": 70,
+    "root": 0.18333333333333335,
+    "slow": 1.0333333333333339,
+    "hop": 0.06355333287235022,
+    "vines": 1,
+    "label": "VINE VAULT · DODGE 1.0s"
+  },
+  "recovery": {
+    "frozen": true,
+    "after": 0,
+    "reset": 0,
+    "motion": null
+  }
+}

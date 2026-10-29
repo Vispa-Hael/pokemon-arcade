@@ -1,0 +1,60 @@
+{
+  "volley": {
+    "kit": [
+      "Thunder Shock",
+      "Iron Tail",
+      "Thunderbolt",
+      "Electro Ball"
+    ],
+    "stamina": 76,
+    "orbs": 1,
+    "pending": 0,
+    "finite": true
+  },
+  "auto": {
+    "hits": 37,
+    "names": [
+      "Thunder Shock",
+      "Electro Ball",
+      "Thunderbolt",
+      "Iron Tail"
+    ],
+    "markedDischarges": 6,
+    "finite": true
+  },
+  "boss": {
+    "hits": 20,
+    "names": [
+      "Thunder Shock",
+      "Iron Tail",
+      "Thunderbolt",
+      "Electro Ball"
+    ],
+    "history": [
+      "thunder-shock",
+      "iron-tail",
+      "thunderbolt",
+      "thunder-shock",
+      "iron-tail",
+      "electro-ball",
+      "thunder-shock",
+      "iron-tail",
+      "thunderbolt",
+      "thunder-shock",
+      "iron-tail",
+      "electro-ball",
+      "thunder-shock",
+      "iron-tail",
+      "thunderbolt",
+      "thunder-shock",
+      "iron-tail",
+      "electro-ball",
+      "thunder-shock",
+      "iron-tail",
+      "thunder-shock",
+      "thunderbolt"
+    ],
+    "markedDischarges": 6,
+    "finite": true
+  }
+}

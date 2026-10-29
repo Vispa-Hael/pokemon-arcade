@@ -1,0 +1,28 @@
+{
+  "pose": {
+    "floating": 0.2843782038501395,
+    "ward": 1,
+    "opacity": 0.8,
+    "stamina": 70,
+    "inv": 0,
+    "frozen": true
+  },
+  "recovery": {
+    "motion": null,
+    "wards": 0,
+    "floating": 0,
+    "disposed": true
+  },
+  "intercept": {
+    "protected": true,
+    "focus": 1,
+    "spent": true,
+    "shots": 0,
+    "fields": 0
+  },
+  "chain": {
+    "setup": true,
+    "psychic": 3,
+    "hits": 31
+  }
+}

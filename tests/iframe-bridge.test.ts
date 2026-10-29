@@ -1,0 +1,73 @@
+// @vitest-environment jsdom
+import {afterEach,expect,it,vi} from 'vitest';
+import {createIframeClient,createIframeHostBridge} from '../src/shared/platform/iframe-bridge';
+import {connectPlatformIframe} from '../src/shared/platform/platform-iframe';
+import {BRIDGE_CHANNEL,type BridgeCapability,type BridgeRequest} from '../src/shared/platform/bridge-contracts';
+import {createPlatformServices} from '../src/shared/platform/services';
+import {PlayerServices} from '../src/shared/player';
+import {CharacterDatabase,type Catalog} from '../src/data/model';
+import {createRegistry} from '../src/shared/game';
+import raw from '../src/data/catalog.json';
+import chess from '../src/games/chess';
+import arena from '../src/games/arena';
+import type {DeviceSnapshot,GameLifecycle} from '../src/shared/platform/contracts';
+
+const cleanup:(()=>void)[]=[];
+afterEach(()=>{cleanup.splice(0).reverse().forEach(off=>off());vi.restoreAllMocks();vi.useRealTimers();document.body.replaceChildren();});
+const flush=async()=>{for(let n=0;n<24;n++)await Promise.resolve();};
+const permissions:BridgeCapability[]=['device','viewport','lifecycle','profile.read','save.read','save.write','navigation'];
+function transport(id='chess'){
+ const frame=document.createElement('iframe');frame.src='https://games.example/'+id+'/';document.body.append(frame);const parent=frame.ownerDocument.defaultView!,child=frame.contentWindow!,parentOrigin=window.location.origin,childOrigin='https://games.example';
+ // Vitest's global Window proxy differs from jsdom's parent Window. Keep the
+ // simulated source identities aligned, just as real postMessage does.
+ Object.defineProperty(child,'parent',{configurable:true,value:parent});
+ const sentToChild:Record<string,unknown>[]=[],sentToHost:Record<string,unknown>[]=[];let dropHost=false,dropChild=false;
+ vi.spyOn(child,'postMessage').mockImplementation((data:unknown,target: string|WindowPostMessageOptions='/')=>{
+  sentToChild.push(structuredClone(data) as Record<string,unknown>);if(dropHost||(typeof target==='string'?target:target.targetOrigin)!==childOrigin)return;
+  void Promise.resolve().then(()=>child.dispatchEvent(new MessageEvent('message',{data:structuredClone(data),origin:parentOrigin,source:parent})));
+ });
+ vi.spyOn(parent,'postMessage').mockImplementation((data:unknown,target: string|WindowPostMessageOptions='/')=>{
+  sentToHost.push(structuredClone(data) as Record<string,unknown>);if(dropChild||(typeof target==='string'?target:target.targetOrigin)!==parentOrigin)return;
+  void Promise.resolve().then(()=>window.dispatchEvent(new MessageEvent('message',{data:structuredClone(data),origin:childOrigin,source:child})));
+ });
+ cleanup.push(()=>frame.remove());
+ return {frame,child,parentOrigin,childOrigin,sentToChild,sentToHost,dropHost:(value=true)=>{dropHost=value;},dropChild:(value=true)=>{dropChild=value;},toHost(data:unknown,origin=childOrigin,source:Window=child){window.dispatchEvent(new MessageEvent('message',{data,origin,source}));},toChild(data:unknown,origin=parentOrigin,source:Window=window){child.dispatchEvent(new MessageEvent('message',{data,origin,source}));}};
+}
+function pair(caps:BridgeCapability[]=['profile.read'],handler=vi.fn<(request:BridgeRequest)=>unknown>(()=>({version:1,id:'local-test',displayName:'Trainer'} as unknown))){
+ const wire=transport(),host=createIframeHostBridge(wire.frame,{gameId:'chess',childOrigin:wire.childOrigin,permissions:caps,handleRequest:handler,handshakeTimeoutMs:100,requestTimeoutMs:100,heartbeatMs:1000,disconnectTimeoutMs:3000});
+ const client=createIframeClient({gameId:'chess',parentOrigin:wire.parentOrigin,capabilities:permissions,window:wire.child,handshakeTimeoutMs:100,requestTimeoutMs:100,heartbeatMs:1000,disconnectTimeoutMs:3000});cleanup.push(()=>host.dispose(),()=>client.dispose());return {...wire,host,client,handler};
+}
+it('negotiates only permitted capabilities and exposes authorized profile RPC',async()=>{const {host,client}=pair();await flush();expect(host.status()).toMatchObject({version:1,state:'ready',capabilities:['profile.read']});expect(client.status().capabilities).toEqual(['profile.read']);await expect(client.profile.get()).resolves.toMatchObject({displayName:'Trainer'});await expect(client.saves.store({version:1})).rejects.toMatchObject({code:'forbidden'});});
+it.each([chess,arena])('allows a representative $id client to use the same lifecycle, viewport, profile, navigation and scoped-save API',async game=>{
+ localStorage.clear();localStorage.setItem('pokemon-chess-session','legacy bytes');localStorage.setItem('pokemon-chess-puzzles','legacy puzzles');const wire=transport(game.id),controller=new AbortController(),player=new PlayerServices(localStorage),characters=new CharacterDatabase(raw as Catalog);
+ const snapshot:DeviceSnapshot={version:1,viewport:{width:390,height:844,layout:'mobile'},input:{touch:true,finePointer:false,coarsePointer:true,hover:false,gamepad:false,keyboard:'unknown'},webgl2:true,fullscreen:false,reducedMotion:false};
+ const device={version:1 as const,snapshot:()=>snapshot,subscribe:vi.fn(()=>vi.fn())},visibility=new Set<(state:'visible'|'hidden')=>void>();const lifecycle:GameLifecycle={version:1,signal:controller.signal,visibility:()=> 'visible',onVisibilityChange(listener){visibility.add(listener);return ()=>{visibility.delete(listener);};}};
+ const services=createPlatformServices(player,characters,device,createRegistry([chess,arena])),platform=services.forGame(game.id,lifecycle);const library=vi.spyOn(platform.navigation,'library').mockImplementation(()=>{});
+ const validator=(value:unknown)=>!!value&&typeof value==='object'&&'version' in value&&value.version===1&&'turn' in value&&typeof value.turn==='number';
+ const host=connectPlatformIframe(wire.frame,platform,{childOrigin:wire.childOrigin,permissions,validateSave:validator});
+ const client=createIframeClient({gameId:game.id,parentOrigin:wire.parentOrigin,capabilities:permissions,window:wire.child});cleanup.push(()=>host.dispose(),()=>client.dispose());const notifications:unknown[]=[];client.subscribe(note=>notifications.push(note));await flush();
+ expect(client.status().state).toBe('ready');expect(notifications).toEqual(expect.arrayContaining([expect.objectContaining({type:'device'}),expect.objectContaining({type:'viewport'}),expect.objectContaining({type:'lifecycle'})]));
+ await expect(client.profile.get()).resolves.toMatchObject({displayName:'Trainer'});await client.saves.store({version:1,turn:3});await expect(client.saves.load((value):value is {version:1;turn:number}=>validator(value))).resolves.toEqual({version:1,turn:3});
+ expect(localStorage.getItem('pokemon-arcade:v1:save:'+game.id)).toContain('"turn":3');expect(localStorage.getItem('pokemon-arcade:v1:save:'+(game.id==='chess'?'arena':'chess'))).toBeNull();expect(localStorage.getItem('pokemon-chess-session')).toBe('legacy bytes');expect(localStorage.getItem('pokemon-chess-puzzles')).toBe('legacy puzzles');
+ await expect(client.saves.store({version:999,turn:3})).rejects.toMatchObject({code:'invalid-save'});await client.navigation.library();expect(library).toHaveBeenCalledOnce();await expect(client.navigation.openGame(game.id)).rejects.toMatchObject({code:'forbidden'});
+ visibility.forEach(listener=>listener('hidden'));await flush();controller.abort();await flush();expect(host.status().state).toBe('closed');expect(client.status().state).toBe('disconnected');expect(client.signal.aborted).toBe(true);expect(visibility.size).toBe(0);
+});
+it('rejects bad origins, opaque/file origins and mismatched configured frame URLs before attaching',()=>{const wire=transport();for(const origin of ['*','null','file:///game','https://games.example/path','https://user:secret@games.example'])expect(()=>createIframeHostBridge(wire.frame,{gameId:'chess',childOrigin:origin,permissions:[]})).toThrow();expect(()=>createIframeHostBridge(wire.frame,{gameId:'chess',childOrigin:'https://other.example',permissions:[]})).toThrow();});
+it('ignores wrong origin, wrong source, wrong game, wrong session and malformed messages',async()=>{const wire=pair();await flush();const session=wire.sentToChild.find(packet=>packet.kind==='offer')!.session;const request={channel:BRIDGE_CHANNEL,gameId:'chess',kind:'request',version:1,session,id:'r100',request:{method:'profile.get',params:null}};wire.toHost(request,'https://evil.example');wire.toHost(request,wire.childOrigin,window);wire.toHost({...request,gameId:'arena'});wire.toHost({...request,session:'stale'});wire.toHost({...request,extra:'forbidden'});wire.toHost({...request,request:{method:'save.store',params:{key:'arena',value:1}}});await flush();expect(wire.handler).not.toHaveBeenCalled();});
+it('does not trust a forged save request even after a profile-only handshake',async()=>{const wire=pair();await flush();const session=wire.sentToChild.find(packet=>packet.kind==='offer')!.session;wire.toHost({channel:BRIDGE_CHANNEL,gameId:'chess',kind:'request',version:1,session,id:'r1',request:{method:'save.store',params:{value:{version:1}}}});await flush();expect(wire.handler).not.toHaveBeenCalled();expect(wire.sentToChild.some(packet=>packet.kind==='response'&&packet.error==='forbidden')).toBe(true);});
+it('requires a parent validator for scoped-save grants',()=>{const wire=transport();expect(()=>connectPlatformIframe(wire.frame,{} as never,{childOrigin:wire.childOrigin,permissions:['save.write']})).toThrow('validateSave');});
+it('rejects unsupported versions and forged capability escalation',async()=>{const wire=pair();await flush();wire.toChild({channel:BRIDGE_CHANNEL,gameId:'chess',kind:'offer',session:'new-version',versions:[2],capabilities:['profile.read']});await flush();expect(wire.client.status().state).toBe('incompatible');expect(wire.client.signal.aborted).toBe(true);});
+it('drops stale sessions on reload/reconnect and rejects outstanding work from the old session',async()=>{const wire=pair();await flush();const old=wire.sentToChild.find(packet=>packet.kind==='offer')!.session,signal=wire.client.signal;wire.host.reconnect();await flush();expect(wire.client.status().state).toBe('ready');expect(signal.aborted).toBe(true);wire.toHost({channel:BRIDGE_CHANNEL,gameId:'chess',kind:'request',version:1,session:old,id:'r1',request:{method:'profile.get',params:null}});await flush();expect(wire.handler).not.toHaveBeenCalled();});
+it('rejects duplicate requests rather than executing service writes twice',async()=>{const wire=pair();await flush();const result=wire.client.profile.get();await flush();await result;const request=wire.sentToHost.find(packet=>packet.kind==='request')!;wire.toHost(request);await flush();expect(wire.handler).toHaveBeenCalledOnce();});
+it('validates outbound DTO size, extra fields, non-JSON values and response schemas',async()=>{const wire=pair(['save.write'],vi.fn(()=>null));await flush();await expect(wire.client.saves.store({payload:'x'.repeat(70000)})).rejects.toMatchObject({code:'invalid-request'});await expect(wire.client.request({method:'navigation.go',params:{target:'library',gameId:'arena'}} as BridgeRequest)).rejects.toMatchObject({code:'invalid-request'});await expect(wire.client.saves.store({value:NaN})).rejects.toMatchObject({code:'invalid-request'});expect(wire.handler).not.toHaveBeenCalled();});
+it('times out old standalone iframe clients without changing standalone gameplay or storage',async()=>{vi.useFakeTimers();const wire=transport(),host=createIframeHostBridge(wire.frame,{gameId:'chess',childOrigin:wire.childOrigin,permissions:[],handshakeTimeoutMs:100});cleanup.push(()=>host.dispose());await vi.advanceTimersByTimeAsync(101);expect(host.status().state).toBe('timeout');expect(localStorage.getItem('pokemon-chess-session')).not.toBe('migrated');});
+it('supports an explicit standalone client fallback without sending messages',async()=>{const send=vi.spyOn(parent,'postMessage');const client=createIframeClient({gameId:'arena',parentOrigin:'https://hub.example',capabilities:['profile.read']});cleanup.push(()=>client.dispose());expect(client.status().state).toBe('standalone');expect(send).not.toHaveBeenCalled();await expect(client.profile.get()).rejects.toMatchObject({code:'not-ready'});});
+it('times out requests, cancels individual waits and disconnects after missing heartbeats',async()=>{vi.useFakeTimers();const wire=pair(['profile.read'],vi.fn(()=>new Promise(()=>{})));await flush();const first=wire.client.profile.get(),firstError=expect(first).rejects.toMatchObject({code:'timeout'});await vi.advanceTimersByTimeAsync(101);await firstError;const controller=new AbortController(),second=wire.client.request({method:'profile.get',params:null},{signal:controller.signal}),secondError=expect(second).rejects.toMatchObject({code:'cancelled'});controller.abort();await secondError;wire.dropChild();await vi.advanceTimersByTimeAsync(5000);await flush();expect(wire.host.status().state).toBe('disconnected');expect(wire.client.signal.aborted).toBe(true);});
+it('cleans up timers/listeners on iframe removal and repeated disposal',async()=>{vi.useFakeTimers();const wire=pair();await flush();wire.frame.remove();await flush();expect(wire.host.status().state).toBe('closed');wire.client.dispose();wire.host.dispose();const before=wire.sentToChild.length;await vi.advanceTimersByTimeAsync(50000);expect(wire.sentToChild).toHaveLength(before);});
+it('invalidates queued privileged requests before a disconnect can write',async()=>{const wire=pair(['save.write'],vi.fn(()=>null));await flush();const promise=wire.client.saves.store({version:1});const error=expect(promise).rejects.toMatchObject({code:'disconnected'});wire.host.dispose();await flush();await error;expect(wire.handler).not.toHaveBeenCalled();});
+
+
+
+it('fails closed when a child escalates negotiated capabilities',async()=>{const wire=pair();await flush();const session=wire.sentToChild.find(packet=>packet.kind==='offer')!.session;wire.toHost({channel:BRIDGE_CHANNEL,gameId:'chess',kind:'accept',version:1,session,capabilities:['profile.read','save.write']});await flush();expect(wire.host.status().state).toBe('incompatible');expect(wire.handler).not.toHaveBeenCalled();});
+it('rejects invalid service responses and enforces full envelope size',async()=>{const wire=pair(['profile.read','save.write','save.read'],vi.fn((request:BridgeRequest)=>request.method==='save.load'?{value:'x'.repeat(65400)}:{version:2,id:'bad',displayName:'Trainer'}));await flush();await expect(wire.client.profile.get()).rejects.toMatchObject({code:'service-error'});await expect(wire.client.saves.load((value):value is unknown=>!!value)).rejects.toMatchObject({code:'service-error'});await expect(wire.client.saves.store({value:'x'.repeat(65400)})).rejects.toMatchObject({code:'invalid-request'});});
+

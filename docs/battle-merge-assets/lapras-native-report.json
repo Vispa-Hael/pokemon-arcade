@@ -1,0 +1,61 @@
+{
+  "glide": {
+    "kind": "glacial-glide",
+    "stamina": 64,
+    "bones": 4,
+    "fold": 0.9997751326758212,
+    "fields": 3,
+    "crystals": 3,
+    "finite": true,
+    "independent": true,
+    "frozen": true
+  },
+  "recovery": {
+    "done": true,
+    "fields": 0,
+    "views": 0,
+    "fold": 0,
+    "state": "idle",
+    "x": 534.9999999999998,
+    "y": 370,
+    "residual": 0.0003193560496960013
+  },
+  "chain": {
+    "wakeSlow": true,
+    "noWakeDamage": true,
+    "hits": 51,
+    "names": [
+      "Ice Beam",
+      "Water Pulse",
+      "Hydro Pump",
+      "Ice Shard"
+    ],
+    "controlledIce": true
+  },
+  "boss": {
+    "dodgeKind": "glacial-glide",
+    "history": [
+      "water-pulse",
+      "ice-beam",
+      "ice-shard",
+      "water-pulse",
+      "hydro-pump",
+      "ice-beam",
+      "water-pulse",
+      "ice-shard",
+      "hydro-pump",
+      "water-pulse",
+      "ice-beam",
+      "ice-shard",
+      "water-pulse",
+      "hydro-pump"
+    ],
+    "hits": [
+      "Water Pulse",
+      "Ice Beam",
+      "Ice Shard",
+      "Hydro Pump"
+    ],
+    "finite": true
+  }
+}

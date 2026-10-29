@@ -1,0 +1,28 @@
+{
+  "name": "pokemon-chess",
+  "version": "1.0.0",
+  "description": "Open index.html in a modern browser. Team Pikachu plays white; Team Eevee plays black. Hover a Pokémon to see its chess role, or use the team reference beside the board. Small K/Q/R/B/N/P badges identify each piece.",
+  "main": "game.js",
+  "scripts": {
+    "test": "node test.cjs && node test-animation.mjs && node test-models.mjs && node test-modes.cjs && node test-battle-effects.mjs && node test-league-rendering.mjs && node test-league-app.cjs && node test-local-app.cjs",
+    "build": "node build-ai.cjs && node build-3d.cjs",
+    "start": "node server.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "fzstd": "^0.1.1",
+    "stockfish": "^19.0.1",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "draco3dgltf": "^1.5.9",
+    "esbuild": "^0.28.2"
+  },
+  "private": true
+}

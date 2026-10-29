@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+
+# Generated browser renderer (rebuilt before Arcade packaging)
+assets/arena3d.bundle.js
+desktop/last-smoke.json
+
+# Per-species browser payloads are rebuilt from battle-shared source models.
+assets/models/*.js

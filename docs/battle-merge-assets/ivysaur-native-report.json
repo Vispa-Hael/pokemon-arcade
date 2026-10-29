@@ -1,0 +1,76 @@
+{
+  "pollen": {
+    "kind": "pollen-hop",
+    "stamina": 72,
+    "poison": 2.4,
+    "immediateDamage": 0,
+    "clouds": 1,
+    "views": 1,
+    "radius": 55,
+    "frozen": true,
+    "finite": true
+  },
+  "recovery": {
+    "done": true,
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "clouds": 0,
+    "views": 0
+  },
+  "auto": {
+    "names": [
+      "Synthesis",
+      "Poison Powder",
+      "Solar Beam",
+      "Razor Leaf"
+    ],
+    "hits": 34,
+    "preparedSolar": 1,
+    "hpRatio": 0.55,
+    "finite": true
+  },
+  "boss": {
+    "names": [
+      "Synthesis",
+      "Poison Powder",
+      "Solar Beam",
+      "Razor Leaf"
+    ],
+    "history": [
+      "synthesis",
+      "poison-powder",
+      "solar-beam",
+      "razor-leaf",
+      "razor-leaf",
+      "poison-powder",
+      "solar-beam",
+      "razor-leaf",
+      "razor-leaf",
+      "poison-powder",
+      "solar-beam",
+      "razor-leaf",
+      "razor-leaf",
+      "poison-powder",
+      "solar-beam",
+      "razor-leaf",
+      "razor-leaf",
+      "poison-powder",
+      "solar-beam",
+      "razor-leaf",
+      "razor-leaf",
+      "poison-powder",
+      "solar-beam",
+      "razor-leaf",
+      "razor-leaf",
+      "poison-powder",
+      "solar-beam",
+      "razor-leaf"
+    ],
+    "preparedSolar": 7,
+    "heals": 1,
+    "finite": true
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "flight": {
+    "lift": 54.330177990105284,
+    "renderedLift": 54.330177990105284,
+    "bones": 2,
+    "finite": true,
+    "independent": true,
+    "otherLift": 0,
+    "stamina": 62,
+    "inv": 0,
+    "frozen": true
+  },
+  "low": {
+    "protected": true,
+    "shotRemaining": 1,
+    "renderedHeight": 28.8,
+    "collisionHeight": 28.8
+  },
+  "recovery": {
+    "motion": null,
+    "lift": 0,
+    "wingResidual": 2.9802322387695312e-8
+  },
+  "high": {
+    "damage": 13.933714285714274,
+    "inv": 0
+  },
+  "chain": {
+    "ember": true,
+    "flamethrower": true,
+    "blast": true,
+    "hits": 38
+  }
+}

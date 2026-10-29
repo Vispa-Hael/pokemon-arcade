@@ -1,5 +1,11 @@
 # Minimal shared game registry — audit and implementation
 
+Current discovery update: the hub eagerly reads `src/games/*/metadata.ts` (`GameDetails`) and loads playable `index.ts` modules on demand. Each implementation shares its metadata object, and loaded identity/version/save ownership is validated before mount. The original registration and mount contracts below remain supported; see README and [quality refinement](QUALITY-REFINEMENT.md) for the implemented loading flow and checks.
+
+Follow-up (2026-10-24): [PLATFORM-FOUNDATION.md](PLATFORM-FOUNDATION.md) documents the implemented v1 platform adapters, local read-only Pokémon facade, responsive shell and integration contracts. The historical recommendation below predates that implementation; the shared iframe bridge is now implemented and documented in [MOBILE-GAME-INTEGRATION.md](MOBILE-GAME-INTEGRATION.md); per-game data migrations remain future work.
+
+Current roster: eight visible games and nine retained stable registrations. `pokemon-war` is a direct alias of `arena`: its old route opens shared army mode, and new sessions/bridge services use Arena. Alias cards are excluded from discovery. Arena appears in Action and Strategy. The other standalone entries retain their own iframe distributions. The six-row inventory below is the original audit baseline.
+
 ## Scope and audit baseline
 
 Audited the working repository on 2026-10-22 before implementation: src/main.ts, src/shared/game.ts, player.ts, legacy.ts, the six src/games/*/index.ts entries, native game rules/assets, src/data/model.ts and catalog.json, trivia/portrait manifests, Vite middleware, release packager, and bundled legacy browser files. Read standalone Skate's sibling data/player interfaces for comparison only. Baseline: all 135 tests passed.
@@ -25,7 +31,7 @@ Each entry remains in its current src/games/<id>/index.ts. No central duplicate 
 
 Hub routes #/, #/trainer, #/about and the pre-existing #/daily remain outside game registration. Parsing a syntactically valid game hash does not guarantee membership; the hub still resolves the ID through the registry and handles unknown games as before.
 
-Development gets availability from /api/legacy-status. Vite serves allowlisted Chess/Arena sibling browser files and ../Pokemon Skate/dist under /legacy/<id>/. Production gets availability from legacy/status.json and launches packaged browser snapshots at the same relative path. assetUrl retains support for GitHub Pages repository subpaths. The registry does not replace middleware, release packaging, or iframe lifecycle cleanup.
+Development gets availability from /api/legacy-status. Vite serves allowlisted canonical games/chess, games/arena and games/pokemon-skate/dist files under /legacy/<id>/. Production gets availability from legacy/status.json and launches current builds packaged from those sources at the same relative path. assetUrl retains support for GitHub Pages repository subpaths. The registry does not replace middleware, release packaging, or iframe lifecycle cleanup.
 
 ## Minimal contract and incremental adoption
 
@@ -90,5 +96,9 @@ A later iframe consumer could receive a pinned JSON snapshot or an explicitly de
 - Registry tests cover malformed metadata/capabilities, duplicate IDs, exact route parsing, version labels, all six migrated entries, invalid mount callbacks, unchanged input metadata and zero registration-time mount/storage access.
 - Typecheck, lint, production build and release verification pass. The release contains 1,115 files (~297.9 MiB). Existing large-chunk warnings remain; eager discovery/loading was intentionally preserved.
 - Validation fails fast during hub startup, as the previous registry did. A malformed future entry will block startup with a more specific error. Capabilities are declarations and can drift unless reviews/tests remain current.
-- Standalone development/snapshot skew remains possible: local sibling builds can differ from tracked production snapshots. Build packaging behavior was not changed. The release check verifies packaging, not complete gameplay equivalence of sibling source/build versions.
+- The later [folder consolidation](GAME-FOLDERS.md) removed sibling/snapshot build fallback. Root builds now rebuild each canonical game before packaging. Automated asset checks still do not certify complete physical-device gameplay.
 - Next steps: review this contract; add/update declarations when games change ownership; separately design read-only data adapters and compatibility fixtures before migrating a data consumer. Keep any future save migration, roster expansion or gameplay work in its own phase.
+
+
+
+Arena 0.12.0 consolidation: `GameRegistration.aliasOf` permits only a direct existing canonical target; missing targets, self-aliases and alias chains are rejected. `resolveRegistration` chooses the canonical module before lazy loading. Loader validation includes alias identity. The retained War adapter and Arena adapter use `src/shared/battle-mount.ts`, preserving the no-game-to-game-import boundary. The War compatibility entry contains only a relative redirect/fallback link. Historical activity keys are not migrated or deleted.

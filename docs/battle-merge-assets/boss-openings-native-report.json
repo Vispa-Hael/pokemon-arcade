@@ -1,0 +1,30 @@
+[
+  {
+    "mode": "boss",
+    "opening": {
+      "immune": 0.5,
+      "damage": 0,
+      "label": "PHASE 1 · ROLLING BASTION · PROTECTED 0.5s"
+    },
+    "lateImmune": 0,
+    "lateDamage": 117.20470588235293,
+    "windup": 0,
+    "recovery": 1,
+    "queued": 0,
+    "models": 2
+  },
+  {
+    "mode": "raid",
+    "opening": {
+      "immune": 0.5,
+      "damage": 0,
+      "label": "PHASE 1 · ROLLING BASTION · PROTECTED 0.5s"
+    },
+    "lateImmune": 0,
+    "lateDamage": 117.20470588235298,
+    "windup": 0,
+    "recovery": 1,
+    "queued": 0,
+    "models": 7
+  }
+]

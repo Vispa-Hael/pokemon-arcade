@@ -1,0 +1,60 @@
+{
+  "result": {
+    "kind": "pursuit-swerve",
+    "stamina": 68,
+    "side": 21.47802715497835,
+    "bank": -0.31991708314923173,
+    "low": -0.09341117861448371,
+    "gait": "run",
+    "clips": [
+      "attack",
+      "happy",
+      "idle",
+      "run",
+      "sleep",
+      "walk",
+      "strike"
+    ],
+    "independent": true,
+    "frozen": true,
+    "finite": true
+  },
+  "recovery": {
+    "done": true,
+    "x": 559.9999999999999,
+    "y": 370.00000000000006,
+    "low": 0,
+    "state": "idle"
+  },
+  "combat": {
+    "hits": 54,
+    "ember": true,
+    "bite": true,
+    "flames": true,
+    "blast": true
+  },
+  "boss": {
+    "history": [
+      "ember",
+      "crunch",
+      "flamethrower",
+      "fire-blast",
+      "flamethrower",
+      "flamethrower",
+      "fire-blast",
+      "flamethrower",
+      "flamethrower",
+      "fire-blast",
+      "flamethrower",
+      "flamethrower",
+      "fire-blast"
+    ],
+    "hits": [
+      "Ember",
+      "Crunch",
+      "Flamethrower",
+      "Fire Blast"
+    ],
+    "finite": true
+  }
+}

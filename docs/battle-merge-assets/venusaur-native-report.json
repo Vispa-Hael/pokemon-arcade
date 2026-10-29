@@ -1,0 +1,33 @@
+{
+  "patch": {
+    "x": 340.00000000000006,
+    "originX": 400,
+    "stamina": 70,
+    "root": 0.26666666666666666,
+    "slow": 1.516666666666667,
+    "noDamage": true,
+    "caught": 1,
+    "instances": 8,
+    "finite": true,
+    "frozen": true
+  },
+  "recovery": {
+    "once": true,
+    "fields": 0,
+    "views": 0,
+    "motion": null,
+    "drop": 0,
+    "geometry": true,
+    "material": true,
+    "instance": true
+  },
+  "chain": {
+    "vine": true,
+    "drain": true,
+    "solar": true,
+    "healed": true,
+    "hpBefore": 69.75,
+    "hpAfter": 141.3621,
+    "hits": 35
+  }
+}

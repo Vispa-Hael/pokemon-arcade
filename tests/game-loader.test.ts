@@ -1,0 +1,7 @@
+import {expect,it,vi} from 'vitest';
+import {loadRegisteredGame} from '../src/shared/game-loader';
+import type {GameModule,GameDetails} from '../src/shared/game';
+const details:GameDetails={id:'test',name:'Test',version:'1.0.0',route:'/games/test',description:'',instructions:'',status:'Playable',controls:['Mouse'],icon:'?',capabilities:{launch:'inline',pokemonData:'shared-catalog',saves:'hub'}};
+it('loads a validated game without mounting or changing saves',async()=>{const mount=vi.fn(),module={...details,mount};const loader=vi.fn().mockResolvedValue({default:module});expect(await loadRegisteredGame(details,loader)).toBe(module);expect(mount).not.toHaveBeenCalled();});
+it.each([{id:'other',route:'/games/other'},{version:'2.0.0'},{aliasOf:'other'},{saveVersion:9},{mount:undefined},{capabilities:{launch:'iframe',pokemonData:'shared-catalog',saves:'hub'}}])('rejects an implementation that disagrees with discovery %#',async change=>{const module={...details,mount:vi.fn(),...change} as GameModule;await expect(loadRegisteredGame(details,async()=>({default:module}))).rejects.toThrow();});
+it('propagates load failures and supports another attempt without poisoning the loader',async()=>{const loader=vi.fn().mockRejectedValueOnce(Error('offline')).mockResolvedValueOnce({default:{...details,mount:vi.fn()}});await expect(loadRegisteredGame(details,loader)).rejects.toThrow('offline');await expect(loadRegisteredGame(details,loader)).resolves.toMatchObject({id:'test'});await expect(loadRegisteredGame(details,undefined)).rejects.toThrow('No game loader');});

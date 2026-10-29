@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build && node scripts/package-legacy.mjs",
+    "build": "npm run build:games && tsc --noEmit && vite build && node scripts/package-legacy.mjs",
+    "install:games": "node scripts/game-projects.mjs install",
+    "build:games": "node scripts/game-projects.mjs build",
+    "test:games": "node scripts/game-projects.mjs test",
     "preview": "vite preview --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
@@ -16,11 +19,17 @@
     "stop:arcade": "node scripts/launch-arcade.mjs --stop",
     "test:launcher": "node scripts/test-launcher.mjs",
     "snapshot:legacy": "node scripts/package-legacy.mjs --snapshot",
-    "test:release": "node scripts/test-release.mjs"
+    "test:release": "node scripts/test-release.mjs",
+    "test:startup": "node scripts/test-startup.mjs",
+    "build:war": "node games/pokemon-war/build.mjs && tsc -p games/pokemon-war/tsconfig.json --noEmit"
   },
   "devDependencies": {
+    "@gltf-transform/core": "^4.3.0",
+    "@gltf-transform/extensions": "^4.3.0",
     "@types/node": "^24.0.0",
     "@types/three": "^0.186.0",
+    "draco3dgltf": "^1.5.7",
+    "esbuild": "^0.28.2",
     "eslint": "^9.0.0",
     "jsdom": "^26.1.0",
     "typescript": "~5.9.2",
