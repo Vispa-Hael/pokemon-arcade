@@ -1,0 +1,59 @@
+{
+  "volley": {
+    "kit": [
+      "Water Gun",
+      "Aqua Tail",
+      "Water Pulse",
+      "Ice Beam"
+    ],
+    "stamina": 76,
+    "orbs": 1,
+    "pending": 0,
+    "finite": true
+  },
+  "auto": {
+    "hits": 43,
+    "names": [
+      "Water Gun",
+      "Water Pulse",
+      "Ice Beam",
+      "Aqua Tail"
+    ],
+    "controlledTails": 5,
+    "finite": true
+  },
+  "boss": {
+    "hits": 20,
+    "names": [
+      "Water Pulse",
+      "Aqua Tail",
+      "Ice Beam",
+      "Water Gun"
+    ],
+    "history": [
+      "water-pulse",
+      "aqua-tail",
+      "ice-beam",
+      "water-gun",
+      "aqua-tail",
+      "water-pulse",
+      "ice-beam",
+      "water-gun",
+      "aqua-tail",
+      "ice-beam",
+      "water-pulse",
+      "water-gun",
+      "aqua-tail",
+      "ice-beam",
+      "water-gun",
+      "water-pulse",
+      "aqua-tail",
+      "ice-beam",
+      "water-gun",
+      "water-pulse",
+      "aqua-tail"
+    ],
+    "controlledTails": 3,
+    "finite": true
+  }
+}

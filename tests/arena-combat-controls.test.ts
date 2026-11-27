@@ -49,3 +49,9 @@ describe('Arena manual combat and stamina',()=>{
 it('keeps stamina recovery stalled through the last pulse of a multi-wave attack',()=>{
  const s=battle();s.run("selected='Charmander';loadout();start(false);b.stun=999;castAbility(2);const spent=p.stamina;");s.step(60);expect(s.run('p.stamina')).toBe(s.run('spent'));expect(s.run('p.attackSerial')).toBeGreaterThanOrEqual(3);
 });
+
+it.each(['Articuno','Mewtwo','Dragonite','Gyarados','Lapras'])('%s cannot regenerate stamina during a long dodge',name=>{
+ const s=battle();s.run(`selected='${name}';loadout();start(false);bossCD=999;b.stun=999;dodge();const spent=p.stamina`);
+ s.step(38);expect(s.run('p.dodgeMotion')).toBeTruthy();expect(s.run('p.stamina')).toBe(s.run('spent'));
+ s.step(90);expect(s.run('p.dodgeMotion')).toBeNull();expect(s.run('p.stamina')).toBe(100);
+});

@@ -556,28 +556,29 @@
       "color": "#b6c6aa",
       "role": "Support",
       "combatRole": "Support",
-      "description": "Butterfree · Support with its own curated move pool.",
+      "description": "A flight-control support: weave through a rising flutter loop, slow pursuit with wind, follow with two resonant waves and land to recover.",
       "ai": "ranged",
       "ability": "compound-eyes",
       "kit": [
+        "Air Slash",
+        "Confusion",
         "Bug Buzz",
-        "Bug Bite",
-        "Roost",
-        "Air Slash"
+        "Roost"
       ],
       "movePool": [
+        "Air Slash",
+        "Confusion",
         "Bug Buzz",
-        "Bug Bite",
         "Roost",
-        "Air Slash"
-      ],
-      "rapid": [
-        "Bug Buzz",
         "Bug Bite"
       ],
+      "rapid": [
+        "Air Slash",
+        "Confusion"
+      ],
       "charged": [
-        "Roost",
-        "Air Slash"
+        "Bug Buzz",
+        "Roost"
       ],
       "bossProfile": {
         "patterns": [
@@ -614,28 +615,30 @@
       "color": "#b6c6aa",
       "role": "Skirmisher",
       "combatRole": "Skirmisher",
-      "description": "Beedrill · Skirmisher with its own curated move pool.",
+      "description": "A poison skirmisher: cut sideways then thrust, check pursuit with three needles, earn poison through a jab and punish with crossed stingers or a resonant fan.",
       "ai": "ranged",
       "ability": "swarm",
       "kit": [
-        "Bug Buzz",
+        "Pin Missile",
+        "Poison Jab",
         "X-Scissor",
-        "Roost",
-        "Fury Cutter"
+        "Bug Buzz"
       ],
       "movePool": [
-        "Bug Buzz",
+        "Pin Missile",
+        "Poison Jab",
         "X-Scissor",
+        "Bug Buzz",
         "Roost",
         "Fury Cutter"
       ],
       "rapid": [
-        "Bug Buzz",
-        "X-Scissor"
+        "Pin Missile",
+        "Poison Jab"
       ],
       "charged": [
-        "Roost",
-        "Fury Cutter"
+        "X-Scissor",
+        "Bug Buzz"
       ],
       "bossProfile": {
         "patterns": [
@@ -672,28 +675,31 @@
       "color": "#b6c6aa",
       "role": "Ranger",
       "combatRole": "Ranger",
-      "description": "Pidgeot · Ranger with its own curated move pool.",
+      "description": "A wind-and-dive ranger: rise through a broad Gale Bank, slow pursuit, sweep with the wings and commit a recoil dive or seeking storm.",
       "ai": "ranged",
       "ability": "keen-eye",
       "kit": [
-        "Swift",
-        "Tackle",
-        "Roost",
-        "Double-Edge"
+        "Gust",
+        "Wing Attack",
+        "Double-Edge",
+        "Hurricane"
       ],
       "movePool": [
+        "Gust",
+        "Wing Attack",
+        "Double-Edge",
+        "Hurricane",
         "Swift",
         "Tackle",
-        "Roost",
-        "Double-Edge"
+        "Roost"
       ],
       "rapid": [
-        "Swift",
-        "Tackle"
+        "Gust",
+        "Wing Attack"
       ],
       "charged": [
-        "Roost",
-        "Double-Edge"
+        "Double-Edge",
+        "Hurricane"
       ],
       "bossProfile": {
         "patterns": [
@@ -730,27 +736,29 @@
       "color": "#b6c6aa",
       "role": "Skirmisher",
       "combatRole": "Skirmisher",
-      "description": "Fearow · Skirmisher with its own curated move pool.",
+      "description": "A beak-pass skirmisher: dive through a Needle Feint and pull back, check pursuit with a flyby, drive a controlled peck then withdraw into ranged pressure.",
       "ai": "ranged",
       "ability": "keen-eye",
       "kit": [
         "Swift",
-        "Double-Edge",
-        "Roost",
+        "Aerial Ace",
+        "Drill Peck",
         "Hyper Beam"
       ],
       "movePool": [
         "Swift",
+        "Aerial Ace",
+        "Drill Peck",
+        "Hyper Beam",
         "Double-Edge",
-        "Roost",
-        "Hyper Beam"
+        "Roost"
       ],
       "rapid": [
         "Swift",
-        "Double-Edge"
+        "Aerial Ace"
       ],
       "charged": [
-        "Roost",
+        "Drill Peck",
         "Hyper Beam"
       ],
       "bossProfile": {
@@ -907,15 +915,15 @@
       "weight": 60,
       "color": "#d6b17c",
       "role": "Earth guardian",
-      "description": "Defends space with shockwaves, predicted earth bursts, and charges.",
+      "description": "An earth guardian: sidestep into a shoulder brace, earn poison with stingers, then plant a ground shockwave or arcing toxic bomb.",
       "ai": "tank",
       "rapid": [
-        "Sludge Bomb",
+        "Poison Sting",
         "Poison Jab"
       ],
       "charged": [
-        "Rest",
-        "Poison Sting"
+        "Earthquake",
+        "Sludge Bomb"
       ],
       "bossProfile": {
         "patterns": [
@@ -934,16 +942,17 @@
       "combatRole": "Defender",
       "ability": "poison-point",
       "kit": [
-        "Sludge Bomb",
+        "Poison Sting",
         "Poison Jab",
-        "Rest",
-        "Poison Sting"
+        "Earthquake",
+        "Sludge Bomb"
       ],
       "movePool": [
-        "Sludge Bomb",
+        "Poison Sting",
         "Poison Jab",
-        "Rest",
-        "Poison Sting"
+        "Earthquake",
+        "Sludge Bomb",
+        "Rest"
       ],
       "modelFile": "assets/models/31.js",
       "animationSource": "authored clips retained from original asset"
@@ -967,15 +976,15 @@
       "weight": 62,
       "color": "#c591d9",
       "role": "Toxic aggressor",
-      "description": "Chases between poison spreads and staggered ground bursts.",
+      "description": "A horn-rush vanguard: load back then drive through a Ramming Feint, poison at range, check pursuit with the horn and commit Ground or Bug finishers.",
       "ai": "charger",
       "rapid": [
-        "Sludge Bomb",
-        "Poison Jab"
+        "Poison Sting",
+        "Horn Attack"
       ],
       "charged": [
-        "Rest",
-        "Poison Sting"
+        "Earthquake",
+        "Megahorn"
       ],
       "bossProfile": {
         "patterns": [
@@ -994,16 +1003,19 @@
       "combatRole": "Vanguard",
       "ability": "poison-point",
       "kit": [
-        "Sludge Bomb",
-        "Poison Jab",
-        "Rest",
-        "Poison Sting"
+        "Poison Sting",
+        "Horn Attack",
+        "Earthquake",
+        "Megahorn"
       ],
       "movePool": [
+        "Poison Sting",
+        "Horn Attack",
+        "Earthquake",
+        "Megahorn",
         "Sludge Bomb",
         "Poison Jab",
-        "Rest",
-        "Poison Sting"
+        "Rest"
       ],
       "modelFile": "assets/models/34.js",
       "animationSource": "authored clips retained from original asset"
@@ -1204,28 +1216,28 @@
       "color": "#c6a0df",
       "role": "Artillery",
       "combatRole": "Artillery",
-      "description": "Abra · Artillery with its own curated move pool.",
+      "description": "A fragile blink caster: flicker to a safe landing, recover behind Reflect, earn Focus with darts and commit a planted psychic lance or seeking Ghost orb.",
       "ai": "ranged",
       "ability": "synchronize",
       "kit": [
         "Confusion",
-        "Psychic",
         "Reflect",
-        "Shadow Ball"
+        "Shadow Ball",
+        "Psychic"
       ],
       "movePool": [
         "Confusion",
-        "Psychic",
         "Reflect",
-        "Shadow Ball"
+        "Shadow Ball",
+        "Psychic"
       ],
       "rapid": [
         "Confusion",
-        "Psychic"
+        "Reflect"
       ],
       "charged": [
-        "Reflect",
-        "Shadow Ball"
+        "Shadow Ball",
+        "Psychic"
       ],
       "bossProfile": {
         "patterns": [
@@ -1320,28 +1332,30 @@
       "color": "#b6c6aa",
       "role": "Vanguard",
       "combatRole": "Vanguard",
-      "description": "Machop · Vanguard with its own curated move pool.",
+      "description": "A rhythm fighter: pivot out then step in, alternate landed chops and Steel punches on one opponent, and spend that rhythm on a planted Cross Chop.",
       "ai": "brawler",
       "ability": "guts",
       "kit": [
-        "Brick Break",
-        "Cross Chop",
-        "Rest",
-        "Karate Chop"
-      ],
-      "movePool": [
-        "Brick Break",
-        "Cross Chop",
-        "Rest",
-        "Karate Chop"
-      ],
-      "rapid": [
-        "Brick Break",
+        "Karate Chop",
+        "Bullet Punch",
+        "Rock Throw",
         "Cross Chop"
       ],
+      "movePool": [
+        "Karate Chop",
+        "Bullet Punch",
+        "Rock Throw",
+        "Cross Chop",
+        "Brick Break",
+        "Rest"
+      ],
+      "rapid": [
+        "Karate Chop",
+        "Bullet Punch"
+      ],
       "charged": [
-        "Rest",
-        "Karate Chop"
+        "Rock Throw",
+        "Cross Chop"
       ],
       "bossProfile": {
         "patterns": [
@@ -1377,28 +1391,30 @@
       "color": "#b6c6aa",
       "role": "Vanguard",
       "combatRole": "Vanguard",
-      "description": "Machoke · Vanguard with its own curated move pool.",
+      "description": "A planted grappler: slip sideways into a melee brace, check pursuit, earn a close grip and commit a recoil Submission or arcing Rock coverage.",
       "ai": "brawler",
       "ability": "guts",
       "kit": [
+        "Karate Chop",
         "Brick Break",
-        "Cross Chop",
-        "Rest",
-        "Karate Chop"
+        "Rock Slide",
+        "Submission"
       ],
       "movePool": [
+        "Karate Chop",
         "Brick Break",
+        "Rock Slide",
+        "Submission",
         "Cross Chop",
-        "Rest",
-        "Karate Chop"
+        "Rest"
       ],
       "rapid": [
-        "Brick Break",
-        "Cross Chop"
+        "Karate Chop",
+        "Brick Break"
       ],
       "charged": [
-        "Rest",
-        "Karate Chop"
+        "Rock Slide",
+        "Submission"
       ],
       "bossProfile": {
         "patterns": [
@@ -1497,7 +1513,7 @@
       "color": "#b9b5a2",
       "role": "Defender",
       "combatRole": "Defender",
-      "description": "Geodude · Defender with its own curated move pool.",
+      "description": "A compact Rock Head defender: tumble along a short arc, check pursuit with stones and body tackles, then prepare Iron Defense before a protected Double-Edge charge.",
       "ai": "tank",
       "ability": "rock-head",
       "kit": [
@@ -1613,14 +1629,14 @@
       "weight": 95,
       "color": "#ef9c65",
       "role": "Blazing racer",
-      "description": "Long straight charges alternate with strafing fire lanes.",
+      "description": "A galloping pass fighter: bank through a broad hoof turn, earn speed from a landed Flame Charge, check with a hoof and withdraw into a planted fire fan.",
       "ai": "charger",
       "rapid": [
-        "Flamethrower",
-        "Ember"
+        "Ember",
+        "Flame Charge"
       ],
       "charged": [
-        "Rest",
+        "Stomp",
         "Fire Blast"
       ],
       "bossProfile": {
@@ -1640,16 +1656,18 @@
       "combatRole": "Vanguard",
       "ability": "run-away",
       "kit": [
-        "Flamethrower",
         "Ember",
-        "Rest",
+        "Flame Charge",
+        "Stomp",
         "Fire Blast"
       ],
       "movePool": [
-        "Flamethrower",
         "Ember",
-        "Rest",
-        "Fire Blast"
+        "Flame Charge",
+        "Stomp",
+        "Fire Blast",
+        "Flamethrower",
+        "Rest"
       ],
       "modelFile": "assets/models/78.js",
       "animationSource": "authored clips retained from original asset"
@@ -1674,28 +1692,31 @@
       "color": "#76c6d1",
       "role": "Artillery",
       "combatRole": "Artillery",
-      "description": "Dewgong · Artillery with its own curated move pool.",
+      "description": "An Aurora control seal: check back into a spinning slide, weaken actual opponents with piercing Aurora, slow with paired water orbs and commit an ice lance.",
       "ai": "ranged",
       "ability": "thick-fat",
       "kit": [
+        "Ice Shard",
+        "Aurora Beam",
         "Water Pulse",
-        "Water Gun",
-        "Rest",
-        "Hydro Pump"
+        "Ice Beam"
       ],
       "movePool": [
+        "Ice Shard",
+        "Aurora Beam",
         "Water Pulse",
+        "Ice Beam",
         "Water Gun",
         "Rest",
         "Hydro Pump"
       ],
       "rapid": [
-        "Water Pulse",
-        "Water Gun"
+        "Ice Shard",
+        "Aurora Beam"
       ],
       "charged": [
-        "Rest",
-        "Hydro Pump"
+        "Water Pulse",
+        "Ice Beam"
       ],
       "bossProfile": {
         "patterns": [
@@ -1731,14 +1752,14 @@
       "weight": 132.5,
       "color": "#a3e7f4",
       "role": "Shard fortress",
-      "description": "A strafing shell that fires needle fans and offset radial waves.",
+      "description": "A timed-volley fortress: tuck the inner head into a protected shell shunt, slow with spaced Ice spears and plant a Normal spike volley or Water cannon.",
       "ai": "siege",
       "rapid": [
-        "Water Pulse",
-        "Water Gun"
+        "Ice Shard",
+        "Icicle Spear"
       ],
       "charged": [
-        "Rest",
+        "Spike Cannon",
         "Hydro Pump"
       ],
       "bossProfile": {
@@ -1758,16 +1779,19 @@
       "combatRole": "Defender",
       "ability": "shell-armor",
       "kit": [
-        "Water Pulse",
-        "Water Gun",
-        "Rest",
+        "Ice Shard",
+        "Icicle Spear",
+        "Spike Cannon",
         "Hydro Pump"
       ],
       "movePool": [
+        "Ice Shard",
+        "Icicle Spear",
+        "Spike Cannon",
+        "Hydro Pump",
         "Water Pulse",
         "Water Gun",
-        "Rest",
-        "Hydro Pump"
+        "Rest"
       ],
       "modelFile": "assets/models/91.js",
       "animationSource": "authored clips retained from original asset"
@@ -1792,28 +1816,28 @@
       "color": "#b6c6aa",
       "role": "Artillery",
       "combatRole": "Artillery",
-      "description": "Gastly · Artillery with its own curated move pool.",
+      "description": "A drifting ambusher: slow pursuit with wisps, poison with a lob and commit to a shadow orb.",
       "ai": "ranged",
       "ability": "levitate",
       "kit": [
-        "Shadow Ball",
         "Night Shade",
-        "Rest",
-        "Sludge Bomb"
+        "Sludge Bomb",
+        "Shadow Ball",
+        "Rest"
       ],
       "movePool": [
-        "Shadow Ball",
         "Night Shade",
-        "Rest",
-        "Sludge Bomb"
+        "Sludge Bomb",
+        "Shadow Ball",
+        "Rest"
       ],
       "rapid": [
-        "Shadow Ball",
-        "Night Shade"
+        "Night Shade",
+        "Sludge Bomb"
       ],
       "charged": [
-        "Rest",
-        "Sludge Bomb"
+        "Shadow Ball",
+        "Rest"
       ],
       "bossProfile": {
         "patterns": [
@@ -1850,28 +1874,29 @@
       "color": "#b6c6aa",
       "role": "Artillery",
       "combatRole": "Artillery",
-      "description": "Haunter · Artillery with its own curated move pool.",
+      "description": "A spectral skirmisher: slow targets with wisps, cut in for a punch and punish openings with an orb.",
       "ai": "ranged",
       "ability": "levitate",
       "kit": [
-        "Shadow Ball",
+        "Night Shade",
         "Shadow Punch",
-        "Rest",
-        "Night Shade"
+        "Sludge Bomb",
+        "Shadow Ball"
       ],
       "movePool": [
-        "Shadow Ball",
+        "Night Shade",
         "Shadow Punch",
-        "Rest",
-        "Night Shade"
+        "Sludge Bomb",
+        "Shadow Ball",
+        "Rest"
       ],
       "rapid": [
-        "Shadow Ball",
+        "Night Shade",
         "Shadow Punch"
       ],
       "charged": [
-        "Rest",
-        "Night Shade"
+        "Sludge Bomb",
+        "Shadow Ball"
       ],
       "bossProfile": {
         "patterns": [
@@ -1970,27 +1995,28 @@
       "color": "#b9b5a2",
       "role": "Defender",
       "combatRole": "Defender",
-      "description": "Onix · Defender with its own curated move pool.",
+      "description": "A coiling stone serpent: control with stones, then commit to a ground wave or Rock Head charge.",
       "ai": "tank",
       "ability": "rock-head",
       "kit": [
         "Rock Throw",
         "Rock Slide",
-        "Rest",
+        "Earthquake",
         "Double-Edge"
       ],
       "movePool": [
         "Rock Throw",
         "Rock Slide",
-        "Rest",
-        "Double-Edge"
+        "Earthquake",
+        "Double-Edge",
+        "Rest"
       ],
       "rapid": [
         "Rock Throw",
         "Rock Slide"
       ],
       "charged": [
-        "Rest",
+        "Earthquake",
         "Double-Edge"
       ],
       "bossProfile": {
@@ -2028,28 +2054,30 @@
       "color": "#b6c6aa",
       "role": "Defender",
       "combatRole": "Defender",
-      "description": "Rhyhorn · Defender with its own curated move pool.",
+      "description": "A low horn charger: slow with mud, thrust through openings and commit to a ground wave.",
       "ai": "tank",
       "ability": "lightning-rod",
       "kit": [
-        "Earthquake",
         "Mud Shot",
-        "Rest",
-        "Dig"
+        "Horn Attack",
+        "Rock Slide",
+        "Earthquake"
       ],
       "movePool": [
-        "Earthquake",
         "Mud Shot",
+        "Horn Attack",
+        "Rock Slide",
+        "Earthquake",
         "Rest",
         "Dig"
       ],
       "rapid": [
-        "Earthquake",
-        "Mud Shot"
+        "Mud Shot",
+        "Horn Attack"
       ],
       "charged": [
-        "Rest",
-        "Dig"
+        "Rock Slide",
+        "Earthquake"
       ],
       "bossProfile": {
         "patterns": [
@@ -2085,15 +2113,15 @@
       "weight": 120,
       "color": "#d6b17c",
       "role": "Drill juggernaut",
-      "description": "Long committed charges followed by a punishable recovery.",
+      "description": "An armored drill defender: check with a horn, then commit a ground wave or heavy Bug horn rush.",
       "ai": "charger",
       "rapid": [
-        "Earthquake",
-        "Mud Shot"
+        "Rock Throw",
+        "Horn Attack"
       ],
       "charged": [
-        "Rest",
-        "Dig"
+        "Earthquake",
+        "Megahorn"
       ],
       "bossProfile": {
         "patterns": [
@@ -2112,16 +2140,20 @@
       "combatRole": "Defender",
       "ability": "lightning-rod",
       "kit": [
+        "Rock Throw",
+        "Horn Attack",
         "Earthquake",
-        "Mud Shot",
-        "Rest",
-        "Dig"
+        "Megahorn"
       ],
       "movePool": [
+        "Rock Throw",
+        "Horn Attack",
         "Earthquake",
+        "Megahorn",
         "Mud Shot",
         "Rest",
-        "Dig"
+        "Dig",
+        "Rock Slide"
       ],
       "modelFile": "assets/models/112.js",
       "animationSource": "authored clips retained from original asset"
@@ -2145,28 +2177,29 @@
       "color": "#b6c6aa",
       "role": "Support",
       "combatRole": "Support",
-      "description": "Chansey · Support with its own curated move pool.",
+      "description": "A patient support fighter: create room for recovery, slow pursuit and commit a body slam.",
       "ai": "ranged",
       "ability": "natural-cure",
       "kit": [
         "Swift",
-        "Body Slam",
+        "Shadow Ball",
         "Soft-Boiled",
-        "Tackle"
+        "Body Slam"
       ],
       "movePool": [
         "Swift",
-        "Body Slam",
+        "Shadow Ball",
         "Soft-Boiled",
+        "Body Slam",
         "Tackle"
       ],
       "rapid": [
         "Swift",
-        "Body Slam"
+        "Shadow Ball"
       ],
       "charged": [
         "Soft-Boiled",
-        "Tackle"
+        "Body Slam"
       ],
       "bossProfile": {
         "patterns": [
@@ -2203,24 +2236,25 @@
       "color": "#76c6d1",
       "role": "Support",
       "combatRole": "Support",
-      "description": "Starmie · Support with its own curated move pool.",
+      "description": "A spinning water caster: slow with jets and plant a piercing cannon, using Psychic coverage.",
       "ai": "ranged",
       "ability": "illuminate",
       "kit": [
-        "Water Pulse",
         "Water Gun",
+        "Psychic",
         "Recover",
         "Hydro Pump"
       ],
       "movePool": [
-        "Water Pulse",
         "Water Gun",
+        "Psychic",
         "Recover",
-        "Hydro Pump"
+        "Hydro Pump",
+        "Water Pulse"
       ],
       "rapid": [
-        "Water Pulse",
-        "Water Gun"
+        "Water Gun",
+        "Psychic"
       ],
       "charged": [
         "Recover",
@@ -2320,15 +2354,15 @@
       "weight": 30,
       "color": "#f4dc75",
       "role": "Thunder bruiser",
-      "description": "Closes in behind electric fans, then lunges and slams.",
+      "description": "A juke fighter: earn Static with sparks, punch through Electric immunity and commit a lance.",
       "ai": "brawler",
       "rapid": [
-        "Thunderbolt",
-        "Thunder Shock"
+        "Thunder Shock",
+        "Brick Break"
       ],
       "charged": [
-        "Rest",
-        "Electro Ball"
+        "Electro Ball",
+        "Thunderbolt"
       ],
       "bossProfile": {
         "patterns": [
@@ -2347,16 +2381,17 @@
       "combatRole": "Ranger",
       "ability": "static",
       "kit": [
-        "Thunderbolt",
         "Thunder Shock",
-        "Rest",
-        "Electro Ball"
+        "Brick Break",
+        "Electro Ball",
+        "Thunderbolt"
       ],
       "movePool": [
-        "Thunderbolt",
         "Thunder Shock",
-        "Rest",
-        "Electro Ball"
+        "Brick Break",
+        "Electro Ball",
+        "Thunderbolt",
+        "Rest"
       ],
       "modelFile": "assets/models/125.js",
       "animationSource": "authored clips retained from original asset"
@@ -2379,15 +2414,15 @@
       "weight": 55,
       "color": "#b5d87f",
       "role": "Pincer grappler",
-      "description": "Advances into lunges, two-hit combos, and ground slams.",
+      "description": "A pincer skirmisher: slow with stones and cuts before committing a crossing strike.",
       "ai": "brawler",
       "rapid": [
-        "X-Scissor",
+        "Rock Throw",
         "Fury Cutter"
       ],
       "charged": [
-        "Rest",
-        "Bug Bite"
+        "Bug Bite",
+        "X-Scissor"
       ],
       "bossProfile": {
         "patterns": [
@@ -2406,16 +2441,17 @@
       "combatRole": "Skirmisher",
       "ability": "hyper-cutter",
       "kit": [
-        "X-Scissor",
+        "Rock Throw",
         "Fury Cutter",
-        "Rest",
-        "Bug Bite"
+        "Bug Bite",
+        "X-Scissor"
       ],
       "movePool": [
-        "X-Scissor",
+        "Rock Throw",
         "Fury Cutter",
-        "Rest",
-        "Bug Bite"
+        "Bug Bite",
+        "X-Scissor",
+        "Rest"
       ],
       "modelFile": "assets/models/127.js",
       "animationSource": "authored clips retained from original asset"
@@ -2622,14 +2658,14 @@
       "weight": 29,
       "color": "#83d2e8",
       "role": "Tidal trickster",
-      "description": "Retreats into water fans, predicted bursts, and a fresh angle.",
+      "description": "A tidal trickster: dive along a rippling escape, leave water that hinders vulnerable pursuers, then catch them with paired orbs and a recoiling cannon.",
       "ai": "blink",
       "rapid": [
-        "Water Pulse",
-        "Water Gun"
+        "Water Gun",
+        "Water Pulse"
       ],
       "charged": [
-        "Rest",
+        "Ice Beam",
         "Hydro Pump"
       ],
       "bossProfile": {
@@ -2649,16 +2685,17 @@
       "combatRole": "Support",
       "ability": "water-absorb",
       "kit": [
-        "Water Pulse",
         "Water Gun",
-        "Rest",
+        "Water Pulse",
+        "Ice Beam",
         "Hydro Pump"
       ],
       "movePool": [
-        "Water Pulse",
         "Water Gun",
-        "Rest",
-        "Hydro Pump"
+        "Water Pulse",
+        "Ice Beam",
+        "Hydro Pump",
+        "Rest"
       ],
       "modelFile": "assets/models/134.js",
       "animationSource": "authored clips retained from original asset"
@@ -2681,15 +2718,15 @@
       "weight": 24.5,
       "color": "#f4dc75",
       "role": "Lightning duelist",
-      "description": "Rapid side steps, electric sweeps, and radial volleys.",
+      "description": "A lightning duelist: cut sideways before a sharp sprint, check pursuit with three Bug needles, then spend landed Static on tracking or piercing discharges.",
       "ai": "skirmisher",
       "rapid": [
-        "Thunderbolt",
-        "Thunder Shock"
+        "Thunder Shock",
+        "Pin Missile"
       ],
       "charged": [
-        "Rest",
-        "Electro Ball"
+        "Electro Ball",
+        "Thunderbolt"
       ],
       "bossProfile": {
         "patterns": [
@@ -2708,16 +2745,17 @@
       "combatRole": "Skirmisher",
       "ability": "volt-absorb",
       "kit": [
-        "Thunderbolt",
         "Thunder Shock",
-        "Rest",
-        "Electro Ball"
+        "Pin Missile",
+        "Electro Ball",
+        "Thunderbolt"
       ],
       "movePool": [
-        "Thunderbolt",
         "Thunder Shock",
-        "Rest",
-        "Electro Ball"
+        "Pin Missile",
+        "Electro Ball",
+        "Thunderbolt",
+        "Rest"
       ],
       "modelFile": "assets/models/135.js",
       "animationSource": "authored clips retained from original asset"
@@ -2741,27 +2779,28 @@
       "color": "#ed9953",
       "role": "Ranger",
       "combatRole": "Ranger",
-      "description": "Flareon · Ranger with its own curated move pool.",
+      "description": "A grounded fire brawler: check backward then rebound, bite burning openings, pressure with three flame cones and plant a heavy fire fan.",
       "ai": "ranged",
       "ability": "flash-fire",
       "kit": [
-        "Flamethrower",
         "Ember",
-        "Rest",
+        "Bite",
+        "Flamethrower",
         "Fire Blast"
       ],
       "movePool": [
-        "Flamethrower",
         "Ember",
-        "Rest",
-        "Fire Blast"
+        "Bite",
+        "Flamethrower",
+        "Fire Blast",
+        "Rest"
       ],
       "rapid": [
-        "Flamethrower",
-        "Ember"
+        "Ember",
+        "Bite"
       ],
       "charged": [
-        "Rest",
+        "Flamethrower",
         "Fire Blast"
       ],
       "bossProfile": {
@@ -4958,6 +4997,126 @@
       "sourceMoveId": 474,
       "sourcePower": 65,
       "exploit": "poison"
+    },
+    "Horn Attack": {
+      "type": "Normal",
+      "power": 60,
+      "physical": true,
+      "kind": "melee",
+      "reach": 140,
+      "dash": 400,
+      "windup": 0.1,
+      "staminaCost": 9,
+      "heavyProtection": false,
+      "cooldown": 2.4,
+      "slow": 1.8,
+      "stun": 0.12,
+      "knockback": 0.3,
+      "description": "A light horn thrust checks pursuit and prepares a ground opening.",
+      "adaptation": "Nidoking real-time horn kit"
+    },
+    "Megahorn": {
+      "type": "Bug",
+      "power": 110,
+      "physical": true,
+      "kind": "melee",
+      "reach": 180,
+      "dash": 650,
+      "windup": 0.62,
+      "stationaryWindup": true,
+      "cooldown": 9.8,
+      "stun": 0.25,
+      "knockback": 1.2,
+      "interrupt": true,
+      "exploit": "poison",
+      "recovery": 0.65,
+      "description": "Plant then drive a heavy horn rush through actual poison for 60% extra damage. The late preparation is exposed.",
+      "adaptation": "Nidoking real-time horn kit"
+    },
+    "Icicle Spear": {
+      "type": "Ice",
+      "power": 70,
+      "physical": true,
+      "windup": 0.16,
+      "heavyProtection": false,
+      "staminaCost": 14,
+      "cooldown": 4.8,
+      "pulses": 3,
+      "pulseInterval": 0.12,
+      "speed": 900,
+      "size": 6,
+      "slow": 1.8,
+      "stun": 0.08,
+      "description": "Three spaced light Ice spears slow pursuit. Total power is divided across the volley.",
+      "adaptation": "Cloyster real-time shell kit"
+    },
+    "Spike Cannon": {
+      "type": "Normal",
+      "power": 100,
+      "physical": true,
+      "windup": 0.7,
+      "stationaryWindup": true,
+      "cooldown": 9.6,
+      "pulses": 5,
+      "pulseInterval": 0.1,
+      "speed": 1000,
+      "size": 6,
+      "exploit": "slow",
+      "recovery": 0.65,
+      "description": "Plant for five spaced spikes. Slowed victims take 25% extra damage; total power is divided across the volley.",
+      "adaptation": "Cloyster real-time shell kit"
+    },
+    "Flame Charge": {
+      "type": "Fire",
+      "power": 55,
+      "physical": true,
+      "kind": "melee",
+      "windup": 0.16,
+      "heavyProtection": false,
+      "staminaCost": 16,
+      "cooldown": 4.5,
+      "reach": 150,
+      "dash": 540,
+      "burn": 2,
+      "onHitHaste": 2.8,
+      "knockback": 0.3,
+      "description": "A light fiery pass earns a short speed boost only from actual positive contacts.",
+      "adaptation": "Rapidash real-time pass kit"
+    },
+    "Stomp": {
+      "type": "Normal",
+      "power": 75,
+      "physical": true,
+      "kind": "melee",
+      "windup": 0.18,
+      "heavyProtection": false,
+      "staminaCost": 14,
+      "cooldown": 3.3,
+      "reach": 130,
+      "dash": 200,
+      "stun": 0.25,
+      "slow": 1.8,
+      "knockback": 0.5,
+      "description": "A light hoof check briefly opens the opponent and cues withdrawal after a real contact.",
+      "adaptation": "Rapidash real-time pass kit"
+    },
+    "Submission": {
+      "type": "Fighting",
+      "power": 100,
+      "physical": true,
+      "kind": "melee",
+      "reach": 145,
+      "dash": 360,
+      "windup": 0.72,
+      "stationaryWindup": true,
+      "cooldown": 8.6,
+      "recovery": 0.7,
+      "stun": 0.35,
+      "knockback": 1.2,
+      "interrupt": true,
+      "recoil": 0.15,
+      "description": "Plant then drive a heavy grapple strike. A real Brick Break grip adds 40% damage and is consumed on contact. Actual damage costs 15% recoil.",
+      "adaptation": "Machoke real-time grapple kit"
     }
   },
   "typeChart": {
@@ -5120,7 +5279,7 @@
   },
   "sources": {
     "stats": "Arcade canonical catalog",
-    "moves": "Local PokéAPI move metadata and War curated learnsets",
+    "moves": "Local PokéAPI move metadata, War curated learnsets and explicitly labeled real-time adaptations",
     "extras": "2026-10-27"
   }
 }

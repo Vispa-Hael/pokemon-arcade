@@ -113,6 +113,10 @@ function hud(){if(!p)return;if(multiMatch)syncMultiHud();if(document.documentEle
  $('staminaValue').textContent=Math.ceil(p.stamina)+' / 100';$('staminaBar').style.width=p.stamina+'%';$('autoBattle').textContent=arenaMode==='war'?(running?'Army simulation':'Start army simulation'):demo?'Take control':'Auto battle';$('autoBattle').disabled=arenaMode==='war'&&running;$('autoBattle').setAttribute('aria-pressed',String(demo));
  $('statusText').textContent=(p.dodgeMotion?.kind==='tidal-turn'?'TIDAL TURN · ':p.dodgeMotion?.kind==='claw-feint'?'CLAW FEINT · ':p.dodgeMotion?.kind==='pollen-hop'?'POLLEN HOP · ':p.dodgeMotion?.kind==='tail-pivot'?'TAIL PIVOT · ':p.dodgeMotion?.kind==='cliff-cut'?'CLIFF CUT · ':p.dodgeMotion?.kind==='frost-swoop'?'FROST SWOOP · ':p.dodgeMotion?.kind==='phase-shift'?'PHASE SHIFT · ':p.dodgeMotion?.kind==='sky-bank'?'SKY BANK · ':p.dodgeMotion?.kind==='serpent-turn'?'SERPENT TURN · ':p.dodgeMotion?.kind==='blade-feint'?'BLADE FEINT · ':p.dodgeMotion?.kind==='glacial-glide'?'GLACIAL GLIDE · ':p.dodgeMotion?.kind==='foxfire-feint'?'FOXFIRE FEINT · ':p.dodgeMotion?.kind==='pursuit-swerve'?'PURSUIT SWERVE · ':p.dodgeMotion?.kind==='root-retreat'?'ROOT RETREAT · ':p.dodgeMotion?.kind==='shell-pivot'?'SHELL PIVOT · ':p.dodgeMotion?.kind==='wing-vault'?'WING VAULT · ':p.dodgeMotion?.kind==='mind-slip'?'MIND SLIP · ':p.dodgeMotion?.kind==='belly-sway'?'BELLY SWAY · ':p.dodgeMotion?.kind==='weave'?'WEAVE · ':p.dodgeMotion?.kind==='shadow-step'?'SHADOW STEP · ':p.dodgeMotion?.kind==='double-bound'?'DOUBLE BOUND · ':p.dodgeMotion?.kind==='ember-step'?'EMBER STEP · ':p.dodgeMotion?.kind==='vine-vault'?'VINE VAULT · ':p.charge?'WATERFALL · ':playerCast?'CASTING '+playerCast.name+' · ':p.recovery>0?'RECOVERING '+p.recovery.toFixed(1)+'s · ':'')+'DODGE '+(dodgeCD>0?dodgeCD.toFixed(1)+'s':'READY')+(p.dodgeMotion?.kind==='shell-skid'?' · SHELL GUARD':Arena3D.dodges.pivotReady(p.dodgeMotion)?' · SHELL ARC':p.guard>0?' · GUARDED':'')+(p.foxfireReady>0?' · FOXFIRE READY':'')+(p.haste>0?' · HASTE':'')+(p.slow>0?' · SLOWED':'')+(p.root>0?' · ROOTED':'')+(p.poison>0?' · POISONED':'')+(p.disabledUntil>time?' · DISABLED':'')+(p.burn>0?' · BURNING':'')+(p.combo>0&&p.comboUntil>=time?' · COMBO '+p.combo:'')+((p.counterOpenings?.get(b.uid)||0)>time?' · COUNTER OPENING':'')+(p.name==='Charmeleon'&&b.marks.heat?.expires>=time?' · HEAT '+b.marks.heat.stacks+'/3':'')+(p.name==='Psyduck'&&psyduckDaze(p,b)>0?' · DAZE '+psyduckDaze(p,b)+'/2':'')+(p.name==='Scyther'&&scytherCuts(p,b)>0?' · CUTS '+scytherCuts(p,b)+'/3':'')+(b.name==='Scyther'&&scytherCuts(b,p)>0?' · BLADE MARK '+scytherCuts(b,p)+'/3':'');
 
+ if(Arena3D.dodges.shoulderBraced(p.dodgeMotion))$('statusText').textContent='SHOULDER BRACE · 30% damage reduction';
+ if(p.attackWeakenUntil>time)$('statusText').textContent+=' · WEAKENED';
+ if(b.attackWeakenUntil>time)$('statusText').textContent+=' · TARGET WEAKENED';
+ if(p.dodgeMotion?.kind==='shell-shunt'&&p.dodgeMotion.elapsed>=.1&&p.dodgeMotion.elapsed<.42)$('statusText').textContent+=' · SHELL TUCK';
  $('phase').textContent=(multiMatch&&!multiMatch.raid?'STYLE':'PHASE '+phase)+' · '+(b.dash?'DASHING':b.charge?'WATERFALL':b.moveState||b.role.toUpperCase())+(b.raidBoss&&b.inv>0?' · PROTECTED '+b.inv.toFixed(1)+'s':'')+(b.slow>0?' · SLOWED':'')+(b.poison>0?' · POISONED':'')+(b.burn>0?' · BURNING':'')+(b.root>0?' · ROOTED':'')+Object.entries(b.marks).filter(([,m])=>m.expires>=time).map(([name,m])=>' · '+name.toUpperCase()+' '+m.stacks).join('');
 
  for(let i=0;i<4;i++){const m=moveFor(p,equipped[i]),cd=p.cooldowns[i]||0,casting=playerCast?.slot===i;$('abilityState'+i).textContent=casting?'CASTING':p.charge?'CHARGING':p.recovery>0?'RECOVERING':cd>0?cd.toFixed(1)+'s':!running?'READY':p.stun>0?'STAGGERED':'READY';$('ability'+i).style.setProperty?.('--cooldown',Math.max(0,Math.min(100,cd/m.cooldown*100))+'%');$('ability'+i).setAttribute('aria-label',moveKeys[i]+': '+equipped[i]+(cd>0?', cooldown '+cd.toFixed(1)+' seconds':', ready'));$('ability'+i).setAttribute('role',demo?'status':'button');$('ability'+i).setAttribute('tabindex',demo?'-1':'0');$('move'+i).disabled=running;}
@@ -149,8 +153,22 @@ function castAbility(slot,actor=p,enemy=opponentFor(actor)){
 
  if(!running||paused||view.inspection||actor.hp<=0||!enemy||actor.stun>0||slot<0||slot>3||actor.cooldowns[slot]>0||actor.castLock>0||actor.cast||actor.charge||actor.dodgeMotion||actor.recovery>0)return false;
 
- const name=(actor===p?equipped:actor.kit)[slot],m=moveFor(actor,name),aim=playerAim(m,actor,enemy),heavy=m.power>=75||m.windup&&m.heavyProtection!==false;if(!spendStamina(m.staminaCost??(m.kind==='heal'?18:heavy?24:m.dash?16:9),actor))return false;actor.cooldowns[slot]=m.cooldown;actor.lastMoveSlot=slot;actor.castLock=.1;if(actor.name==='Wartortle'&&name==='Aqua Tail')actor.aquaCommitUntil=time+.4;if(actor.name==='Charmeleon'&&name==='Metal Claw')actor.heatClawUntil=time+.35;if(actor.name==='Raichu'&&name==='Iron Tail')actor.tailCommitUntil=time+.4;if(actor.name==='Scyther'&&name==='X-Scissor')actor.crossPose=.5;if(actor.name==='Arcanine'&&name==='Crunch')actor.biteCommitUntil=time+.5;if(actor.name==='Charmander'&&name==='Scratch')actor.clawCommitUntil=time+.22;if(heavy)actor.inv=Math.max(actor.inv,.5);
+ const name=(actor===p?equipped:actor.kit)[slot],m=moveFor(actor,name),aim=playerAim(m,actor,enemy),heavy=m.heavyProtection!==false&&(m.power>=75||!!m.windup);if(!spendStamina(m.staminaCost??(m.kind==='heal'?18:heavy?24:m.dash?16:9),actor))return false;actor.cooldowns[slot]=m.cooldown;actor.lastMoveSlot=slot;actor.castLock=.1;if(actor.name==='Wartortle'&&name==='Aqua Tail')actor.aquaCommitUntil=time+.4;if(actor.name==='Charmeleon'&&name==='Metal Claw')actor.heatClawUntil=time+.35;if(actor.name==='Raichu'&&name==='Iron Tail')actor.tailCommitUntil=time+.4;if(actor.name==='Scyther'&&name==='X-Scissor')actor.crossPose=.5;if(actor.name==='Arcanine'&&name==='Crunch')actor.biteCommitUntil=time+.5;if(actor.name==='Charmander'&&name==='Scratch')actor.clawCommitUntil=time+.22;if(heavy)actor.inv=Math.max(actor.inv,.5);
 
+ if(actor.name==='Beedrill'&&['Poison Jab','X-Scissor'].includes(name))actor.stingerCommitUntil=time+(m.windup||0)+.35;
+ if(actor.name==='Pidgeot'&&['Wing Attack','Double-Edge'].includes(name))actor.galeCommitUntil=time+(m.windup||0)+.35;
+ if(actor.name==='Fearow'&&['Aerial Ace','Drill Peck'].includes(name))actor.beakCommitUntil=time+(m.windup||0)+.35;
+ if(actor.name==='Nidoqueen'&&name==='Poison Jab')actor.queenCommitUntil=time+(m.windup||0)+.35;
+ if(actor.name==='Nidoking'&&['Horn Attack','Poison Jab','Megahorn'].includes(name))actor.kingCommitUntil=time+(m.windup||0)+.35;
+ if(actor.name==='Machop'&&m.kind==='melee')actor.chopCommitUntil=time+(m.windup||0)+.35;
+ if(actor.name==='Machoke'&&m.kind==='melee')actor.gripCommitUntil=time+(m.windup||0)+.4;
+ if(actor.name==='Haunter'&&name==='Shadow Punch')actor.specterCommitUntil=time+(m.windup||0)+.4;
+ if(actor.name==='Onix'&&name==='Double-Edge')actor.coilCommitUntil=time+(m.windup||0)+.4;
+ if((actor.name==='Rhyhorn'&&name==='Horn Attack')||(actor.name==='Rhydon'&&['Horn Attack','Megahorn'].includes(name)))actor.hornCommitUntil=time+(m.windup||0)+.4;
+ if(actor.name==='Electabuzz'&&name==='Brick Break')actor.sparkCommitUntil=time+(m.windup||0)+.4;
+ if(actor.name==='Pinsir'&&m.kind==='melee')actor.pincerCommitUntil=time+(m.windup||0)+.4;
+ if(actor.name==='Geodude'&&m.kind==='melee')actor.pebbleCommitUntil=time+(m.windup||0)+.4;
+ if(actor.name==='Rapidash'&&m.kind==='melee')actor.hoofCommitUntil=time+(m.windup||0)+.4;
  if(m.windup){if(m.stationaryWindup)actor.vx=actor.vy=0;actor.cast={name,slot,move:m,t:m.windup,total:m.windup,dx:aim.dx,dy:aim.dy};actor.attackSerial++;actor.attackMove=name;actor.attackCharged=!!heavy;if(m.signature==='waterfall')zones.push({kind:'volley',owner:actor,type:'Water',x:actor.x,y:actor.y,a:Math.atan2(aim.dy,aim.dx),lane:true,width:actor.r*2,length:m.reach,t:m.windup,total:m.windup,delay:0,follow:true,warningOnly:true});}
 
  else releaseAbility(name,slot,m,aim.dx,aim.dy,actor);
@@ -184,6 +202,8 @@ function updatePlayerAbilities(dt,actor=p){
 function addPlayerField(shot){if((!multiMatch&&shot.owner!==p)||!shot.m.field||shot.fieldSpawned)return;shot.fieldSpawned=true;const f=shot.m.field;playerFields.push({x:shot.x,y:shot.y,r:f.r,remaining:f.duration,total:f.duration,tick:.4,m:{...f,field:undefined,kind:undefined},owner:shot.owner});burst(shot.x,shot.y,colors[f.type]||'#fff',18);}
 
 function scytherCuts(actor,target){const mark=actor.bladeMarks?.get(target.uid);return mark&&mark.expires>=time?mark.stacks:0;}
+function machopRhythm(actor,target){const mark=actor.chopMarks?.get(target.uid);return mark&&mark.expires>=time?mark.stacks:0;}
+function machokeGrip(actor,target){return (actor.gripOpenings?.get(target.uid)||0)>time;}
 function psyduckDaze(actor,target){const mark=target?.dazeMarks?.get(actor.uid);return mark&&mark.expires>=time?mark.stacks:0;}
 function applyDisable(owner,target,m){
  if(target.inv>0||(target.disableResistUntil||0)>time||target.raidBoss&&(target.interruptCD||0)>0||Math.hypot(target.x-owner.x,target.y-owner.y)>(m.reach||500)+target.r||m.dazeDisable&&multiMatch?.war&&!Arena3D.theatre.clearPath(owner,target,multiMatch.field.covers))return false;
@@ -230,7 +250,7 @@ function emitMove(owner,m,charged){
  if(owner.name==='Psyduck'&&['Confusion','Disable'].includes(m.name))owner.psychicPose=.45;
  if(owner.name==='Seviper'){if(m.name==='Poison Tail')owner.tailSwing=.32;if(m.name==='Coil')owner.coilPose=.7;}
 
- if(m.cleanse){owner.poison=0;owner.burn=0;owner.slow=0;owner.root=0;}
+ if(m.cleanse){owner.poison=0;owner.burn=0;owner.slow=0;owner.root=0;owner.attackWeakenUntil=0;}
 
  if(m.guard){owner.guard=m.guard;owner.guardMax=m.guard;}
 
@@ -295,6 +315,11 @@ function dodge(actor=p){
  if(!running||paused||view.inspection||actor.dodgeCooldown>0||actor.hp<=0||actor.stun>0||actor.root>0||actor.cast||actor.charge||actor.dodgeMotion||actor.recovery>0||!spendStamina(profile?.cost??28,actor))return false;
  actor.inv=profile?.immunity??.3;actor.dodgeCooldown=profile?.cooldown??.65;
  actor.dodgeMotion=Arena3D.dodges.beginSpeciesDodge(actor.name,actor.dx,actor.dy);
+ if(actor.dodgeMotion?.kind==='ripple-dive'){
+  waterTrails=waterTrails.filter(f=>f.source!=='ripple-dive'||f.owner!==actor);
+  waterTrails.push({source:'ripple-dive',x:actor.x,y:actor.y,r:55,life:3.5,remaining:3.5,total:3.5,m:{type:'Water'},owner:actor});
+  if(waterTrails.length>96)waterTrails.shift();actor.vx=actor.vy=0;
+ }
  if(actor.dodgeMotion?.kind==='pollen-hop')leavePollenCloud(actor);
  if(actor.dodgeMotion?.kind==='glacial-glide'){actor.vx=actor.vy=0;playerFields=playerFields.filter(f=>f.source!=='glacial-glide'||f.owner!==actor);actor.dodgeMotion.catches=new Set();actor.dodgeMotion.trail=.14;leaveFrostWake(actor,actor.dodgeMotion);}
  if(actor.dodgeMotion?.kind==='root-retreat'){
@@ -302,7 +327,7 @@ function dodge(actor=p){
   playerFields.push({source:'root-retreat',requiresSight:true,x:actor.x,y:actor.y,r:62,remaining:2.4,total:2.4,tick:.15,caught:new Set(),m:{type:'Grass'},owner:actor});
  }
  if(actor.dodgeMotion?.kind==='shell-pivot'){const enemy=opponentFor(actor),dx=enemy?enemy.x-actor.x:actor.dx,dy=enemy?enemy.y-actor.y:actor.dy,length=Math.hypot(dx,dy)||1;actor.dodgeMotion.guardDx=dx/length;actor.dodgeMotion.guardDy=dy/length;actor.vx=actor.vy=0;}
- if(['shadow-step','phase-shift'].includes(actor.dodgeMotion?.kind)){const motion=actor.dodgeMotion;motion.origin={x:actor.x,y:actor.y};motion.anchor=shadowLanding(actor,motion.distance,motion.dx,motion.dy);const dx=motion.anchor.x-actor.x,dy=motion.anchor.y-actor.y;motion.distance=Math.hypot(dx,dy);if(motion.distance>0){motion.dx=dx/motion.distance;motion.dy=dy/motion.distance;}actor.vx=actor.vy=0;}
+ if(actor.dodgeMotion&&Number.isFinite(Arena3D.dodges.dodgeBlinkTime(actor.dodgeMotion))){const motion=actor.dodgeMotion;motion.origin={x:actor.x,y:actor.y};motion.anchor=shadowLanding(actor,motion.distance,motion.dx,motion.dy);const dx=motion.anchor.x-actor.x,dy=motion.anchor.y-actor.y;motion.distance=Math.hypot(dx,dy);if(motion.distance>0){motion.dx=dx/motion.distance;motion.dy=dy/motion.distance;}actor.vx=actor.vy=0;}
  if(['mind-slip','wing-vault','sky-bank','frost-swoop','cliff-cut'].includes(actor.dodgeMotion?.kind))actor.vx=actor.vy=0;
  if(actor.dodgeMotion?.kind==='ember-step')leaveEmberPatch(actor);
  if(actor.dodgeMotion?.kind==='vine-vault'){
@@ -332,8 +357,11 @@ function hit(target,shot){
  }
 
  const lift=Arena3D.dodges.dodgeLift(target.dodgeMotion,target.height);
- if((shot.fieldTick&&lift>8)||(shot.m.kind==='melee'&&shot.m.type!=='Flying'&&lift>shot.owner.height*.65))return 0;
+ if(((shot.fieldTick||shot.m.groundOnly)&&lift>8)||(shot.m.kind==='melee'&&shot.m.type!=='Flying'&&lift>shot.owner.height*.65))return 0;
  const rootedStance=Arena3D.dodges.rootPlanted(target.dodgeMotion);
+ const queenBrace=Arena3D.dodges.shoulderBraced(target.dodgeMotion);
+ const clamTuck=target.dodgeMotion?.kind==='shell-shunt'&&target.dodgeMotion.elapsed>=.1&&target.dodgeMotion.elapsed<.42&&!shot.areaHit&&!shot.fieldTick&&shot.m.kind!=='radial';
+ const beltBrace=target.dodgeMotion?.kind==='belt-slip'&&target.dodgeMotion.elapsed>=.14&&target.dodgeMotion.elapsed<.48&&shot.m.kind==='melee'&&!shot.fieldTick&&!shot.areaHit;
  const shellPivot=!shot.areaHit&&!shot.fieldTick&&shot.m.kind!=='radial'&&Arena3D.dodges.pivotGuard(target.dodgeMotion,shot);
  const shellGuard=target.dodgeMotion?.kind==='shell-skid',bellyBrace=target.dodgeMotion?.kind==='belly-sway'&&target.dodgeMotion.elapsed>=.08&&target.dodgeMotion.elapsed<.4;
  const a=shot.owner,m=shot.m,mult=effectiveness(m.type,target.type),stab=a.type.includes(m.type)?1.5:1,atk=a.stats[m.physical?1:3]+20,def=target.stats[m.physical?2:4]+20;
@@ -346,15 +374,18 @@ function hit(target,shot){
  damage=Arena3D.abilities.abilityDamage(damage,target,a,m.type,time,mult!==0&&['melee','radial'].includes(m.kind),!!shot.critical);
  if(mult===0||damage===0){texts.push({x:target.x,y:target.y-38,text:'IMMUNE',c:'#d3c5e7',life:1});return 0;}
 
- if(shellPivot)damage*=.4;else if(target.guard>0||shellGuard)damage*=.55;else if(bellyBrace)damage*=.8;if(a.attackBuffUntil>time)damage*=1.2;
+ if(shellPivot||clamTuck)damage*=.4;else if(target.guard>0||shellGuard)damage*=.55;else if(bellyBrace)damage*=.8;else if(queenBrace)damage*=.7;else if(beltBrace)damage*=.75;if(a.attackBuffUntil>time)damage*=1.2;
 
  const status=target.poison>0||target.burn>0||target.slow>0||target.root>0;
 
- const exploit=(m.exploit==='status'&&status)||(m.exploit==='burn'&&target.burn>0)||(m.exploit==='slow'&&(target.slow>0||target.root>0))||(m.exploit==='recovery'&&target.recovery>0)||(m.exploit==='haste'&&a.haste>0)||(m.exploit==='poison'&&target.poison>0);
+ if(a.attackWeakenUntil>time&&!shot.fieldTick)damage*=.8;
+ const exploit=(m.exploit==='status'&&status)||(m.exploit==='burn'&&target.burn>0)||(m.exploit==='slow'&&(target.slow>0||target.root>0))||(m.exploit==='recovery'&&target.recovery>0)||(m.exploit==='haste'&&a.haste>0)||(m.exploit==='poison'&&target.poison>0)||(m.exploit==='guard'&&a.guard>0)||(m.exploit==='weaken'&&target.attackWeakenUntil>time);
 
  if(exploit)damage*=m.exploit==='poison'?1.6:m.exploit==='burn'||m.exploit==='recovery'?1.35:m.exploit==='status'?1.3:m.exploit==='haste'?1.2:1.25;
 
  const cuts=a.name==='Scyther'?scytherCuts(a,target):0;if(cuts&&['Fury Cutter','X-Scissor'].includes(m.name))damage*=1+cuts*.2;
+ const rhythm=a.name==='Machop'?machopRhythm(a,target):0;if(rhythm===2&&m.name==='Cross Chop')damage*=1.3;
+ const grip=a.name==='Machoke'&&machokeGrip(a,target);if(grip&&m.name==='Submission')damage*=1.4;
  const counter=a.name==='Machamp'&&['Mach Punch','Bullet Punch'].includes(m.name)&&(a.counterOpenings?.get(target.uid)||0)>time;if(counter)damage*=1.25;
 
  if(m.detonate){const mark=target.marks[m.detonate];if(mark&&mark.expires>=time){damage*=1+mark.stacks*(m.detonate==='static'?.22:.18);delete target.marks[m.detonate];texts.push({x:target.x,y:target.y-64,text:m.detonate==='heat'?'HEAT BURST':'MARK BURST',c:colors[m.type],life:1});}}
@@ -362,6 +393,11 @@ function hit(target,shot){
  if(!a.raidBoss){if(a.comboUntil<time)a.combo=0;if(m.combo)damage*=1+a.combo*.1;if(m.consumeCombo){damage*=1+a.combo*.15;a.combo=0;}}
 
  damage=Math.min(target.hp,Math.max(0,damage));target.hp-=damage;if(damage>0)view.battleMoment?.(a.uid,target.uid,!!shot.charged||!!counter);
+ if(damage>0&&m.onHitHaste)a.haste=Math.max(a.haste,m.onHitHaste);
+ if(damage>0&&m.weaken)target.attackWeakenUntil=Math.max(target.attackWeakenUntil||0,time+m.weaken);
+ if(damage>0&&a.name==='Rapidash'&&m.name==='Stomp')a.hoofExitUntil=time+.9;
+ if(damage>0&&a.name==='Machoke'){if(m.name==='Brick Break'){a.gripOpenings??=new Map();for(const [uid,expiry]of a.gripOpenings)if(expiry<=time)a.gripOpenings.delete(uid);a.gripOpenings.set(target.uid,time+3);}else if(m.name==='Submission'&&grip){a.gripOpenings.delete(target.uid);if(!multiMatch?.war||texts.length<8)texts.push({x:target.x,y:target.y-62,text:'GRIP FINISH',c:colors.Fighting,life:.8});}}
+ if(damage>0&&a.name==='Machop'){if(['Karate Chop','Bullet Punch'].includes(m.name)){a.chopMarks??=new Map();for(const [uid,mark]of a.chopMarks)if(mark.expires<time)a.chopMarks.delete(uid);const last=a.chopMarks.get(target.uid);a.chopMarks.set(target.uid,{stacks:rhythm&&last.last!==m.name?2:1,last:m.name,expires:time+3.2});}else if(m.name==='Cross Chop'&&rhythm===2){a.chopMarks.delete(target.uid);if(!multiMatch?.war||texts.length<8)texts.push({x:target.x,y:target.y-62,text:'RHYTHM BREAK',c:colors.Fighting,life:.8});}}
  if(damage>0&&a.name==='Scyther'){if(m.name==='Fury Cutter'){a.bladeMarks??=new Map();for(const [uid,mark]of a.bladeMarks)if(mark.expires<time)a.bladeMarks.delete(uid);a.bladeMarks.set(target.uid,{stacks:Math.min(3,cuts+1),expires:time+2.4});}else if(m.name==='X-Scissor'&&cuts){a.bladeMarks.delete(target.uid);if(cuts>=2){if(target.ability!=='inner-focus')target.stun=Math.max(target.stun,.3);if(!multiMatch?.war||texts.length<8)texts.push({x:target.x,y:target.y-62,text:'BLADE OPENING',c:colors.Bug,life:.8});}}}
  if(counter&&damage>0){a.counterOpenings.delete(target.uid);if(target.ability!=='inner-focus')target.stun=Math.max(target.stun,.2);if(!multiMatch?.war||texts.length<8)texts.push({x:target.x,y:target.y-64,text:'COUNTER',c:'#ffd8aa',life:1});}
  if(damage>0&&a.name==='Psyduck'&&m.name==='Confusion'){
@@ -382,9 +418,9 @@ function hit(target,shot){
 
  let dx=shot.dx,dy=shot.dy;if(m.kind==='radial'){const d=Math.hypot(target.x-a.x,target.y-a.y)||1;dx=(target.x-a.x)/d;dy=(target.y-a.y)/d;}
 
- const impulse=Math.min(420,Math.max(35,(shot.charged?360:100)*Math.sqrt(a.weight/target.weight)*(m.knockback||1)))*(rootedStance?.1:shellPivot?.25:shellGuard?.45:bellyBrace?.25:1);
+ const impulse=Math.min(420,Math.max(35,(shot.charged?360:100)*Math.sqrt(a.weight/target.weight)*(m.knockback||1)))*(rootedStance?.1:shellPivot?.25:clamTuck?.3:shellGuard?.45:bellyBrace?.25:queenBrace?.35:beltBrace?.5:1);
 
- target.vx+=dx*impulse;target.vy+=dy*impulse;if(target.ability!=='inner-focus')target.stun=Math.max(target.stun,m.stun??(shot.charged?.22:rootedStance||shellPivot||shellGuard||bellyBrace?0:.045));
+ target.vx+=dx*impulse;target.vy+=dy*impulse;const contactStun=m.stun??(shot.charged?.22:rootedStance||shellPivot||shellGuard||bellyBrace?0:.045);if(target.ability!=='inner-focus')target.stun=Math.max(target.stun,(queenBrace||clamTuck)&&contactStun<=.12?0:contactStun);
 
 
  if(m.slow)target.slow=Math.max(target.slow,m.slow);
@@ -398,6 +434,7 @@ function hit(target,shot){
  if(m.drain){const heal=Math.min(a.max-a.hp,damage*m.drain);a.hp+=heal;}
 
  if(m.recoil&&a.ability!=='rock-head')a.hp=Math.max(0,a.hp-damage*m.recoil);
+ if(a.name==='Fearow'&&m.name==='Drill Peck')a.beakExitUntil=time+1.1;
 
  burst(target.x,target.y,colors[m.type]||'#fff',16);if(!multiMatch?.war||texts.length<8)texts.push({x:target.x,y:target.y-38,text:`−${Math.round(damage)}${mult>1?' SUPER!':mult<1?' RESIST':''}`,c:mult>1?'#fff2a0':'#ffffff',life:1});
 
@@ -563,8 +600,237 @@ function wartortleBossAttack(){
  bossZone('volley',{event:'wartortle-kit',a,t:windup,follow:true,lane:true,width:80,length:name==='Aqua Tail'?(m.reach||130)+p.r+35:950,m});
 }
 
+function jolteonBossAttack(){
+ b.attackCount++;const mark=p.marks.static,stacks=mark&&mark.expires>=time?mark.stacks:0,immune=effectiveness('Electric',p.type)===0||['volt-absorb','lightning-rod','motor-drive'].includes(p.ability);let name;
+ if(!b.voltRestUsed&&b.hp/b.max<.3){name='Rest';b.voltRestUsed=true;}
+ else if(immune||p.slow<.5&&time-(b.lastNeedlesAt??-Infinity)>=4.4){name='Pin Missile';b.lastNeedlesAt=time;}
+ else if(stacks<2)name='Thunder Shock';
+ else{name=(b.voltCycle||0)%2?'Electro Ball':'Thunderbolt';b.voltCycle=(b.voltCycle||0)+1;}
+ const m=moveFor(b,name),a=Math.atan2(p.y-b.y,p.x-b.x),heavy=name==='Thunderbolt',windup=heavy?.68:name==='Rest'?.4:.25;
+ b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.recovery=0;b.windup=windup;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=heavy?1.8:name==='Pin Missile'?1.1:.8;
+ bossZone('volley',{event:'jolteon-kit',a,t:windup,follow:true,lane:true,width:60,length:950,m});
+}
+
+function vaporeonBossAttack(){
+ b.attackCount++;let name;
+ if(!b.rippleRestUsed&&b.hp/b.max<.35){name='Rest';b.rippleRestUsed=true;}
+ else if(p.ability==='water-absorb')name='Ice Beam';
+ else if(p.slow<1&&time-(b.lastRipplePulseAt??-Infinity)>=5.8){name='Water Pulse';b.lastRipplePulseAt=time;}
+ else{const cycle=['Hydro Pump','Ice Beam','Water Gun'];name=cycle[(b.rippleCycle||0)%cycle.length];b.rippleCycle=(b.rippleCycle||0)+1;}
+ const m=moveFor(b,name),a=Math.atan2(p.y-b.y,p.x-b.x),heavy=name==='Hydro Pump',windup=heavy?.78:name==='Rest'?.45:.3;
+ b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.recovery=0;b.windup=windup;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=name==='Water Pulse'?1.1:heavy?2.1:1.2;
+ bossZone('volley',{event:'vaporeon-kit',a,t:windup,follow:true,lane:true,width:80,length:950,m});
+}
+
+function flareonBossAttack(){
+ let name;if(!b.cinderRestUsed&&b.hp/b.max<.3){name='Rest';b.cinderRestUsed=true;}
+ else if(p.ability==='flash-fire')name='Bite';
+ else if(!p.type.includes('Fire')&&p.burn<=0&&time-(b.lastCinderEmber??-Infinity)>=3){name='Ember';b.lastCinderEmber=time;}
+ else{const cycle=['Bite','Flamethrower','Fire Blast'];name=cycle[(b.burnCycle||0)%3];}
+ const m=moveFor(b,name);if(name==='Bite'&&Math.hypot(p.x-b.x,p.y-b.y)>(m.reach||125)+p.r+10){bossCD=.12;return;}
+ if(['Bite','Flamethrower','Fire Blast'].includes(name))b.burnCycle=(b.burnCycle||0)+1;
+ b.attackCount++;const heavy=name==='Fire Blast',windup=heavy?.72:name==='Rest'?.45:.25,a=Math.atan2(p.y-b.y,p.x-b.x);
+ b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.recovery=0;b.windup=windup;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=heavy?2.1:name==='Bite'?.95:1.3;
+ bossZone('volley',{event:'flareon-kit',a,t:windup,follow:true,lane:true,width:80,length:name==='Bite'?(m.reach||125)+p.r+25:950,m});
+}
+
+function butterfreeBossAttack(){
+ let name;if(!b.flutterRoostUsed&&b.hp/b.max<.35){name='Roost';b.flutterRoostUsed=true;}
+ else if(p.slow<1&&time-(b.lastFlutterWind??-Infinity)>=3.6){name='Air Slash';b.lastFlutterWind=time;}
+ else{const cycle=['Bug Buzz','Confusion'];name=cycle[(b.flutterCycle||0)%2];b.flutterCycle=(b.flutterCycle||0)+1;if(name==='Confusion'&&effectiveness('Psychic',p.type)===0)name='Air Slash';}
+ const m=moveFor(b,name),heavy=name==='Bug Buzz',windup=heavy?.65:name==='Roost'?.45:.25,a=Math.atan2(p.y-b.y,p.x-b.x);b.attackCount++;
+ b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.recovery=0;b.windup=windup;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=heavy?1.85:name==='Air Slash'?1:1.25;
+ bossZone('volley',{event:'butterfree-kit',a,t:windup,follow:true,lane:true,width:100,length:950,m});
+}
+
+function beedrillBossAttack(){
+ const poisonable=!p.type.some(t=>['Poison','Steel'].includes(t))&&p.ability!=='immunity';let name;
+ if(!b.stingerRoostUsed&&b.hp/b.max<.3){name='Roost';b.stingerRoostUsed=true;}
+ else{const cycle=['Pin Missile','Poison Jab','X-Scissor','Bug Buzz'];name=cycle[(b.stingerCycle||0)%4];if(name==='Poison Jab'&&!poisonable)name='Pin Missile';}
+ const m=moveFor(b,name),melee=['Poison Jab','X-Scissor'].includes(name);if(melee&&Math.hypot(p.x-b.x,p.y-b.y)>(m.reach||120)+p.r+10){bossCD=.12;return;}
+ if(name!=='Roost')b.stingerCycle=(b.stingerCycle||0)+1;
+ const heavy=['X-Scissor','Bug Buzz'].includes(name),windup=heavy?.65:name==='Roost'?.45:.25,a=Math.atan2(p.y-b.y,p.x-b.x);b.attackCount++;
+ b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.recovery=0;b.windup=windup;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=heavy?1.7:name==='Poison Jab'?.85:1.1;
+ bossZone('volley',{event:'beedrill-kit',a,t:windup,follow:true,lane:true,width:85,length:melee?(m.reach||120)+p.r+25:950,m});
+}
+
+function pidgeotBossAttack(){
+ let name;if(!b.galeRoostUsed&&b.hp/b.max<.3){name='Roost';b.galeRoostUsed=true;}
+ else if(p.slow<1&&time-(b.lastGaleGust??-Infinity)>=3.2){name='Gust';b.lastGaleGust=time;}
+ else{const cycle=['Wing Attack','Double-Edge','Hurricane'];name=cycle[(b.galeCycle||0)%3];if(name==='Double-Edge'&&effectiveness('Normal',p.type)===0)name='Wing Attack';}
+ const m=moveFor(b,name),melee=['Wing Attack','Double-Edge'].includes(name);if(melee&&Math.hypot(p.x-b.x,p.y-b.y)>(m.reach||145)+p.r+10){bossCD=.12;return;}
+ if(['Wing Attack','Double-Edge','Hurricane'].includes(name))b.galeCycle=(b.galeCycle||0)+1;
+ const heavy=['Double-Edge','Hurricane'].includes(name),windup=heavy?(name==='Hurricane'?.75:.65):name==='Roost'?.45:.25,a=Math.atan2(p.y-b.y,p.x-b.x);b.attackCount++;
+ b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.recovery=0;b.windup=windup;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=heavy?1.9:name==='Gust'?.95:1.1;
+ bossZone('volley',{event:'pidgeot-kit',a,t:windup,follow:true,lane:true,width:100,length:melee?(m.reach||145)+p.r+25:950,m});
+}
+
+function fearowBossAttack(){
+ if((b.beakExitUntil||0)>time){bossCD=.15;return;}
+ let name;if(!b.beakRoostUsed&&b.hp/b.max<.3){name='Roost';b.beakRoostUsed=true;}
+ else{const cycle=['Swift','Aerial Ace','Drill Peck','Hyper Beam'];name=cycle[(b.beakCycle||0)%4];if(effectiveness('Normal',p.type)===0){if(name==='Swift')name='Aerial Ace';if(name==='Hyper Beam')name='Drill Peck';}}
+ const m=moveFor(b,name),melee=['Aerial Ace','Drill Peck'].includes(name);if(melee&&Math.hypot(p.x-b.x,p.y-b.y)>(m.reach||140)+p.r+10){bossCD=.12;return;}
+ if(name!=='Roost')b.beakCycle=(b.beakCycle||0)+1;
+ const heavy=['Drill Peck','Hyper Beam'].includes(name),windup=name==='Hyper Beam'?.85:name==='Drill Peck'?.65:name==='Roost'?.45:.25,a=Math.atan2(p.y-b.y,p.x-b.x);b.attackCount++;
+ b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.recovery=0;b.windup=windup;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=name==='Hyper Beam'?2.5:heavy?1.85:1.05;
+ bossZone('volley',{event:'fearow-kit',a,t:windup,follow:true,lane:true,width:75,length:melee?(m.reach||140)+p.r+25:1100,m});
+}
+
+function nidoqueenBossAttack(){
+ let name;if(!b.queenRestUsed&&b.hp/b.max<.3){name='Rest';b.queenRestUsed=true;}
+ else{const cycle=['Poison Sting','Poison Jab','Earthquake','Sludge Bomb'];name=cycle[(b.queenCycle||0)%4];if(effectiveness('Poison',p.type)===0&&name!=='Earthquake')name='Earthquake';if(name==='Earthquake'&&(effectiveness('Ground',p.type)===0||Arena3D.dodges.dodgeLift(p.dodgeMotion,p.height)>8))name='Sludge Bomb';}
+ const m=moveFor(b,name),close=['Poison Jab','Earthquake'].includes(name);if(close&&Math.hypot(p.x-b.x,p.y-b.y)>(m.reach||120)+p.r+10){bossCD=.12;return;}
+ if(name!=='Rest')b.queenCycle=(b.queenCycle||0)+1;
+ const heavy=['Earthquake','Sludge Bomb'].includes(name),windup=name==='Earthquake'?.72:name==='Sludge Bomb'?.6:name==='Rest'?.45:.25,a=Math.atan2(p.y-b.y,p.x-b.x);b.attackCount++;
+ b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.recovery=0;b.windup=windup;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=heavy?1.85:1.05;
+ bossZone(name==='Earthquake'?'blast':'volley',{event:'nidoqueen-kit',type:m.type,a,t:windup,follow:true,lane:name!=='Earthquake',r:m.reach||205,width:85,length:name==='Poison Jab'?(m.reach||120)+p.r+25:950,m});
+}
+
+function nidokingBossAttack(){
+ let name;if(!b.kingRestUsed&&b.hp/b.max<.3){name='Rest';b.kingRestUsed=true;}
+ else{const cycle=['Poison Sting','Horn Attack','Earthquake','Poison Sting','Megahorn'];name=cycle[(b.kingCycle||0)%cycle.length];if(name==='Poison Sting'&&effectiveness('Poison',p.type)===0)name='Horn Attack';if(name==='Horn Attack'&&effectiveness('Normal',p.type)===0)name='Megahorn';if(name==='Earthquake'&&(effectiveness('Ground',p.type)===0||Arena3D.dodges.dodgeLift(p.dodgeMotion,p.height)>8))name='Megahorn';}
+ const m=moveFor(b,name),close=['Horn Attack','Earthquake','Megahorn'].includes(name);if(close&&Math.hypot(p.x-b.x,p.y-b.y)>(m.reach||140)+p.r+10){bossCD=.12;return;}
+ if(name!=='Rest')b.kingCycle=(b.kingCycle||0)+1;
+ const heavy=['Earthquake','Megahorn'].includes(name),windup=heavy?.7:name==='Rest'?.45:.25,a=Math.atan2(p.y-b.y,p.x-b.x);b.attackCount++;
+ b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.recovery=0;b.windup=windup;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=heavy?1.9:1;
+ bossZone(name==='Earthquake'?'blast':'volley',{event:'nidoking-kit',type:m.type,a,t:windup,follow:true,lane:name!=='Earthquake',r:m.reach||180,width:90,length:close?(m.reach||140)+p.r+25:950,m});
+}
+
+function abraBossAttack(){
+ const cycle=['Confusion','Confusion','Reflect','Psychic','Shadow Ball'];let name=cycle[(b.flickerCycle||0)%cycle.length];b.flickerCycle=(b.flickerCycle||0)+1;
+ if(effectiveness('Psychic',p.type)===0&&['Confusion','Psychic'].includes(name))name='Shadow Ball';if(name==='Shadow Ball'&&effectiveness('Ghost',p.type)===0)name='Confusion';if(name==='Reflect'&&b.guard>0)name='Confusion';
+ const m=moveFor(b,name),heavy=name==='Psychic',windup=heavy?.7:name==='Reflect'?.2:.25,a=Math.atan2(p.y-b.y,p.x-b.x);b.attackCount++;
+ b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.recovery=0;b.windup=windup;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=heavy?1.85:name==='Reflect'?.8:name==='Shadow Ball'?1.25:.85;
+ bossZone('volley',{event:'abra-kit',type:m.type,a,t:windup,follow:true,lane:true,width:65,length:1000,m});
+}
+
+function pinsirBossAttack(){
+ const cycle=['Rock Throw','Fury Cutter','Bug Bite','X-Scissor'];let name=cycle[(b.pincerCycle||0)%cycle.length];if(!b.pincerRestUsed&&b.hp/b.max<.3){name='Rest';b.pincerRestUsed=true;}
+ if(['Fury Cutter','Bug Bite','X-Scissor'].includes(name)&&effectiveness('Bug',p.type)===0)name='Rock Throw';
+ const m=moveFor(b,name),close=m.kind==='melee';if(close&&Math.hypot(p.x-b.x,p.y-b.y)>(m.reach||130)+p.r+10){bossCD=.12;return;}
+ if(name!=='Rest')b.pincerCycle=(b.pincerCycle||0)+1;const heavy=name==='X-Scissor',windup=heavy?.65:name==='Rest'?.45:.2,a=Math.atan2(p.y-b.y,p.x-b.x);b.attackCount++;b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.windup=windup;b.recovery=0;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=heavy?1.6:.7;
+ bossZone('volley',{event:'pinsir-kit',type:m.type,a,t:windup,follow:true,lane:true,width:75,length:close?(m.reach||130)+p.r+25:1000,m});
+}
+function electabuzzBossAttack(){
+ const cycle=['Thunder Shock','Thunder Shock','Thunderbolt','Brick Break','Electro Ball'];let name=cycle[(b.sparkCycle||0)%cycle.length];if(!b.sparkRestUsed&&b.hp/b.max<.3){name='Rest';b.sparkRestUsed=true;}
+ const electricImmune=effectiveness('Electric',p.type)===0||['volt-absorb','lightning-rod','motor-drive'].includes(p.ability);if(electricImmune&&['Thunder Shock','Thunderbolt','Electro Ball'].includes(name))name='Brick Break';if(name==='Brick Break'&&effectiveness('Fighting',p.type)===0)name='Thunder Shock';
+ const m=moveFor(b,name),close=name==='Brick Break';if(close&&Math.hypot(p.x-b.x,p.y-b.y)>(m.reach||135)+p.r+10){bossCD=.12;return;}
+ if(name!=='Rest')b.sparkCycle=(b.sparkCycle||0)+1;const heavy=name==='Thunderbolt',windup=heavy?.7:name==='Rest'?.45:.2,a=Math.atan2(p.y-b.y,p.x-b.x);b.attackCount++;b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.windup=windup;b.recovery=0;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=heavy?1.6:.7;
+ bossZone('volley',{event:'electabuzz-kit',type:m.type,a,t:windup,follow:true,lane:true,width:70,length:close?(m.reach||135)+p.r+25:1000,m});
+}
+function starmieBossAttack(){
+ const cycle=['Water Gun','Psychic','Water Gun','Hydro Pump'];let name=cycle[(b.starCycle||0)%cycle.length];if(!b.starHealUsed&&b.hp/b.max<.35){name='Recover';b.starHealUsed=true;}
+ if(name!=='Recover'){if(p.ability==='water-absorb'&&['Water Gun','Hydro Pump'].includes(name))name='Psychic';if(effectiveness('Psychic',p.type)===0&&name==='Psychic')name='Water Gun';}
+ const m=moveFor(b,name),heavy=name==='Hydro Pump',windup=heavy?.75:name==='Recover'?.4:.22,a=Math.atan2(p.y-b.y,p.x-b.x);if(name!=='Recover')b.starCycle=(b.starCycle||0)+1;b.attackCount++;b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.windup=windup;b.recovery=0;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=heavy?1.8:1;
+ bossZone('volley',{event:'starmie-kit',type:m.type,a,t:windup,follow:true,lane:true,width:70,length:1000,m});
+}
+function chanseyBossAttack(){
+ const cycle=['Swift','Shadow Ball','Swift','Body Slam'];let name=cycle[(b.eggCycle||0)%cycle.length];if(!b.eggHealUsed&&b.hp/b.max<.35){name='Soft-Boiled';b.eggHealUsed=true;}
+ if(name!=='Soft-Boiled'){if(effectiveness('Normal',p.type)===0&&['Swift','Body Slam'].includes(name))name='Shadow Ball';if(effectiveness('Ghost',p.type)===0&&name==='Shadow Ball')name='Swift';}
+ const m=moveFor(b,name),close=name==='Body Slam';if(close&&Math.hypot(p.x-b.x,p.y-b.y)>(m.reach||170)+p.r+10){bossCD=.12;return;}
+ if(name!=='Soft-Boiled')b.eggCycle=(b.eggCycle||0)+1;const heavy=close,windup=heavy?.68:name==='Soft-Boiled'?.4:.22,a=Math.atan2(p.y-b.y,p.x-b.x);b.attackCount++;b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.windup=windup;b.recovery=0;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=heavy?1.6:1;
+ bossZone(close?'blast':'volley',{event:'chansey-kit',type:m.type,a,t:windup,follow:true,lane:!close,r:m.reach||170,width:70,length:1000,m});
+}
+function rhydonBossAttack(){
+ const cycle=['Rock Throw','Horn Attack','Earthquake','Horn Attack','Megahorn'];let name=cycle[(b.drillCycle||0)%cycle.length];if(!b.drillRestUsed&&b.hp/b.max<.3){name='Rest';b.drillRestUsed=true;}
+ if(name==='Horn Attack'&&effectiveness('Normal',p.type)===0||name==='Earthquake'&&(effectiveness('Ground',p.type)===0||Arena3D.dodges.dodgeLift(p.dodgeMotion,p.height)>8)||name==='Megahorn'&&effectiveness('Bug',p.type)===0)name='Rock Throw';
+ const m=moveFor(b,name),close=['Horn Attack','Earthquake','Megahorn'].includes(name);if(close&&Math.hypot(p.x-b.x,p.y-b.y)>(m.reach||140)+p.r+10){bossCD=.12;return;}
+ if(name!=='Rest')b.drillCycle=(b.drillCycle||0)+1;const heavy=['Earthquake','Megahorn'].includes(name),windup=heavy?m.windup:name==='Rest'?.45:.2,a=Math.atan2(p.y-b.y,p.x-b.x);b.attackCount++;b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.windup=windup;b.recovery=0;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=heavy?1.6:.7;
+ bossZone(name==='Earthquake'?'blast':'volley',{event:'rhydon-kit',type:m.type,a,t:windup,follow:true,lane:name!=='Earthquake',r:m.reach||210,width:85,length:close?(m.reach||140)+p.r+25:1000,m});
+}
+function rhyhornBossAttack(){
+ const cycle=['Mud Shot','Horn Attack','Rock Slide','Earthquake'];let name=cycle[(b.hornCycle||0)%cycle.length];if(!b.hornRestUsed&&b.hp/b.max<.3){name='Rest';b.hornRestUsed=true;}
+ if(['Mud Shot','Earthquake'].includes(name)&&effectiveness('Ground',p.type)===0||name==='Horn Attack'&&effectiveness('Normal',p.type)===0)name='Rock Slide';
+ const m=moveFor(b,name),close=['Earthquake','Horn Attack'].includes(name);if(close&&Math.hypot(p.x-b.x,p.y-b.y)>(m.reach||135)+p.r+10){bossCD=.12;return;}
+ if(name!=='Rest')b.hornCycle=(b.hornCycle||0)+1;const heavy=name==='Earthquake',windup=heavy?m.windup:name==='Rest'?.45:.22,a=Math.atan2(p.y-b.y,p.x-b.x);b.attackCount++;b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.windup=windup;b.recovery=0;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=heavy?1.6:.8;
+ bossZone(name==='Earthquake'?'blast':'volley',{event:'rhyhorn-kit',type:m.type,a,t:windup,follow:true,lane:name!=='Earthquake',r:m.reach||205,width:85,length:close?(m.reach||135)+p.r+25:1000,m});
+}
+function onixBossAttack(){
+ const cycle=['Rock Throw','Earthquake','Rock Slide','Double-Edge'];let name=cycle[(b.coilCycle||0)%cycle.length];if(!b.coilRestUsed&&b.hp/b.max<.3){name='Rest';b.coilRestUsed=true;}
+ if(name==='Earthquake'&&(effectiveness('Ground',p.type)===0||Arena3D.dodges.dodgeLift(p.dodgeMotion,p.height)>8)||name==='Double-Edge'&&effectiveness('Normal',p.type)===0)name='Rock Slide';
+ const m=moveFor(b,name),close=['Earthquake','Double-Edge'].includes(name);if(close&&Math.hypot(p.x-b.x,p.y-b.y)>(m.reach||160)+p.r+10){bossCD=.12;return;}
+ if(name!=='Rest')b.coilCycle=(b.coilCycle||0)+1;const heavy=close,windup=name==='Earthquake'?.72:name==='Double-Edge'?.68:name==='Rest'?.45:.22,a=Math.atan2(p.y-b.y,p.x-b.x);b.attackCount++;b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.windup=windup;b.recovery=0;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=heavy?1.6:.8;
+ bossZone(name==='Earthquake'?'blast':'volley',{event:'onix-kit',type:m.type,a,t:windup,follow:true,lane:name!=='Earthquake',r:m.reach||205,width:85,length:close?(m.reach||160)+p.r+25:1000,m});
+}
+function haunterBossAttack(){
+ const cycle=['Night Shade','Shadow Punch','Sludge Bomb','Shadow Ball'];let name=cycle[(b.specterCycle||0)%cycle.length];if(!b.specterRestUsed&&b.hp/b.max<.3){name='Rest';b.specterRestUsed=true;}
+ if(name!=='Rest'){if(effectiveness('Ghost',p.type)===0&&name!=='Sludge Bomb')name='Sludge Bomb';if(effectiveness('Poison',p.type)===0&&name==='Sludge Bomb')name='Night Shade';}
+ const m=moveFor(b,name),close=name==='Shadow Punch';if(close&&Math.hypot(p.x-b.x,p.y-b.y)>(m.reach||135)+p.r+10){bossCD=.12;return;}
+ if(name!=='Rest')b.specterCycle=(b.specterCycle||0)+1;const heavy=name==='Shadow Ball',windup=heavy?.68:name==='Rest'?.45:.2,a=Math.atan2(p.y-b.y,p.x-b.x);b.attackCount++;b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.windup=windup;b.recovery=0;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=heavy?1.6:.8;
+ bossZone('volley',{event:'haunter-kit',type:m.type,a,t:windup,follow:true,lane:true,width:65,length:close?(m.reach||135)+p.r+25:1000,m});
+}
+function gastlyBossAttack(){
+ const cycle=['Night Shade','Sludge Bomb','Shadow Ball'];let name=cycle[(b.gasCycle||0)%cycle.length];if(!b.gasRestUsed&&b.hp/b.max<.3){name='Rest';b.gasRestUsed=true;}
+ if(name!=='Rest'){b.gasCycle=(b.gasCycle||0)+1;if(effectiveness('Ghost',p.type)===0&&name!=='Sludge Bomb')name='Sludge Bomb';if(effectiveness('Poison',p.type)===0&&name==='Sludge Bomb')name='Night Shade';}
+ const m=moveFor(b,name),heavy=name==='Shadow Ball',windup=heavy?.7:name==='Rest'?.45:.22,a=Math.atan2(p.y-b.y,p.x-b.x);b.attackCount++;b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.windup=windup;b.recovery=0;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=heavy?1.8:1;
+ bossZone('volley',{event:'gastly-kit',type:m.type,a,t:windup,follow:true,lane:true,width:65,length:1000,m});
+}
+function cloysterBossAttack(){
+ const cycle=['Ice Shard','Icicle Spear','Spike Cannon','Hydro Pump'];let name=cycle[(b.clamCycle||0)%cycle.length];if(!b.clamRestUsed&&b.hp/b.max<.3){name='Rest';b.clamRestUsed=true;}
+ if(name==='Spike Cannon'&&effectiveness('Normal',p.type)===0||name==='Hydro Pump'&&p.ability==='water-absorb')name='Icicle Spear';if(name!=='Rest')b.clamCycle=(b.clamCycle||0)+1;
+ const m=moveFor(b,name),heavy=['Spike Cannon','Hydro Pump'].includes(name),windup=heavy?.8:name==='Rest'?.45:.25,a=Math.atan2(p.y-b.y,p.x-b.x);b.attackCount++;b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.windup=windup;b.recovery=0;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=heavy?1.9:1;
+ bossZone('volley',{event:'cloyster-kit',type:m.type,a,t:windup,follow:true,lane:true,width:65,length:1100,m});
+}
+function dewgongBossAttack(){
+ const cycle=['Ice Shard','Water Pulse','Aurora Beam','Ice Beam'];let name=cycle[(b.auroraCycle||0)%cycle.length];if(!b.auroraRestUsed&&b.hp/b.max<.3){name='Rest';b.auroraRestUsed=true;}
+ if(name==='Water Pulse'&&p.ability==='water-absorb')name='Aurora Beam';if(name!=='Rest')b.auroraCycle=(b.auroraCycle||0)+1;
+ const m=moveFor(b,name),heavy=name==='Ice Beam',windup=heavy?.75:name==='Rest'?.45:.25,a=Math.atan2(p.y-b.y,p.x-b.x);b.attackCount++;b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.windup=windup;b.recovery=0;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=heavy?1.7:1;
+ bossZone('volley',{event:'dewgong-kit',type:m.type,a,t:windup,follow:true,lane:true,width:65,length:1100,m});
+}
+function rapidashBossAttack(){
+ const cycle=['Ember','Flame Charge','Stomp','Fire Blast'];let name=cycle[(b.hoofCycle||0)%cycle.length];if(!b.hoofRestUsed&&b.hp/b.max<.3){name='Rest';b.hoofRestUsed=true;}
+ if(['Ember','Flame Charge','Fire Blast'].includes(name)&&p.ability==='flash-fire')name='Stomp';if(name==='Stomp'&&effectiveness('Normal',p.type)===0)name='Ember';
+ const m=moveFor(b,name),close=m.kind==='melee';if(close&&((b.hoofExitUntil||0)>time||Math.hypot(p.x-b.x,p.y-b.y)>(m.reach||140)+p.r+10)){bossCD=.12;return;}
+ if(name!=='Rest')b.hoofCycle=(b.hoofCycle||0)+1;const heavy=name==='Fire Blast',windup=heavy?.75:name==='Rest'?.45:.2,a=Math.atan2(p.y-b.y,p.x-b.x);b.attackCount++;b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.windup=windup;b.recovery=0;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=heavy?1.5:name==='Stomp'?.5:.65;
+ bossZone('volley',{event:'rapidash-kit',type:m.type,a,t:windup,follow:true,lane:true,width:90,length:close?(m.reach||140)+p.r+25:1000,m});
+}
+function geodudeBossAttack(){
+ const cycle=['Rock Throw','Iron Defense','Tackle','Double-Edge'];let name=cycle[(b.pebbleCycle||0)%cycle.length];if(['Tackle','Double-Edge'].includes(name)&&effectiveness('Normal',p.type)===0)name='Rock Throw';
+ const m=moveFor(b,name),close=m.kind==='melee';if(close&&Math.hypot(p.x-b.x,p.y-b.y)>(m.reach||120)+p.r+10){bossCD=.12;return;}b.pebbleCycle=(b.pebbleCycle||0)+1;
+ const heavy=name==='Double-Edge',windup=heavy?.7:name==='Iron Defense'?.25:.2,a=Math.atan2(p.y-b.y,p.x-b.x);b.attackCount++;b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.windup=windup;b.recovery=0;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=heavy?1.5:name==='Iron Defense'?.6:.8;
+ bossZone('volley',{event:'geodude-kit',type:m.type,a,t:windup,follow:true,lane:true,width:75,length:close?(m.reach||120)+p.r+25:950,m});
+}
+function machokeBossAttack(){
+ const cycle=['Rock Slide','Karate Chop','Brick Break','Submission'];let name=cycle[(b.gripCycle||0)%cycle.length];if(!b.gripRestUsed&&b.hp/b.max<.3){name='Rest';b.gripRestUsed=true;}
+ if(['Karate Chop','Brick Break','Submission'].includes(name)&&effectiveness('Fighting',p.type)===0)name='Rock Slide';
+ const m=moveFor(b,name),close=m.kind==='melee';if(close&&Math.hypot(p.x-b.x,p.y-b.y)>(m.reach||130)+p.r+10){bossCD=.12;return;}
+ if(name!=='Rest')b.gripCycle=(b.gripCycle||0)+1;const heavy=['Rock Slide','Submission'].includes(name),windup=name==='Submission'?.75:name==='Rock Slide'?.65:name==='Rest'?.45:.25,a=Math.atan2(p.y-b.y,p.x-b.x);b.attackCount++;b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.windup=windup;b.recovery=0;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=heavy?1.4:.75;
+ bossZone('volley',{event:'machoke-kit',type:m.type,a,t:windup,follow:true,lane:true,width:90,length:close?(m.reach||130)+p.r+25:950,m});
+}
+function machopBossAttack(){
+ const cycle=['Rock Throw','Karate Chop','Bullet Punch','Cross Chop'];let name=cycle[(b.chopCycle||0)%cycle.length];
+ if(['Karate Chop','Cross Chop'].includes(name)&&effectiveness('Fighting',p.type)===0)name=name==='Karate Chop'?'Bullet Punch':'Rock Throw';
+ const m=moveFor(b,name),close=m.kind==='melee';if(close&&Math.hypot(p.x-b.x,p.y-b.y)>(m.reach||120)+p.r+10){bossCD=.12;return;}
+ b.chopCycle=(b.chopCycle||0)+1;const heavy=name==='Cross Chop',windup=heavy?.65:.2,a=Math.atan2(p.y-b.y,p.x-b.x);b.attackCount++;b.pattern=name.toLowerCase().replaceAll(' ','-');b.patternHistory??=[];b.patternHistory.push(b.pattern);b.windup=windup;b.recovery=0;if(heavy)b.inv=Math.max(b.inv,.5);b.attackMove=name;b.attackSerial++;b.attackCharged=heavy;bossCD=heavy?1.4:.65;
+ bossZone('volley',{event:'machop-kit',type:m.type,a,t:windup,follow:true,lane:true,width:65,length:close?(m.reach||120)+p.r+25:950,m});
+}
 function bossAttack(){
  if(b.dodgeMotion)return;
+ if(b.name==='Pinsir'){pinsirBossAttack();return;}
+ if(b.name==='Electabuzz'){electabuzzBossAttack();return;}
+ if(b.name==='Starmie'){starmieBossAttack();return;}
+ if(b.name==='Chansey'){chanseyBossAttack();return;}
+ if(b.name==='Rhydon'){rhydonBossAttack();return;}
+ if(b.name==='Rhyhorn'){rhyhornBossAttack();return;}
+ if(b.name==='Onix'){onixBossAttack();return;}
+ if(b.name==='Haunter'){haunterBossAttack();return;}
+ if(b.name==='Gastly'){gastlyBossAttack();return;}
+ if(b.name==='Cloyster'){cloysterBossAttack();return;}
+ if(b.name==='Dewgong'){dewgongBossAttack();return;}
+ if(b.name==='Rapidash'){rapidashBossAttack();return;}
+ if(b.name==='Geodude'){geodudeBossAttack();return;}
+ if(b.name==='Machoke'){machokeBossAttack();return;}
+ if(b.name==='Machop'){machopBossAttack();return;}
+ if(b.name==='Abra'){abraBossAttack();return;}
+ if(b.name==='Nidoking'){nidokingBossAttack();return;}
+ if(b.name==='Nidoqueen'){nidoqueenBossAttack();return;}
+ if(b.name==='Fearow'){fearowBossAttack();return;}
+ if(b.name==='Pidgeot'){pidgeotBossAttack();return;}
+ if(b.name==='Beedrill'){beedrillBossAttack();return;}
+ if(b.name==='Butterfree'){butterfreeBossAttack();return;}
+ if(b.name==='Flareon'){flareonBossAttack();return;}
+ if(b.name==='Jolteon'){jolteonBossAttack();return;}
+ if(b.name==='Vaporeon'){vaporeonBossAttack();return;}
  if(b.name==='Wartortle'){wartortleBossAttack();return;}
  if(b.name==='Charmeleon'){charmeleonBossAttack();return;}
  if(b.name==='Ivysaur'){ivysaurBossAttack();return;}
@@ -721,13 +987,11 @@ function moveBoss(dt){
 
   if(incoming){
 
-   if(['Wartortle','Charmeleon','Ivysaur','Raichu','Aerodactyl','Articuno','Mewtwo','Dragonite','Gyarados','Ninetales','Lapras','Scyther'].includes(b.name)){
-    const facingX=b.dx,facingY=b.dy;b.dx=-Math.sin(a);b.dy=Math.cos(a);if(dodge(b)){b.evadeCD=3.2;return;}
-    b.dx=facingX;b.dy=facingY;b.evadeCD=.25;
-   }else{
-    const sign=b.attackCount%2?1:-1;b.vx+=-Math.sin(a)*sign*460*profile.evade;b.vy+=Math.cos(a)*sign*460*profile.evade;
-    b.evadeCD=3.4+(1-profile.evade)*3;burst(b.x,b.y,colors[b.type[0]]||'#fff',12);
-   }
+   // Boss evasion uses the same paid, cooldown-limited action as manual and Auto play.
+   const facingX=b.dx,facingY=b.dy;
+   b.dx=-Math.sin(a);b.dy=Math.cos(a);
+   if(dodge(b)){b.evadeCD=3.2;return;}
+   b.dx=facingX;b.dy=facingY;b.evadeCD=.25;
 
   }
 
@@ -736,10 +1000,17 @@ function moveBoss(dt){
  const interval=1.6,mode=Math.floor(time/interval+b.id*.1)%4,dir=(Math.floor(time/5+b.id)%2?1:-1);
 
  if(['Wartortle','Charmeleon','Ivysaur','Raichu','Aerodactyl','Articuno','Mewtwo','Dragonite','Seviper','Psyduck','Arcanine','Ninetales','Lapras','Scyther'].includes(b.name)&&b.windup>0){b.moveX=b.moveY=0;return;}
- const desiredRange=b.name==='Wartortle'?135:b.name==='Charmeleon'?130:b.name==='Raichu'?140:b.name==='Aerodactyl'?140:b.name==='Dragonite'?135:b.name==='Arcanine'?(p.ability==='flash-fire'||p.burn>0&&b.attackCount%2===1?120:280):b.name==='Seviper'?(p.poison>0?260:120):profile.range;
- const radial=Math.max(-1,Math.min(1,(distance-desiredRange)/120));
+ if(['Abra','Nidoking','Nidoqueen','Fearow','Pidgeot','Beedrill','Butterfree','Flareon','Jolteon','Vaporeon'].includes(b.name)&&b.windup>0){b.moveX=b.moveY=0;return;}
+ if(b.name==='Machop'&&b.windup>0){b.moveX=b.moveY=0;return;}
+ if(b.name==='Machoke'&&b.windup>0){b.moveX=b.moveY=0;return;}
+ if(b.name==='Geodude'&&b.windup>0){b.moveX=b.moveY=0;return;}
+ if(b.name==='Rapidash'&&b.windup>0){b.moveX=b.moveY=0;return;}
+ if(b.name==='Dewgong'&&b.windup>0){b.moveX=b.moveY=0;return;}
+ if(['Pinsir','Electabuzz','Starmie','Chansey','Rhydon','Rhyhorn','Onix','Haunter','Gastly','Cloyster'].includes(b.name)&&b.windup>0){b.moveX=b.moveY=0;return;}
+ const desiredRange=b.name==='Machop'?110:b.name==='Nidoking'?130:b.name==='Nidoqueen'?120:b.name==='Fearow'?((b.beakExitUntil||0)>time?330:135):b.name==='Pidgeot'?140:b.name==='Beedrill'?120:b.name==='Flareon'?120:b.name==='Wartortle'?135:b.name==='Charmeleon'?130:b.name==='Raichu'?140:b.name==='Aerodactyl'?140:b.name==='Dragonite'?135:b.name==='Arcanine'?(p.ability==='flash-fire'||p.burn>0&&b.attackCount%2===1?120:280):b.name==='Seviper'?(p.poison>0?260:120):profile.range;
+ const radial=Math.max(-1,Math.min(1,(distance-(['Pinsir','Electabuzz','Chansey','Onix','Rhyhorn','Rhydon'].includes(b.name)?120:b.name==='Haunter'?120:b.name==='Rapidash'?((b.hoofExitUntil||0)>time?350:115):b.name==='Geodude'?105:b.name==='Machoke'?110:desiredRange))/120));
 
- const orbit=(['Wartortle','Charmeleon','Raichu','Aerodactyl','Dragonite'].includes(b.name)?.2:b.ai==='brawler'?.22:mode===1?1:mode===3?-.8:.58)*dir;
+ const orbit=(['Nidoking','Nidoqueen','Fearow','Pidgeot','Beedrill','Wartortle','Charmeleon','Raichu','Aerodactyl','Dragonite'].includes(b.name)?.2:b.ai==='brawler'?.22:mode===1?1:mode===3?-.8:.58)*dir;
 
  let mx=Math.cos(a)*radial-Math.sin(a)*orbit,my=Math.sin(a)*radial+Math.cos(a)*orbit;
 
@@ -761,6 +1032,31 @@ function resolveBossZone(z){
  owner.recovery=Math.max(owner.recovery||0,.38);
 
  switch(z.event){
+ case 'rhydon-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,['Earthquake','Megahorn'].includes(m.name)?.65:.1);break;
+ case 'pinsir-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,m.name==='X-Scissor'?.55:.1);break;
+ case 'electabuzz-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,m.name==='Thunderbolt'?.55:.1);break;
+ case 'starmie-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,m.name==='Hydro Pump'?.6:.1);break;
+ case 'chansey-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,m.name==='Body Slam'?.55:.1);break;
+ case 'rhyhorn-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,m.name==='Earthquake'?.55:.1);break;
+ case 'onix-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,['Earthquake','Double-Edge'].includes(m.name)?.6:.1);break;
+ case 'haunter-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,m.name==='Shadow Ball'?.55:.1);break;
+ case 'gastly-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,m.name==='Shadow Ball'?.55:.1);break;
+ case 'cloyster-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,['Spike Cannon','Hydro Pump'].includes(m.name)?.65:.1);break;
+ case 'dewgong-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,m.name==='Ice Beam'?.55:.1);break;
+ case 'rapidash-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,m.name==='Fire Blast'?.65:.1);break;
+ case 'geodude-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,m.name==='Double-Edge'?.6:.1);break;
+ case 'machoke-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,m.name==='Submission'?.7:.1);break;
+ case 'machop-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,m.name==='Cross Chop'?.55:.1);break;
+ case 'abra-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,m.name==='Psychic'?.65:.12);break;
+ case 'nidoking-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,['Earthquake','Megahorn'].includes(m.name)?.7:.15);break;
+ case 'nidoqueen-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,['Earthquake','Sludge Bomb'].includes(m.name)?.6:.15);break;
+ case 'fearow-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,m.name==='Hyper Beam'?1.15:m.name==='Drill Peck'?.6:.15);break;
+ case 'pidgeot-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,['Double-Edge','Hurricane'].includes(m.name)?.6:.15);break;
+ case 'beedrill-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,['X-Scissor','Bug Buzz'].includes(m.name)?.55:.15);break;
+ case 'butterfree-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,m.name==='Bug Buzz'?.6:.2);break;
+ case 'flareon-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,m.name==='Fire Blast'?.65:.15);break;
+ case 'jolteon-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,m.name==='Thunderbolt'?.5:.15);break;
+ case 'vaporeon-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,m.name==='Hydro Pump'?.65:.2);break;
 
  case 'wartortle-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,m.name==='Ice Beam'?.55:.15);break;
  case 'charmeleon-kit':releaseAbility(m.name,0,m,Math.cos(z.a),Math.sin(z.a),owner);owner.windup=0;owner.recovery=Math.max(owner.recovery,['Flame Burst','Fire Blast'].includes(m.name)?.55:.12);break;
@@ -849,7 +1145,29 @@ function autoPilot(dt,actor=p,enemy=opponentFor(actor)){
  const orbit=(arcanineRush?.12:closeRange?.18:.55)*(Math.floor(time/5)%2?1:-1);
 
  let mx=ax*radial-ay*orbit,my=ay*radial+ax*orbit;
+ if(actor.name==='Pinsir'){const kit=actor===p?equipped:actor.kit,close=(actor.pincerCommitUntil||0)>time||kit.some((name,i)=>['Fury Cutter','Bug Bite','X-Scissor'].includes(name)&&actor.cooldowns[i]<=0&&effectiveness('Bug',enemy.type)>0),range=close?110:280,rad=Math.max(-1,Math.min(1,(d-Math.max(actor.r+enemy.r+12,range))/100));mx=ax*rad-ay*.1;my=ay*rad+ax*.1;if(actor.hp/actor.max<.5&&restSlot>=0&&actor.cooldowns[restSlot]<=0){mx=-ax;my=-ay;}}
+ if(actor.name==='Electabuzz'){const kit=actor===p?equipped:actor.kit,brick=kit.indexOf('Brick Break'),close=(actor.sparkCommitUntil||0)>time||brick>=0&&actor.cooldowns[brick]<=0&&effectiveness('Fighting',enemy.type)>0,range=close?120:300,rad=Math.max(-1,Math.min(1,(d-Math.max(actor.r+enemy.r+12,range))/100));mx=ax*rad-ay*.1;my=ay*rad+ax*.1;if(actor.hp/actor.max<.5&&restSlot>=0&&actor.cooldowns[restSlot]<=0){mx=-ax;my=-ay;}}
+ if(actor.name==='Starmie'){const kit=actor===p?equipped:actor.kit,heal=kit.indexOf('Recover'),rad=Math.max(-1,Math.min(1,(d-Math.max(actor.r+enemy.r+12,340))/100));mx=ax*rad-ay*.25;my=ay*rad+ax*.25;if(actor.hp/actor.max<.55&&heal>=0&&actor.cooldowns[heal]<=0){mx=-ax;my=-ay;}}
+ if(actor.name==='Chansey'){const kit=actor===p?equipped:actor.kit,heal=kit.indexOf('Soft-Boiled'),slam=kit.indexOf('Body Slam'),healing=actor.hp/actor.max<.55&&heal>=0&&actor.cooldowns[heal]<=0,close=slam>=0&&actor.cooldowns[slam]<=0&&effectiveness('Normal',enemy.type)>0,range=close?130:300,rad=Math.max(-1,Math.min(1,(d-Math.max(actor.r+enemy.r+12,range))/100));mx=ax*rad-ay*.1;my=ay*rad+ax*.1;if(healing){mx=-ax;my=-ay;}}
+ if(['Rhyhorn','Rhydon'].includes(actor.name)){const kit=actor===p?equipped:actor.kit,close=(actor.hornCommitUntil||0)>time||kit.some((name,i)=>actor.cooldowns[i]<=0&&(name==='Horn Attack'&&effectiveness('Normal',enemy.type)>0||name==='Earthquake'&&effectiveness('Ground',enemy.type)>0||actor.name==='Rhydon'&&name==='Megahorn'&&effectiveness('Bug',enemy.type)>0)),range=close?120:280,rad=Math.max(-1,Math.min(1,(d-Math.max(actor.r+enemy.r+12,range))/100));mx=ax*rad-ay*.1;my=ay*rad+ax*.1;if(actor.hp/actor.max<.5&&restSlot>=0&&actor.cooldowns[restSlot]<=0){mx=-ax;my=-ay;}}
+ if(actor.name==='Onix'){const kit=actor===p?equipped:actor.kit,close=(actor.coilCommitUntil||0)>time||kit.some((name,i)=>actor.cooldowns[i]<=0&&(name==='Double-Edge'&&effectiveness('Normal',enemy.type)>0||name==='Earthquake'&&effectiveness('Ground',enemy.type)>0)),range=close?135:280,rad=Math.max(-1,Math.min(1,(d-Math.max(actor.r+enemy.r+12,range))/100));mx=ax*rad-ay*.1;my=ay*rad+ax*.1;if(actor.hp/actor.max<.5&&restSlot>=0&&actor.cooldowns[restSlot]<=0){mx=-ax;my=-ay;}}
+ if(actor.name==='Haunter'){const kit=actor===p?equipped:actor.kit,punch=kit.indexOf('Shadow Punch'),close=(actor.specterCommitUntil||0)>time||punch>=0&&actor.cooldowns[punch]<=0&&effectiveness('Ghost',enemy.type)>0,range=close?120:300,rad=Math.max(-1,Math.min(1,(d-Math.max(actor.r+enemy.r+12,range))/100));mx=ax*rad-ay*.12;my=ay*rad+ax*.12;if(actor.hp/actor.max<.5&&restSlot>=0&&actor.cooldowns[restSlot]<=0){mx=-ax;my=-ay;}}
+ if(['Gastly','Cloyster'].includes(actor.name)){const range=340,rad=Math.max(-1,Math.min(1,(d-Math.max(actor.r+enemy.r+12,range))/100));mx=ax*rad-ay*.25;my=ay*rad+ax*.25;if(actor.hp/actor.max<.5&&restSlot>=0&&actor.cooldowns[restSlot]<=0){mx=-ax;my=-ay;}}
+ if(actor.name==='Dewgong'){const range=330,rad=Math.max(-1,Math.min(1,(d-Math.max(actor.r+enemy.r+12,range))/100));mx=ax*rad-ay*.35;my=ay*rad+ax*.35;if(actor.hp/actor.max<.5&&restSlot>=0&&actor.cooldowns[restSlot]<=0){mx=-ax;my=-ay;}}
+ if(actor.name==='Rapidash'){const kit=actor===p?equipped:actor.kit,close=(actor.hoofCommitUntil||0)>time||kit.some((name,i)=>actor.cooldowns[i]<=0&&(name==='Flame Charge'&&enemy.ability!=='flash-fire'||name==='Stomp'&&effectiveness('Normal',enemy.type)>0)),range=close?115:290,rad=Math.max(-1,Math.min(1,(d-Math.max(actor.r+enemy.r+12,range))/100));mx=ax*rad-ay*.15;my=ay*rad+ax*.15;if((actor.hoofExitUntil||0)>time||actor.hp/actor.max<.5&&restSlot>=0&&actor.cooldowns[restSlot]<=0){mx=-ax;my=-ay;}}
+ if(actor.name==='Geodude'){const kit=actor===p?equipped:actor.kit,close=(actor.pebbleCommitUntil||0)>time||effectiveness('Normal',enemy.type)>0&&kit.some((name,i)=>['Tackle','Double-Edge'].includes(name)&&actor.cooldowns[i]<=0),range=close?100:260,rad=Math.max(-1,Math.min(1,(d-Math.max(actor.r+enemy.r+12,range))/100));mx=ax*rad-ay*.1;my=ay*rad+ax*.1;}
+ if(actor.name==='Machoke'){const kit=actor===p?equipped:actor.kit,close=(actor.gripCommitUntil||0)>time||effectiveness('Fighting',enemy.type)>0&&kit.some((name,i)=>['Karate Chop','Brick Break','Submission','Cross Chop'].includes(name)&&actor.cooldowns[i]<=0),range=close?105:280,rad=Math.max(-1,Math.min(1,(d-Math.max(actor.r+enemy.r+12,range))/100));mx=ax*rad-ay*.1;my=ay*rad+ax*.1;if(actor.hp/actor.max<.5&&restSlot>=0&&actor.cooldowns[restSlot]<=0){mx=-ax;my=-ay;}}
+ if(actor.name==='Machop'){const kit=actor===p?equipped:actor.kit,close=(actor.chopCommitUntil||0)>time||kit.some((name,i)=>['Karate Chop','Bullet Punch','Cross Chop'].includes(name)&&actor.cooldowns[i]<=0&&effectiveness(moveFor(actor,name).type,enemy.type)>0),range=close?100:250,rad=Math.max(-1,Math.min(1,(d-Math.max(actor.r+enemy.r+12,range))/100));mx=ax*rad-ay*.1;my=ay*rad+ax*.1;if(actor.hp/actor.max<.5&&restSlot>=0&&actor.cooldowns[restSlot]<=0){mx=-ax;my=-ay;}}
+ if(actor.name==='Abra'){const range=360,rad=Math.max(-1,Math.min(1,(d-Math.max(actor.r+enemy.r+12,range))/100));mx=ax*rad-ay*.4;my=ay*rad+ax*.4;}
+ if(actor.name==='Nidoking'){const kit=actor===p?equipped:actor.kit,horn=kit.indexOf('Horn Attack'),quake=kit.indexOf('Earthquake'),mega=kit.indexOf('Megahorn'),sting=kit.indexOf('Poison Sting'),jab=kit.indexOf('Poison Jab'),poisonable=!enemy.type.some(t=>['Poison','Steel'].includes(t))&&enemy.ability!=='immunity',close=(actor.kingCommitUntil||0)>time||horn>=0&&actor.cooldowns[horn]<=0&&effectiveness('Normal',enemy.type)>0||quake>=0&&actor.cooldowns[quake]<=0&&effectiveness('Ground',enemy.type)>0&&(enemy.slow>0||horn<0)||mega>=0&&actor.cooldowns[mega]<=0&&(enemy.poison>0||!poisonable||sting<0)||jab>=0&&actor.cooldowns[jab]<=0&&poisonable,range=close?130:280,rad=Math.max(-1,Math.min(1,(d-Math.max(actor.r+enemy.r+12,range))/100));mx=ax*rad-ay*.1;my=ay*rad+ax*.1;if(actor.hp/actor.max<.5&&restSlot>=0&&actor.cooldowns[restSlot]<=0){mx=-ax;my=-ay;}}
+ if(actor.name==='Nidoqueen'){const kit=actor===p?equipped:actor.kit,jab=kit.indexOf('Poison Jab'),quake=kit.indexOf('Earthquake'),poisonable=!enemy.type.some(t=>['Poison','Steel'].includes(t))&&enemy.ability!=='immunity',close=(actor.queenCommitUntil||0)>time||jab>=0&&actor.cooldowns[jab]<=0&&poisonable||quake>=0&&actor.cooldowns[quake]<=0&&effectiveness('Ground',enemy.type)>0&&(enemy.poison>0||!poisonable||jab<0),range=close?130:300,rad=Math.max(-1,Math.min(1,(d-Math.max(actor.r+enemy.r+12,range))/100));mx=ax*rad-ay*.12;my=ay*rad+ax*.12;if(actor.hp/actor.max<.5&&restSlot>=0&&actor.cooldowns[restSlot]<=0){mx=-ax;my=-ay;}}
+ if(actor.name==='Fearow'){const kit=actor===p?equipped:actor.kit,ace=kit.indexOf('Aerial Ace'),peck=kit.indexOf('Drill Peck'),close=(actor.beakCommitUntil||0)>time||ace>=0&&actor.cooldowns[ace]<=0||peck>=0&&actor.cooldowns[peck]<=0&&(enemy.slow>0||ace<0),range=close?125:300,rad=Math.max(-1,Math.min(1,(d-Math.max(actor.r+enemy.r+12,range))/100));mx=ax*rad-ay*.12;my=ay*rad+ax*.12;if((actor.beakExitUntil||0)>time||actor.hp/actor.max<.5&&roostSlot>=0&&actor.cooldowns[roostSlot]<=0){mx=-ax;my=-ay;}}
+ if(actor.name==='Pidgeot'){const kit=actor===p?equipped:actor.kit,wing=kit.indexOf('Wing Attack'),dive=kit.indexOf('Double-Edge'),close=(actor.galeCommitUntil||0)>time||wing>=0&&actor.cooldowns[wing]<=0||dive>=0&&actor.cooldowns[dive]<=0&&enemy.slow>0&&effectiveness('Normal',enemy.type)>0,range=close?130:300,rad=Math.max(-1,Math.min(1,(d-Math.max(actor.r+enemy.r+12,range))/100));mx=ax*rad-ay*.15;my=ay*rad+ax*.15;if(actor.hp/actor.max<.5&&roostSlot>=0&&actor.cooldowns[roostSlot]<=0){mx=-ax;my=-ay;}}
+ if(actor.name==='Beedrill'){const kit=actor===p?equipped:actor.kit,jab=kit.indexOf('Poison Jab'),cross=kit.indexOf('X-Scissor'),immune=enemy.type.some(t=>['Poison','Steel'].includes(t))||enemy.ability==='immunity',close=(actor.stingerCommitUntil||0)>time||jab>=0&&actor.cooldowns[jab]<=0&&!immune||cross>=0&&actor.cooldowns[cross]<=0&&(enemy.poison>0||immune||jab<0),range=close?115:280,rad=Math.max(-1,Math.min(1,(d-Math.max(actor.r+enemy.r+12,range))/100));mx=ax*rad-ay*.15;my=ay*rad+ax*.15;if(actor.hp/actor.max<.5&&roostSlot>=0&&actor.cooldowns[roostSlot]<=0){mx=-ax;my=-ay;}}
+ if(actor.name==='Butterfree'&&actor.hp/actor.max<.5&&roostSlot>=0&&actor.cooldowns[roostSlot]<=0&&d<enemy.r+390){mx=-ax;my=-ay;}
+ if(actor.name==='Flareon'){const close=enemy.ability==='flash-fire'||enemy.type.includes('Fire')||enemy.burn>0,range=close?115:240,rad=Math.max(-1,Math.min(1,(d-Math.max(actor.r+enemy.r+12,range))/100));mx=ax*rad-ay*.15;my=ay*rad+ax*.15;if(actor.hp/actor.max<.5&&restSlot>=0&&actor.cooldowns[restSlot]<=0){mx=-ax;my=-ay;}}
 
+ if(['Jolteon','Vaporeon'].includes(actor.name)&&actor.hp/actor.max<.5&&restSlot>=0&&actor.cooldowns[restSlot]<=0&&d<enemy.r+390){mx=-ax-ay*orbit;my=-ay+ax*orbit;}
  const threat=zones.find(z=>z.owner.side!==actor.side&&z.delay<=0&&z.t<.5&&(z.kind==='blast'?Math.hypot(z.x-actor.x,z.y-actor.y)<z.r+actor.r+35:z.lane&&((actor.x-z.x)*Math.cos(z.a)+(actor.y-z.y)*Math.sin(z.a))>0&&((actor.x-z.x)*Math.cos(z.a)+(actor.y-z.y)*Math.sin(z.a))<(z.length||600)+actor.r&&Math.abs(-(actor.x-z.x)*Math.sin(z.a)+(actor.y-z.y)*Math.cos(z.a))<(z.width||80)/2+actor.r));
 
  const incoming=shots.find(s=>s.owner.side!==actor.side&&s.delay<=0&&!['melee','radial'].includes(s.m.kind)&&Math.hypot(s.x-actor.x,s.y-actor.y)<130&&((actor.x-s.x)*s.dx+(actor.y-s.y)*s.dy)>0)||enemiesOf(actor).filter(u=>u.charge&&Math.hypot(u.x-actor.x,u.y-actor.y)<u.r+actor.r+180).map(u=>({dx:u.charge.dx,dy:u.charge.dy}))[0];
@@ -943,6 +1261,16 @@ function autoPilot(dt,actor=p,enemy=opponentFor(actor)){
 
   if(actor.name==='Gengar'&&score>0)score=Arena3D.speciesTactics.gengarMoveScore(score,m,{debuffed:enemy.poison>0||enemy.burn>0||enemy.slow>0||enemy.root>0,poisonable:!enemy.type.includes('Poison')&&!enemy.type.includes('Steel')&&enemy.ability!=='immunity',recovery:enemy.recovery||0,setupPending:shots.some(s=>s.owner===actor&&s.m.poison)});
 
+  if(actor.name==='Vaporeon'&&score>0){const kit=actor===p?equipped:actor.kit,slot=kit.indexOf('Water Pulse');score=Arena3D.speciesTactics.vaporeonMoveScore(score,m,{distance:d,radius:enemy.r,slow:enemy.slow,setupWait:slot<0?Infinity:actor.cooldowns[slot],waterMultiplier:enemy.ability==='water-absorb'?0:effectiveness('Water',enemy.type),iceMultiplier:effectiveness('Ice',enemy.type),enemyInv:enemy.inv,enemyWindup:enemy.windup||0,enemyRecovery:enemy.recovery||0,enemyStun:enemy.stun});}
+  if(actor.name==='Jolteon'&&score>0){const kit=actor===p?equipped:actor.kit,slot=kit.indexOf('Thunder Shock'),mark=enemy.marks.static;score=Arena3D.speciesTactics.jolteonMoveScore(score,m,{distance:d,radius:enemy.r,slow:enemy.slow,stacks:mark&&mark.expires>=time?mark.stacks:0,setupWait:slot<0?Infinity:actor.cooldowns[slot],electricImmune:effectiveness('Electric',enemy.type)===0||['volt-absorb','lightning-rod','motor-drive'].includes(enemy.ability),enemyInv:enemy.inv,enemyWindup:enemy.windup||0,enemyRecovery:enemy.recovery||0,enemyStun:enemy.stun});}
+  if(actor.name==='Flareon'&&score>0){if(m.kind==='heal')score=enemy.windup<=0&&d>enemy.r+330?score+40:-1;else if(m.type==='Fire'&&enemy.ability==='flash-fire')score=-1;else if(m.name==='Bite')score=d>(m.reach||125)+enemy.r+10?-1:score+(enemy.burn>0||enemy.ability==='flash-fire'||enemy.type.includes('Fire')?110:35);else if(m.name==='Ember')score+=enemy.burn<=0&&!enemy.type.includes('Fire')?70:-20;else if(m.name==='Flamethrower')score=d>360+enemy.r?-1:score+(enemy.slow>0?110:40);else if(m.name==='Fire Blast')score+=enemy.burn>0||enemy.recovery>.8?100:-30;}
+  if(actor.name==='Butterfree'&&score>0){const arrival=(m.windup||0)+d/(m.speed||600);if(m.kind==='heal')score=enemy.windup<=0&&(d>enemy.r+330||enemy.recovery>1.7||enemy.stun>1.7)?score+50:-1;else if(effectiveness(m.type,enemy.type)===0||enemy.inv>arrival)score=-1;else if(m.name==='Air Slash')score+=enemy.slow<1.4?90:-15;else if(m.name==='Bug Buzz')score+=enemy.slow>arrival||enemy.recovery>arrival||enemy.windup>arrival?120:20;else if(m.name==='Confusion')score+=effectiveness('Psychic',enemy.type)>effectiveness('Bug',enemy.type)?60:10;}
+  if(actor.name==='Beedrill'&&score>0){const slot=(actor===p?equipped:actor.kit).indexOf('Poison Jab');score=Arena3D.speciesTactics.beedrillMoveScore(score,m,{distance:d,radius:enemy.r,poison:enemy.poison,poisonable:!enemy.type.some(t=>['Poison','Steel'].includes(t))&&enemy.ability!=='immunity',poisonMultiplier:effectiveness('Poison',enemy.type),setupWait:slot<0?Infinity:actor.cooldowns[slot],enemyInv:enemy.inv,enemyWindup:enemy.windup||0,enemyRecovery:enemy.recovery||0,enemyStun:enemy.stun});}
+  if(actor.name==='Pidgeot'&&score>0)score=Arena3D.speciesTactics.pidgeotMoveScore(score,m,{distance:d,radius:enemy.r,slow:enemy.slow,healthRatio:actor.hp/actor.max,normalMultiplier:effectiveness('Normal',enemy.type),flyingMultiplier:effectiveness('Flying',enemy.type),enemyInv:enemy.inv,enemyWindup:enemy.windup||0,enemyRecovery:enemy.recovery||0,enemyStun:enemy.stun});
+  if(actor.name==='Fearow'&&score>0){const slot=(actor===p?equipped:actor.kit).indexOf('Aerial Ace');score=Arena3D.speciesTactics.fearowMoveScore(score,m,{distance:d,radius:enemy.r,slow:enemy.slow,normalMultiplier:effectiveness('Normal',enemy.type),setupWait:slot<0?Infinity:actor.cooldowns[slot],exiting:(actor.beakExitUntil||0)>time,enemyInv:enemy.inv,enemyWindup:enemy.windup||0,enemyRecovery:enemy.recovery||0,enemyStun:enemy.stun});}
+  if(actor.name==='Nidoqueen'&&score>0)score=Arena3D.speciesTactics.nidoqueenMoveScore(score,m,{distance:d,radius:enemy.r,poison:enemy.poison,poisonable:!enemy.type.some(t=>['Poison','Steel'].includes(t))&&enemy.ability!=='immunity',poisonMultiplier:effectiveness('Poison',enemy.type),groundMultiplier:effectiveness('Ground',enemy.type),airborne:Arena3D.dodges.dodgeLift(enemy.dodgeMotion,enemy.height)>8,enemyInv:enemy.inv,enemyWindup:enemy.windup||0,enemyRecovery:enemy.recovery||0,enemyStun:enemy.stun});
+  if(actor.name==='Nidoking'&&score>0){const slot=(actor===p?equipped:actor.kit).indexOf('Poison Sting');score=Arena3D.speciesTactics.nidokingMoveScore(score,m,{distance:d,radius:enemy.r,poison:enemy.poison,slow:enemy.slow,poisonable:!enemy.type.some(t=>['Poison','Steel'].includes(t))&&enemy.ability!=='immunity',poisonMultiplier:effectiveness('Poison',enemy.type),normalMultiplier:effectiveness('Normal',enemy.type),groundMultiplier:effectiveness('Ground',enemy.type),airborne:Arena3D.dodges.dodgeLift(enemy.dodgeMotion,enemy.height)>8,setupWait:slot<0?Infinity:actor.cooldowns[slot],enemyInv:enemy.inv,enemyWindup:enemy.windup||0,enemyRecovery:enemy.recovery||0,enemyStun:enemy.stun});}
+  if(actor.name==='Abra'){const slot=(actor===p?equipped:actor.kit).indexOf('Confusion'),mark=enemy.marks.focus;if(m.name==='Reflect')score=actor.guard>0?-1:actor.hp/actor.max<.7||enemy.windup>0||d<enemy.r+250?75:-1;if(score>0)score=Arena3D.speciesTactics.abraMoveScore(score,m,{distance:d,radius:enemy.r,stacks:mark&&mark.expires>=time?mark.stacks:0,guard:actor.guard,setupWait:slot<0?Infinity:actor.cooldowns[slot],psychicMultiplier:effectiveness('Psychic',enemy.type),ghostMultiplier:effectiveness('Ghost',enemy.type),enemyInv:enemy.inv,enemyWindup:enemy.windup||0,enemyRecovery:enemy.recovery||0,enemyStun:enemy.stun});}
   if(actor.name==='Machamp'&&score>0){
    const kit=actor===p?equipped:actor.kit,builderWait=Math.min(Infinity,...kit.map((name,slot)=>['Mach Punch','Bullet Punch'].includes(name)?actor.cooldowns[slot]:Infinity));
    score=Arena3D.speciesTactics.machampMoveScore(score,m,{distance:d,radius:enemy.r,speed:actor.speed,combo:actor.comboUntil>=time?actor.combo:0,builderWait,counterReady:(actor.counterOpenings?.get(enemy.uid)||0)>time,enemyInv:enemy.inv,enemyStun:enemy.stun,enemyRecovery:enemy.recovery||0,enemyWindup:enemy.windup||0});
@@ -969,6 +1297,21 @@ function autoPilot(dt,actor=p,enemy=opponentFor(actor)){
    score=Arena3D.speciesTactics.snorlaxMoveScore(score,m,{distance:d,radius:enemy.r,guard:actor.guard,setupWait,slow:enemy.slow,enemyInv:enemy.inv,enemyWindup:enemy.windup||0,enemyRecovery:enemy.recovery||0,enemyStun:enemy.stun});
   }
 
+  if(actor.name==='Machop'&&score>0){const mark=actor.chopMarks?.get(enemy.uid),rhythm=machopRhythm(actor,enemy);if(m.kind==='heal')score=d>enemy.r+330&&enemy.windup<=0?score+50:-1;else if(effectiveness(m.type,enemy.type)===0)score=-1;else if(m.kind==='melee'&&d>(m.reach||120)+enemy.r+10)score=-1;else if(['Karate Chop','Bullet Punch'].includes(m.name))score+=rhythm&&mark.last!==m.name?140:35;else if(m.name==='Cross Chop')score+=rhythm===2?200:-50;}
+  if(actor.name==='Machoke'&&score>0){const slot=(actor===p?equipped:actor.kit).indexOf('Brick Break');score=Arena3D.speciesTactics.machokeMoveScore(score,m,{distance:d,radius:enemy.r,grip:machokeGrip(actor,enemy),slow:enemy.slow,setupWait:slot<0?Infinity:actor.cooldowns[slot],healthRatio:actor.hp/actor.max,fightingMultiplier:effectiveness('Fighting',enemy.type),enemyInv:enemy.inv,enemyWindup:enemy.windup||0,enemyRecovery:enemy.recovery||0,enemyStun:enemy.stun});}
+  if(actor.name==='Geodude'){const kit=actor===p?equipped:actor.kit,slot=kit.indexOf('Iron Defense'),edge=kit.indexOf('Double-Edge');if(m.name==='Iron Defense')score=actor.guard<=0&&(actor.hp/actor.max<.7||enemy.windup>0||effectiveness('Normal',enemy.type)>0&&edge>=0&&actor.cooldowns[edge]<=.5&&d<enemy.r+220)?70:-1;if(score>0)score=Arena3D.speciesTactics.geodudeMoveScore(score,m,{distance:d,radius:enemy.r,guard:actor.guard,slow:enemy.slow,shieldWait:slot<0?Infinity:actor.cooldowns[slot],normalMultiplier:effectiveness('Normal',enemy.type),enemyInv:enemy.inv});}
+  if(actor.name==='Rapidash'&&score>0){const slot=(actor===p?equipped:actor.kit).indexOf('Flame Charge');score=Arena3D.speciesTactics.rapidashMoveScore(score,m,{distance:d,radius:enemy.r,haste:actor.haste,burn:enemy.burn,fireImmune:enemy.ability==='flash-fire',normalMultiplier:effectiveness('Normal',enemy.type),chargeWait:slot<0?Infinity:actor.cooldowns[slot],exiting:(actor.hoofExitUntil||0)>time,enemyInv:enemy.inv,enemyWindup:enemy.windup||0});}
+  if(actor.name==='Dewgong'&&score>0){const slot=(actor===p?equipped:actor.kit).indexOf('Aurora Beam');score=Arena3D.speciesTactics.dewgongMoveScore(score,m,{distance:d,radius:enemy.r,weakFor:Math.max(0,(enemy.attackWeakenUntil||0)-time),slow:enemy.slow,auroraWait:slot<0?Infinity:actor.cooldowns[slot],waterImmune:enemy.ability==='water-absorb',enemyInv:enemy.inv,enemyWindup:enemy.windup||0});}
+  if(actor.name==='Pinsir'&&score>0){if(m.kind==='heal')score=d>enemy.r+330&&enemy.windup<=0?score+50:-1;else if(effectiveness(m.type,enemy.type)===0)score=-1;else if(m.kind==='melee'&&d>(m.reach||130)+enemy.r+10)score=-1;else if(['Bug Bite','X-Scissor'].includes(m.name))score+=enemy.slow>(m.windup||0)?180:10;else if(['Rock Throw','Fury Cutter'].includes(m.name))score+=enemy.slow<1.5?120:10;}
+  if(actor.name==='Electabuzz'&&score>0){const mark=enemy.marks.static,stacks=mark&&mark.expires>=time?mark.stacks:0,immune=effectiveness('Electric',enemy.type)===0||['volt-absorb','lightning-rod','motor-drive'].includes(enemy.ability);if(m.kind==='heal')score=d>enemy.r+330&&enemy.windup<=0?score+50:-1;else if(m.type==='Electric'&&immune||effectiveness(m.type,enemy.type)===0)score=-1;else if(m.name==='Brick Break')score=d>(m.reach||135)+enemy.r+10?-1:score+(immune?180:35);else if(m.name==='Thunder Shock')score+=stacks<2?130:5;else if(['Electro Ball','Thunderbolt'].includes(m.name))score+=stacks>=2?180:10;}
+  if(actor.name==='Starmie'&&score>0){if(m.kind==='heal')score=d>enemy.r+330&&enemy.windup<=0?score+100:-1;else if(m.type==='Water'&&enemy.ability==='water-absorb'||effectiveness(m.type,enemy.type)===0)score=-1;else if(m.name==='Water Gun')score+=enemy.slow<1.5?130:10;else if(m.name==='Hydro Pump')score+=enemy.slow>(m.windup||0)+d/(m.speed||600)?180:20;else if(m.name==='Psychic')score+=enemy.ability==='water-absorb'?180:30;}
+  if(actor.name==='Chansey'&&score>0){if(m.kind==='heal')score=d>enemy.r+330&&enemy.windup<=0?score+100:-1;else if(effectiveness(m.type,enemy.type)===0)score=-1;else if(m.name==='Body Slam')score=d>(m.reach||170)+enemy.r-15?-1:score+(enemy.slow>m.windup?180:20);else if(m.name==='Swift')score+=enemy.slow<1.5?130:10;else if(m.name==='Shadow Ball')score+=effectiveness('Normal',enemy.type)===0?180:30;}
+  if(actor.name==='Rhydon'&&score>0)score=Arena3D.speciesTactics.rhydonMoveScore(score,m,{distance:d,radius:enemy.r,slow:enemy.slow,normalMultiplier:effectiveness('Normal',enemy.type),groundMultiplier:effectiveness('Ground',enemy.type),bugMultiplier:effectiveness('Bug',enemy.type),airborne:Arena3D.dodges.dodgeLift(enemy.dodgeMotion,enemy.height)>8,enemyInv:enemy.inv,enemyWindup:enemy.windup||0});
+  if(actor.name==='Rhyhorn'&&score>0)score=Arena3D.speciesTactics.rhyhornMoveScore(score,m,{distance:d,radius:enemy.r,slow:enemy.slow,normalMultiplier:effectiveness('Normal',enemy.type),groundMultiplier:effectiveness('Ground',enemy.type),airborne:Arena3D.dodges.dodgeLift(enemy.dodgeMotion,enemy.height)>8,enemyInv:enemy.inv,enemyWindup:enemy.windup||0});
+  if(actor.name==='Onix'&&score>0)score=Arena3D.speciesTactics.onixMoveScore(score,m,{distance:d,radius:enemy.r,slow:enemy.slow,normalMultiplier:effectiveness('Normal',enemy.type),groundMultiplier:effectiveness('Ground',enemy.type),airborne:Arena3D.dodges.dodgeLift(enemy.dodgeMotion,enemy.height)>8,enemyInv:enemy.inv,enemyWindup:enemy.windup||0});
+  if(actor.name==='Haunter'&&score>0){const slot=(actor===p?equipped:actor.kit).indexOf('Night Shade');score=Arena3D.speciesTactics.haunterMoveScore(score,m,{distance:d,radius:enemy.r,slow:enemy.slow,ghostMultiplier:effectiveness('Ghost',enemy.type),poisonMultiplier:effectiveness('Poison',enemy.type),setupWait:slot<0?Infinity:actor.cooldowns[slot],enemyInv:enemy.inv,enemyWindup:enemy.windup||0});}
+  if(actor.name==='Gastly'&&score>0){const slot=(actor===p?equipped:actor.kit).indexOf('Sludge Bomb');score=Arena3D.speciesTactics.gastlyMoveScore(score,m,{distance:d,radius:enemy.r,poison:enemy.poison,poisonable:!enemy.type.some(t=>['Poison','Steel'].includes(t))&&enemy.ability!=='immunity',ghostMultiplier:effectiveness('Ghost',enemy.type),poisonMultiplier:effectiveness('Poison',enemy.type),setupWait:slot<0?Infinity:actor.cooldowns[slot],enemyInv:enemy.inv,enemyWindup:enemy.windup||0});}
+  if(actor.name==='Cloyster'&&score>0){const slot=(actor===p?equipped:actor.kit).indexOf('Icicle Spear');score=Arena3D.speciesTactics.cloysterMoveScore(score,m,{distance:d,radius:enemy.r,slow:enemy.slow,spearWait:slot<0?Infinity:actor.cooldowns[slot],normalMultiplier:effectiveness('Normal',enemy.type),waterImmune:enemy.ability==='water-absorb',enemyInv:enemy.inv,enemyWindup:enemy.windup||0});}
   return {slot,score};
 
  }).sort((a,b)=>b.score-a.score);
@@ -1158,7 +1501,7 @@ function tickFighter(unit,dt){
  for(const key of ['slow','root','guard','haste','interruptCD','rollTime','tailSwing','coilPose','psychicPose','foxfireReady','spiritPose','cutPose','crossPose'])unit[key]=Math.max(0,(unit[key]||0)-dt);
  for(const [status,timer,cap,ratio] of [['burn','burnTick',8,.012],['poison','poisonTick',12,.018]])if(unit[status]>0){unit[timer]-=dt;if(unit[timer]<=0){unit[timer]+=1;unit[status]--;unit.hp=Math.max(0,unit.hp-Math.min(cap,unit.max*ratio));}}
  if(unit.hp<=0){unit.cast=null;unit.charge=null;unit.dodgeMotion=null;unit.pulses=[];return;}
- if(!unit.raidBoss)updatePlayerAbilities(dt,unit);else if(['Arcanine','Ninetales'].includes(unit.name)&&unit.pulses.length)updatePlayerAbilities(dt,unit);
+ if(!unit.raidBoss)updatePlayerAbilities(dt,unit);else if(['Jolteon','Vaporeon','Arcanine','Ninetales'].includes(unit.name)&&unit.pulses.length)updatePlayerAbilities(dt,unit);
  unit.staminaRest=Math.max(0,unit.staminaRest-dt);if(!unit.cast&&!unit.charge&&unit.staminaRest===0)unit.stamina=Math.min(100,unit.stamina+55*dt);
 }
 function updateVineTether(unit){
@@ -1173,10 +1516,10 @@ function moveFighter(unit,mx,my,dt,manual=false){
   // Sweep short path segments so a frame hitch or a zigzag corner cannot skip thin cover.
   for(let remaining=dt;remaining>1e-8&&unit.dodgeMotion;){
    const slice=Math.min(remaining,1/120),motion=unit.dodgeMotion;
-   if(Number.isFinite(Arena3D.dodges.dodgeBlinkTime(motion))&&!motion.blinked&&motion.elapsed+slice>=Arena3D.dodges.dodgeBlinkTime(motion)){const dx=motion.anchor.x-unit.x,dy=motion.anchor.y-unit.y,distance=Math.hypot(dx,dy),landing=shadowLanding(unit,distance,distance?dx/distance:0,distance?dy/distance:0);motion.origin={x:unit.x,y:unit.y};motion.anchor=landing;motion.distance=Math.hypot(landing.x-unit.x,landing.y-unit.y);if(motion.distance>0){motion.dx=(landing.x-unit.x)/motion.distance;motion.dy=(landing.y-unit.y)/motion.distance;}motion.blinked=true;burst(landing.x,landing.y,motion.kind==='phase-shift'?colors.Psychic:colors.Ghost,6);}
+   if(Number.isFinite(Arena3D.dodges.dodgeBlinkTime(motion))&&!motion.blinked&&motion.elapsed+slice>=Arena3D.dodges.dodgeBlinkTime(motion)){const dx=motion.anchor.x-unit.x,dy=motion.anchor.y-unit.y,distance=Math.hypot(dx,dy),landing=shadowLanding(unit,distance,distance?dx/distance:0,distance?dy/distance:0);motion.origin={x:unit.x,y:unit.y};motion.anchor=landing;motion.distance=Math.hypot(landing.x-unit.x,landing.y-unit.y);if(motion.distance>0){motion.dx=(landing.x-unit.x)/motion.distance;motion.dy=(landing.y-unit.y)/motion.distance;}motion.blinked=true;burst(landing.x,landing.y,['phase-shift','flicker-step'].includes(motion.kind)?colors.Psychic:colors.Ghost,6);}
    const redirectAt=Arena3D.dodges.dodgeRedirectTime(motion);if(Number.isFinite(redirectAt)&&!motion.secondLocked&&motion.elapsed+slice>=redirectAt){const length=Math.hypot(mx,my);if(manual&&length>.1){motion.secondDx=mx/length;motion.secondDy=my/length;unit.dx=motion.secondDx;unit.dy=motion.secondDy;}else if(motion.kind==='tidal-turn'){unit.dx=motion.secondDx;unit.dy=motion.secondDy;}motion.secondLocked=true;}
    const step=Arena3D.dodges.stepSpeciesDodge(motion,slice),to={x:unit.x+step.x,y:unit.y+step.y};let travel=1;
-   if(multiMatch.war&&!['shadow-step','phase-shift'].includes(motion.kind))for(const cover of multiMatch.field.covers){const t=Arena3D.theatre.coverIntersection(unit,to,cover,unit.r);if(t!==null)travel=Math.min(travel,Math.max(0,t-.001));}
+   if(multiMatch.war&&!Number.isFinite(Arena3D.dodges.dodgeBlinkTime(motion)))for(const cover of multiMatch.field.covers){const t=Arena3D.theatre.coverIntersection(unit,to,cover,unit.r);if(t!==null)travel=Math.min(travel,Math.max(0,t-.001));}
    unit.x+=step.x*travel;unit.y+=step.y*travel;if(motion.kind==='glacial-glide'&&motion.elapsed+1e-8>=motion.trail){leaveFrostWake(unit,motion);motion.trail+=.14;}if(step.done||travel<1)unit.dodgeMotion=null;remaining-=slice;
   }
   if(unit.dodgeMotion)unit.inv=Math.max(unit.inv,Arena3D.dodges.dodgeProtection(unit.dodgeMotion));

@@ -1,0 +1,44 @@
+{
+  "dodge": {
+    "stamina": 68,
+    "x": 473.4385448816871,
+    "y": 374.7503215020576,
+    "position": [
+      0,
+      -0.05957816707058998,
+      0
+    ],
+    "rotation": [
+      0.4255583362184998,
+      0,
+      0.21277916810924988,
+      "XYZ"
+    ],
+    "pauseFrozen": true,
+    "sandboxed": true
+  },
+  "auto": {
+    "hits": 52,
+    "names": [
+      "Poison Sting",
+      "Megahorn",
+      "Horn Attack",
+      "Earthquake"
+    ],
+    "poisonedHorns": 4,
+    "controlledQuakes": 4,
+    "finite": true
+  },
+  "boss": {
+    "hits": 29,
+    "names": [
+      "Megahorn",
+      "Poison Sting",
+      "Horn Attack",
+      "Earthquake"
+    ],
+    "poisonedHorns": 5,
+    "controlledQuakes": 6,
+    "finite": true
+  }
+}

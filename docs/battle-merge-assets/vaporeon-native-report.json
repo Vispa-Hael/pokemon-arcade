@@ -1,0 +1,20 @@
+{
+  "sandboxed": true,
+  "stamina": 68,
+  "poolRadius": 55,
+  "renderedPools": 1,
+  "pauseFrozen": true,
+  "rigFound": true,
+  "pose": [
+    0,
+    -0.10889932378846963,
+    0
+  ],
+  "remainingPools": 0,
+  "remainingPoolViews": 0,
+  "recoveredPose": [
+    0,
+    0,
+    0
+  ]
+}

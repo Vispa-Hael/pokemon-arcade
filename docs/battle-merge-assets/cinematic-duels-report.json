@@ -1,0 +1,116 @@
+{
+  "fps": 24,
+  "width": 1280,
+  "height": 720,
+  "trainingHpMultiplier": 6,
+  "duels": [
+    {
+      "a": "Arcanine",
+      "b": "Venusaur",
+      "venue": "woodland",
+      "file": "arcanine-vs-venusaur",
+      "seconds": 24,
+      "bytes": 8907279,
+      "fighters": [
+        {
+          "name": "Arcanine",
+          "hits": 13,
+          "damage": 315.3696,
+          "dodges": 7,
+          "moves": {
+            "Ember": 15,
+            "Flamethrower": 6,
+            "Fire Blast": 2,
+            "Crunch": 1
+          }
+        },
+        {
+          "name": "Venusaur",
+          "hits": 9,
+          "damage": 128.58216000000002,
+          "dodges": 8,
+          "moves": {
+            "Razor Leaf": 11,
+            "Solar Beam": 3,
+            "Vine Whip": 3,
+            "Giga Drain": 2
+          }
+        }
+      ],
+      "ended": false,
+      "finite": true
+    },
+    {
+      "a": "Pidgeot",
+      "b": "Aerodactyl",
+      "venue": "stadium",
+      "file": "pidgeot-vs-aerodactyl",
+      "seconds": 24,
+      "bytes": 4899917,
+      "fighters": [
+        {
+          "name": "Pidgeot",
+          "hits": 5,
+          "damage": 76.01398606811145,
+          "dodges": 3,
+          "moves": {
+            "Gust": 17,
+            "Hurricane": 3,
+            "Double-Edge": 2,
+            "Wing Attack": 3
+          }
+        },
+        {
+          "name": "Aerodactyl",
+          "hits": 11,
+          "damage": 582.1052631578947,
+          "dodges": 10,
+          "moves": {
+            "Rock Slide": 2,
+            "Rock Throw": 7,
+            "Double-Edge": 2,
+            "Wing Attack": 2
+          }
+        }
+      ],
+      "ended": false,
+      "finite": true
+    },
+    {
+      "a": "Gengar",
+      "b": "Mewtwo",
+      "venue": "water",
+      "file": "gengar-vs-mewtwo",
+      "seconds": 24,
+      "bytes": 5134721,
+      "fighters": [
+        {
+          "name": "Gengar",
+          "hits": 4,
+          "damage": 313.32,
+          "dodges": 6,
+          "moves": {
+            "Sludge Bomb": 4,
+            "Hex": 15,
+            "Shadow Ball": 3,
+            "Sucker Punch": 1
+          }
+        },
+        {
+          "name": "Mewtwo",
+          "hits": 4,
+          "damage": 308.7663157894737,
+          "dodges": 8,
+          "moves": {
+            "Shadow Ball": 3,
+            "Psybeam": 4,
+            "Confusion": 9,
+            "Psychic": 1
+          }
+        }
+      ],
+      "ended": false,
+      "finite": true
+    }
+  ]
+}

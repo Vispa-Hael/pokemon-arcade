@@ -1,4 +1,5 @@
 import {restoreScytherBlades,resetScytherMotion,applyScytherMotion} from '../../battle-shared/scyther-motion';
+import {restoreCloysterHead,resetCloysterMotion,applyCloysterMotion} from '../../battle-shared/cloyster-motion';
 import {restoreLaprasPaddles,resetLaprasMotion,applyLaprasMotion} from '../../battle-shared/lapras-motion';
 import {restoreNinetalesTails,resetNinetalesMotion,applyNinetalesMotion} from '../../battle-shared/ninetales-motion';
 import {restorePsyduckArms,resetPsyduckMotion,applyPsyduckMotion} from '../../battle-shared/psyduck-motion';
@@ -59,7 +60,7 @@ function transition(rig,name,duration=.14){
 }
 export function updateCharacter(rig,entity,dt,clock,active,paused){
  const root=rig.root;
- if(rig.entity!==entity){rig.entity=entity;rig.mixer.stopAllAction();rig.actions.idle.reset().play();rig.current='idle';rig.attackSerial=0;rig.attackUntil=0;rig.lastX=entity.x;rig.lastY=entity.y;rig.speed=0;resetGolemMotion(rig);resetSquirtleMotion(rig);resetMachampMotion(rig);resetCharizardMotion(rig);resetSeviperMotion(rig);resetPsyduckMotion(rig);resetNinetalesMotion(rig);resetLaprasMotion(rig);resetScytherMotion(rig);}
+ if(rig.entity!==entity){rig.entity=entity;rig.mixer.stopAllAction();rig.actions.idle.reset().play();rig.current='idle';rig.attackSerial=0;rig.attackUntil=0;rig.lastX=entity.x;rig.lastY=entity.y;rig.speed=0;resetGolemMotion(rig);resetSquirtleMotion(rig);resetMachampMotion(rig);resetCharizardMotion(rig);resetSeviperMotion(rig);resetPsyduckMotion(rig);resetNinetalesMotion(rig);resetLaprasMotion(rig);resetScytherMotion(rig);resetCloysterMotion(rig);}
  const dx=rig.lastX===null?0:entity.x-rig.lastX,dy=rig.lastY===null?0:entity.y-rig.lastY;
  const speed=dt>0?Math.hypot(dx,dy)/32/dt:0;
  rig.lastX=entity.x;rig.lastY=entity.y;
@@ -68,7 +69,7 @@ export function updateCharacter(rig,entity,dt,clock,active,paused){
  root.visible=!shadowStepHidden(entity.dodgeMotion);
  if(paused)return;
  const filter=1-Math.exp(-dt*12);
- rig.speed=entity.dodgeMotion?.kind==='root-retreat'&&entity.dodgeMotion.elapsed>=.22?0:['phase-shift','shadow-step','mind-slip','wing-vault','sky-bank','frost-swoop','cliff-cut','shell-pivot'].includes(entity.dodgeMotion?.kind)?0:T.MathUtils.lerp(rig.speed,Math.min(speed,12),filter);
+ rig.speed=entity.dodgeMotion?.kind==='root-retreat'&&entity.dodgeMotion.elapsed>=.22?0:['flicker-step','phase-shift','shadow-step','mind-slip','wing-vault','sky-bank','frost-swoop','cliff-cut','shell-pivot'].includes(entity.dodgeMotion?.kind)?0:T.MathUtils.lerp(rig.speed,Math.min(speed,12),filter);
  let target=active?Math.atan2(entity.dx,entity.dy):(entity.boss?-.35:.3);
  if(entity.dodgeMotion?.kind==='shell-pivot')target=Math.atan2(entity.dodgeMotion.guardDx,entity.dodgeMotion.guardDy)+Math.PI;
  const delta=Math.atan2(Math.sin(target-root.rotation.y),Math.cos(target-root.rotation.y));
@@ -96,13 +97,14 @@ export function updateCharacter(rig,entity,dt,clock,active,paused){
   }
  }
  if(clock>rig.attackUntil)rig.actions.strike.setEffectiveWeight(0);
- restoreGolemBones(rig);restoreSquirtleBones(rig);restoreMachampBones(rig);restoreCharizardWings(rig);restoreSeviperTail(rig);restorePsyduckArms(rig);restoreNinetalesTails(rig);restoreLaprasPaddles(rig);restoreScytherBlades(rig);rig.mixer.update(dt);
+ restoreGolemBones(rig);restoreSquirtleBones(rig);restoreMachampBones(rig);restoreCharizardWings(rig);restoreSeviperTail(rig);restorePsyduckArms(rig);restoreNinetalesTails(rig);restoreLaprasPaddles(rig);restoreScytherBlades(rig);restoreCloysterHead(rig);rig.mixer.update(dt);
  // Banking is driven by turns, separate from the authored skeleton and foot cycle.
  const lean=T.MathUtils.clamp(-delta*rig.speed*.012,-.07,.07);
  rig.pose.rotation.z=T.MathUtils.lerp(rig.pose.rotation.z,lean,filter);
  rig.pose.rotation.x=T.MathUtils.lerp(rig.pose.rotation.x,entity.stun>0?-.1:0,filter);
  applyGolemMotion(rig,entity,Math.hypot(dx,dy)/32,dt);
  applySpeciesDodgePose(rig,entity);
+ applyCloysterMotion(rig,entity);
  applySquirtleMotion(rig,entity,dt);applyMachampMotion(rig,entity,dt);applyCharizardMotion(rig,entity);applySeviperMotion(rig,entity);applyPsyduckMotion(rig,entity,dt);applyNinetalesMotion(rig,entity,dt);applyLaprasMotion(rig,entity,dt);applyScytherMotion(rig,entity,dt);
 }
 export function rigDiagnostics(rig){return{name:rig.name,bones:rig.bones,skinnedMeshes:rig.skinCount,texturedMeshes:rig.textureCount,clips:Object.keys(rig.actions),state:rig.current,rollAngle:rig.motion?.angle||0,rollFold:rig.motion?.fold||0,shellFold:rig.shellMotion?.fold||0,guardFold:rig.guardMotion?.fold||0,animationTime:rig.mixer.time};}
@@ -111,5 +113,5 @@ export function cloneCharacter(template){
  const root=cloneSkeleton(template.root),pose=root.children[0],scene=pose.children[0],mixer=new T.AnimationMixer(scene),actions={};
  for(const [name,action]of Object.entries(template.actions))actions[name]=mixer.clipAction(action.getClip());
  actions.idle.reset().play();mixer.update(0);
- return {...template,root,pose,mixer,actions,entity:null,motion:undefined,shellMotion:undefined,guardMotion:undefined,wingMotion:undefined,serpentMotion:undefined,mentalMotion:undefined,foxfireMotion:undefined,paddleMotion:undefined,bladeMotion:undefined,current:'idle',lastX:null,lastY:null,speed:0,attackSerial:0,attackUntil:0};
+ return {...template,root,pose,mixer,actions,entity:null,motion:undefined,shellMotion:undefined,guardMotion:undefined,wingMotion:undefined,serpentMotion:undefined,mentalMotion:undefined,foxfireMotion:undefined,paddleMotion:undefined,bladeMotion:undefined,clamMotion:undefined,current:'idle',lastX:null,lastY:null,speed:0,attackSerial:0,attackUntil:0};
 }

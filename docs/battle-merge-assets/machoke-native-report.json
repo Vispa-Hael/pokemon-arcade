@@ -1,0 +1,37 @@
+{
+  "brace": {
+    "stamina": 74,
+    "x": 375,
+    "y": 445,
+    "pose": [
+      0,
+      -0.14044450882092932,
+      0
+    ],
+    "pauseFrozen": true,
+    "sandboxed": true
+  },
+  "auto": {
+    "hits": 41,
+    "names": [
+      "Rock Slide",
+      "Brick Break",
+      "Karate Chop",
+      "Submission"
+    ],
+    "finishes": 3,
+    "finite": true
+  },
+  "boss": {
+    "hits": 36,
+    "names": [
+      "Rock Slide",
+      "Karate Chop",
+      "Brick Break",
+      "Submission"
+    ],
+    "finishes": 7,
+    "lateWarningExposed": true,
+    "finite": true
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "dodge": {
+    "stamina": 72,
+    "x": 403.3771600300526,
+    "y": 416.5093914350113,
+    "rotation": [
+      0.20600269498847687,
+      0,
+      0.4982922465033349,
+      "XYZ"
+    ],
+    "pauseFrozen": true,
+    "sandboxed": true
+  },
+  "auto": {
+    "hits": 53,
+    "names": [
+      "Pin Missile",
+      "X-Scissor",
+      "Bug Buzz",
+      "Poison Jab"
+    ],
+    "preparedCrosses": 3,
+    "finite": true
+  },
+  "boss": {
+    "hits": 35,
+    "names": [
+      "Pin Missile",
+      "Poison Jab",
+      "X-Scissor",
+      "Bug Buzz"
+    ],
+    "preparedCrosses": 8,
+    "finite": true
+  }
+}

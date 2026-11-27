@@ -1,0 +1,34 @@
+{
+  "tuck": {
+    "stamina": 70,
+    "x": 377.7777777777778,
+    "y": 436.6666666666667,
+    "headRatio": 0.35,
+    "otherHeadRatio": 1,
+    "pauseFrozen": true,
+    "sandboxed": true
+  },
+  "auto": {
+    "hits": 72,
+    "names": [
+      "Icicle Spear",
+      "Spike Cannon",
+      "Hydro Pump",
+      "Ice Shard"
+    ],
+    "controlledSpikeContacts": 19,
+    "finite": true
+  },
+  "boss": {
+    "hits": 27,
+    "names": [
+      "Ice Shard",
+      "Icicle Spear",
+      "Spike Cannon",
+      "Hydro Pump"
+    ],
+    "controlledSpikeContacts": 7,
+    "lateWarningExposed": true,
+    "finite": true
+  }
+}

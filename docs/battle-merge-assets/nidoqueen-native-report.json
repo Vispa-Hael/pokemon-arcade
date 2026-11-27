@@ -1,0 +1,44 @@
+{
+  "brace": {
+    "stamina": 74,
+    "damageRatio": 0.7,
+    "knockbackRatio": 0.35,
+    "position": [
+      0,
+      -0.05671596596467963,
+      0
+    ],
+    "rotation": [
+      0.1595526075489888,
+      0,
+      -0.2792170632107305,
+      "XYZ"
+    ],
+    "pauseFrozen": true,
+    "sandboxed": true
+  },
+  "auto": {
+    "hits": 65,
+    "names": [
+      "Sludge Bomb",
+      "Poison Sting",
+      null,
+      "Earthquake",
+      "Poison Jab"
+    ],
+    "preparedQuakes": 4,
+    "finite": true
+  },
+  "boss": {
+    "hits": 31,
+    "names": [
+      "Earthquake",
+      "Sludge Bomb",
+      null,
+      "Poison Sting",
+      "Poison Jab"
+    ],
+    "preparedQuakes": 5,
+    "finite": true
+  }
+}

@@ -1,4 +1,191 @@
 interface Move {name:string;detonate?:string;interrupt?:boolean;windup?:number;speed?:number;reach?:number;dash?:number}
+export function rhydonMoveScore(score:number,move:Move,o:{distance:number;radius:number;slow:number;normalMultiplier:number;groundMultiplier:number;bugMultiplier:number;airborne:boolean;enemyInv:number;enemyWindup:number}){
+ if(score<=0)return score;
+ if(move.name==='Rest')return o.distance>o.radius+330&&o.enemyWindup<=0?score+50:-1;
+ if(move.name==='Horn Attack'&&o.normalMultiplier===0||move.name==='Earthquake'&&(o.groundMultiplier===0||o.airborne)||move.name==='Megahorn'&&o.bugMultiplier===0)return -1;
+ const close=['Horn Attack','Earthquake','Megahorn'].includes(move.name),arrival=(move.windup||0)+(close?0:o.distance/(move.speed||600));if(o.enemyInv>arrival+.03||close&&o.distance>(move.reach||140)+o.radius+10)return -1;
+ if(move.name==='Horn Attack')return score+(o.slow<2?150:15);
+ if(['Earthquake','Megahorn'].includes(move.name))return score+(o.slow>arrival?180:15);
+ return score+25;
+}
+export function rhyhornMoveScore(score:number,move:Move,o:{distance:number;radius:number;slow:number;normalMultiplier:number;groundMultiplier:number;airborne:boolean;enemyInv:number;enemyWindup:number}){
+ if(score<=0)return score;
+ if(move.name==='Rest')return o.distance>o.radius+330&&o.enemyWindup<=0?score+50:-1;
+ const close=['Earthquake','Horn Attack'].includes(move.name),arrival=(move.windup||0)+(close?0:o.distance/(move.speed||600));if(o.enemyInv>arrival+.03||close&&o.distance>(move.reach||135)+o.radius+10)return -1;
+ if(move.name==='Horn Attack'&&o.normalMultiplier===0||['Earthquake','Mud Shot'].includes(move.name)&&o.groundMultiplier===0||move.name==='Earthquake'&&o.airborne)return -1;
+ if(close)return score+(o.slow>arrival?180:15);
+ if(move.name==='Mud Shot')return score+(o.slow<1.5?120:5);
+ return score+(o.groundMultiplier===0?160:35);
+}
+export function onixMoveScore(score:number,move:Move,o:{distance:number;radius:number;slow:number;normalMultiplier:number;groundMultiplier:number;airborne:boolean;enemyInv:number;enemyWindup:number}){
+ if(score<=0)return score;
+ if(move.name==='Rest')return o.distance>o.radius+330&&o.enemyWindup<=0?score+50:-1;
+ const close=['Earthquake','Double-Edge'].includes(move.name),arrival=(move.windup||0)+(close?0:o.distance/(move.speed||600));if(o.enemyInv>arrival+.03||close&&o.distance>(move.reach||160)+o.radius+10)return -1;
+ if(move.name==='Double-Edge'&&o.normalMultiplier===0||move.name==='Earthquake'&&(o.groundMultiplier===0||o.airborne))return -1;
+ if(close)return score+(o.slow>arrival?180:15);
+ if(move.name==='Rock Throw')return score+(o.slow<1.5?120:5);
+ return score+35;
+}
+export function haunterMoveScore(score:number,move:Move,o:{distance:number;radius:number;slow:number;ghostMultiplier:number;poisonMultiplier:number;setupWait:number;enemyInv:number;enemyWindup:number}){
+ if(score<=0)return score;
+ if(move.name==='Rest')return o.distance>o.radius+330&&o.enemyWindup<=0?score+50:-1;
+ if(move.name==='Sludge Bomb'&&o.poisonMultiplier===0||['Night Shade','Shadow Punch','Shadow Ball'].includes(move.name)&&o.ghostMultiplier===0)return -1;
+ const melee=move.name==='Shadow Punch',arrival=(move.windup||0)+(melee?0:o.distance/(move.speed||600));if(o.enemyInv>arrival+.03||melee&&o.distance>(move.reach||135)+o.radius+10)return -1;
+ if(move.name==='Night Shade')return score+(o.slow<1.5?140:5);
+ if(move.name==='Shadow Punch'||move.name==='Shadow Ball')return o.slow>arrival?score+180:o.setupWait<=1?-1:score+15;
+ return score+(o.ghostMultiplier===0?180:15);
+}
+export function gastlyMoveScore(score:number,move:Move,o:{distance:number;radius:number;poison:number;poisonable:boolean;ghostMultiplier:number;poisonMultiplier:number;setupWait:number;enemyInv:number;enemyWindup:number}){
+ if(score<=0)return score;
+ if(move.name==='Rest')return o.distance>o.radius+330&&o.enemyWindup<=0?score+50:-1;
+ if(['Night Shade','Shadow Ball'].includes(move.name)&&o.ghostMultiplier===0||move.name==='Sludge Bomb'&&o.poisonMultiplier===0)return -1;
+ const arrival=(move.windup||0)+o.distance/(move.speed||600);if(o.enemyInv>arrival+.03)return -1;
+ if(move.name==='Sludge Bomb')return score+(o.poisonable&&o.poison<2?140:o.ghostMultiplier===0?180:10);
+ if(move.name==='Shadow Ball')return o.poison>arrival?score+180:o.poisonable&&o.setupWait<=1?-1:score+20;
+ return score+15;
+}
+export function cloysterMoveScore(score:number,move:Move,o:{distance:number;radius:number;slow:number;spearWait:number;normalMultiplier:number;waterImmune:boolean;enemyInv:number;enemyWindup:number}){
+ if(score<=0)return score;
+ if(move.name==='Rest')return o.distance>o.radius+330&&o.enemyWindup<=0?score+50:-1;
+ if(move.name==='Spike Cannon'&&o.normalMultiplier===0||o.waterImmune&&['Hydro Pump','Water Pulse','Water Gun'].includes(move.name))return -1;
+ const arrival=(move.windup||0)+o.distance/(move.speed||600);if(o.enemyInv>arrival+.03)return -1;
+ if(move.name==='Icicle Spear')return score+(o.slow<1.5?120:20);
+ if(['Spike Cannon','Hydro Pump'].includes(move.name))return o.slow>arrival?score+140:o.spearWait<=1?-1:score+10;
+ return score+10;
+}
+export function dewgongMoveScore(score:number,move:Move,o:{distance:number;radius:number;weakFor:number;slow:number;auroraWait:number;waterImmune:boolean;enemyInv:number;enemyWindup:number}){
+ if(score<=0)return score;
+ if(move.name==='Rest')return o.distance>o.radius+330&&o.enemyWindup<=0?score+50:-1;
+ if(o.waterImmune&&['Water Pulse','Water Gun','Hydro Pump'].includes(move.name))return -1;
+ const arrival=(move.windup||0)+o.distance/(move.speed||600);if(o.enemyInv>arrival+.03)return -1;
+ if(move.name==='Aurora Beam')return score+(o.weakFor<1.5?130:10);
+ if(move.name==='Ice Beam')return o.weakFor>arrival?score+180:o.auroraWait<=1?-1:score+15;
+ if(move.name==='Water Pulse')return score+(o.slow<1.6?65:5);
+ return score+10;
+}
+export function rapidashMoveScore(score:number,move:Move,o:{distance:number;radius:number;haste:number;burn:number;fireImmune:boolean;normalMultiplier:number;chargeWait:number;exiting:boolean;enemyInv:number;enemyWindup:number}){
+ if(score<=0)return score;
+ if(move.name==='Rest')return o.distance>o.radius+330&&o.enemyWindup<=0?score+50:-1;
+ if(o.fireImmune&&['Ember','Flame Charge','Fire Blast','Flamethrower'].includes(move.name))return -1;
+ const melee=['Flame Charge','Stomp'].includes(move.name),arrival=(move.windup||0)+(melee?0:o.distance/(move.speed||600));if(o.enemyInv>arrival+.03||melee&&(o.exiting||o.distance>(move.reach||140)+o.radius+10))return -1;
+ if(move.name==='Flame Charge')return score+(o.haste<=0?130:20);
+ if(move.name==='Stomp')return o.normalMultiplier===0?-1:score+(o.fireImmune?180:o.haste>0?80:30);
+ if(move.name==='Fire Blast')return o.haste>arrival?score+180:o.chargeWait<=1?-1:score+(o.burn>0?60:10);
+ if(move.name==='Ember')return score+(o.burn<=0?55:5);
+ return score;
+}
+/** Geodude creates a barrier before committing its Rock Head body charge. */
+export function geodudeMoveScore(score:number,move:Move,o:{distance:number;radius:number;guard:number;slow:number;shieldWait:number;normalMultiplier:number;enemyInv:number}){
+ if(score<=0)return score;
+ if(move.name==='Iron Defense')return o.guard>0?-1:score+100;
+ const melee=['Tackle','Double-Edge'].includes(move.name),arrival=(move.windup||0)+(melee?0:o.distance/(move.speed||600));if(o.enemyInv>arrival+.03||melee&&(o.normalMultiplier===0||o.distance>(move.reach||120)+o.radius+10))return -1;
+ if(move.name==='Double-Edge')return o.guard>arrival?score+150:o.shieldWait<=1?-1:score+15;
+ if(move.name==='Tackle')return score+(o.slow<1.2?70:5);
+ return score+10;
+}
+/** Machoke earns a real grip before committing its recoil grapple. */
+export function machokeMoveScore(score:number,move:Move,o:{distance:number;radius:number;grip:boolean;slow:number;setupWait:number;healthRatio:number;fightingMultiplier:number;enemyInv:number;enemyWindup:number;enemyRecovery:number;enemyStun:number}){
+ if(score<=0)return score;
+ if(move.name==='Rest')return o.enemyWindup<=0&&(o.distance>o.radius+330||o.enemyRecovery>1.7||o.enemyStun>1.7)?score+45:-1;
+ if(['Karate Chop','Brick Break','Submission','Cross Chop'].includes(move.name)&&o.fightingMultiplier===0)return -1;
+ const melee=['Karate Chop','Brick Break','Submission','Cross Chop'].includes(move.name),arrival=(move.windup||0)+(melee?0:o.distance/(move.speed||600));if(o.enemyInv>arrival+.03||melee&&o.distance>(move.reach||130)+o.radius+10)return -1;
+ if(move.name==='Karate Chop')return score+(o.slow<1?70:5);
+ if(move.name==='Brick Break')return score+(o.grip?-20:140);
+ if(move.name==='Submission')return o.healthRatio<.25?-1:o.grip?score+200:o.setupWait<=1?-1:score+10;
+ if(move.name==='Rock Slide')return score+(o.fightingMultiplier===0?160:o.slow>arrival||o.enemyRecovery>arrival?60:15);
+ return score;
+}
+export function abraMoveScore(score:number,move:Move,o:{distance:number;radius:number;stacks:number;guard:number;setupWait:number;psychicMultiplier:number;ghostMultiplier:number;enemyInv:number;enemyWindup:number;enemyRecovery:number;enemyStun:number}){
+ if(score<=0)return score;
+ if(move.name==='Reflect')return o.guard>0?-1:score+45;
+ if(['Confusion','Psychic'].includes(move.name)&&o.psychicMultiplier===0||move.name==='Shadow Ball'&&o.ghostMultiplier===0)return -1;
+ const arrival=(move.windup||0)+o.distance/(move.speed||600);if(o.enemyInv>arrival+.03)return -1;
+ if(move.name==='Confusion')return score+(o.stacks<2?65:-15);
+ if(move.name==='Shadow Ball')return score+(o.psychicMultiplier===0?180:25);
+ if(move.name==='Psychic')return o.stacks>=2?score+130:o.enemyRecovery>arrival||o.enemyWindup>arrival||o.enemyStun>arrival?score+70:o.setupWait<=1?-1:score+15;
+ return score;
+}
+export function nidokingMoveScore(score:number,move:Move,o:{distance:number;radius:number;poison:number;slow:number;poisonable:boolean;poisonMultiplier:number;normalMultiplier:number;groundMultiplier:number;airborne:boolean;setupWait:number;enemyInv:number;enemyWindup:number;enemyRecovery:number;enemyStun:number}){
+ if(score<=0)return score;
+ if(move.name==='Rest')return o.enemyWindup<=0&&(o.distance>o.radius+330||o.enemyRecovery>1.7||o.enemyStun>1.7)?score+45:-1;
+ if(['Poison Sting','Poison Jab','Sludge Bomb'].includes(move.name)&&o.poisonMultiplier===0)return -1;
+ if(move.name==='Horn Attack'&&o.normalMultiplier===0)return -1;
+ const close=['Horn Attack','Poison Jab','Earthquake','Megahorn'].includes(move.name),arrival=(move.windup||0)+(close?0:o.distance/(move.speed||600));if(o.enemyInv>arrival+.03)return -1;
+ if(close&&o.distance>(move.reach||140)+o.radius+10)return -1;
+ if(move.name==='Earthquake')return o.groundMultiplier===0||o.airborne?-1:score+(o.slow>arrival?120:o.enemyRecovery>arrival||o.enemyWindup>arrival||o.enemyStun>arrival?80:10);
+ if(move.name==='Megahorn'){if(o.poisonable&&o.poison<=arrival&&o.setupWait<=1)return -1;return score+(o.poison>arrival?130:!o.poisonable?90:20);}
+ if(move.name==='Horn Attack')return score+(o.slow<1?95:20);
+ if(['Poison Sting','Poison Jab'].includes(move.name))return score+(o.poisonable&&o.poison<=0?80:10);
+ return score;
+}
+export function nidoqueenMoveScore(score:number,move:Move,o:{distance:number;radius:number;poison:number;poisonable:boolean;poisonMultiplier:number;groundMultiplier:number;airborne:boolean;enemyInv:number;enemyWindup:number;enemyRecovery:number;enemyStun:number}){
+ if(score<=0)return score;
+ if(move.name==='Rest')return o.enemyWindup<=0&&(o.distance>o.radius+330||o.enemyRecovery>1.7||o.enemyStun>1.7)?score+45:-1;
+ if(['Poison Sting','Poison Jab','Sludge Bomb'].includes(move.name)&&o.poisonMultiplier===0)return -1;
+ const close=['Poison Jab','Earthquake'].includes(move.name),arrival=(move.windup||0)+(close?0:o.distance/(move.speed||600));if(o.enemyInv>arrival+.03)return -1;
+ if(close&&o.distance>(move.reach||120)+o.radius+10)return -1;
+ if(move.name==='Earthquake')return o.groundMultiplier===0||o.airborne?-1:score+(o.poison>arrival?120:!o.poisonable||o.enemyRecovery>arrival||o.enemyWindup>arrival||o.enemyStun>arrival?80:15);
+ if(move.name==='Poison Jab')return score+(o.poisonable&&o.poison<1.5?100:20);
+ if(move.name==='Poison Sting')return score+(o.poisonable&&o.poison<=0?65:10);
+ if(move.name==='Sludge Bomb')return score+(o.groundMultiplier===0?100:o.poisonable&&o.poison<1?65:25);
+ return score;
+}
+export function fearowMoveScore(score:number,move:Move,o:{distance:number;radius:number;slow:number;normalMultiplier:number;setupWait:number;exiting:boolean;enemyInv:number;enemyWindup:number;enemyRecovery:number;enemyStun:number}){
+ if(score<=0)return score;
+ if(move.name==='Roost')return o.enemyWindup<=0&&(o.distance>o.radius+330||o.enemyRecovery>1.7||o.enemyStun>1.7)?score+45:-1;
+ if(['Swift','Hyper Beam','Double-Edge'].includes(move.name)&&o.normalMultiplier===0)return -1;
+ const melee=['Aerial Ace','Drill Peck','Double-Edge'].includes(move.name),arrival=(move.windup||0)+(melee?0:o.distance/(move.speed||600));if(o.enemyInv>arrival+.03)return -1;
+ if(melee&&(o.exiting||o.distance>(move.reach||140)+o.radius+10))return -1;
+ if(move.name==='Aerial Ace')return score+(o.slow<1.3?100:20);
+ if(move.name==='Drill Peck'){if(o.slow>arrival||o.enemyRecovery>arrival||o.enemyWindup>arrival||o.enemyStun>arrival)return score+120;return o.setupWait<=1?-1:score+15;}
+ if(move.name==='Hyper Beam')return score+(o.slow>arrival||o.enemyRecovery>arrival||o.enemyWindup>arrival||o.enemyStun>arrival?100:o.distance>280?25:-20);
+ if(move.name==='Swift')return score+(o.exiting?50:10);
+ return score;
+}
+export function pidgeotMoveScore(score:number,move:Move,o:{distance:number;radius:number;slow:number;healthRatio:number;normalMultiplier:number;flyingMultiplier:number;enemyInv:number;enemyWindup:number;enemyRecovery:number;enemyStun:number}){
+ if(score<=0)return score;
+ if(move.name==='Roost')return o.enemyWindup<=0&&(o.distance>o.radius+330||o.enemyRecovery>1.7||o.enemyStun>1.7)?score+45:-1;
+ if(move.name==='Double-Edge'&&o.healthRatio<.25)return -1;
+ const melee=['Wing Attack','Double-Edge','Tackle'].includes(move.name),arrival=(move.windup||0)+(melee?0:o.distance/(move.speed||600));if(o.enemyInv>arrival+.03)return -1;
+ if(melee&&o.distance>(move.reach||145)+o.radius+10)return -1;
+ if(['Double-Edge','Tackle','Swift'].includes(move.name)&&o.normalMultiplier===0)return -1;
+ if(move.name==='Gust')return score+(o.slow<1.4?70:-15);
+ if(move.name==='Wing Attack')return score+(o.normalMultiplier===0?140:o.slow>arrival?90:25);
+ if(move.name==='Double-Edge')return score+(o.slow>arrival||o.enemyRecovery>arrival||o.enemyWindup>arrival||o.enemyStun>arrival?110:0);
+ if(move.name==='Hurricane')return score+(o.normalMultiplier===0?120:o.distance>280?65:25)+Math.min(2,o.flyingMultiplier)*10;
+ return score;
+}
+export function beedrillMoveScore(score:number,move:Move,o:{distance:number;radius:number;poison:number;poisonable:boolean;poisonMultiplier:number;setupWait:number;enemyInv:number;enemyWindup:number;enemyRecovery:number;enemyStun:number}){
+ if(score<=0)return score;
+ if(move.name==='Roost')return o.enemyWindup<=0&&(o.distance>o.radius+330||o.enemyRecovery>1.7||o.enemyStun>1.7)?score+45:-1;
+ const melee=['Poison Jab','X-Scissor','Fury Cutter'].includes(move.name),arrival=(move.windup||0)+(melee?0:o.distance/(move.speed||600));if(o.enemyInv>arrival+.03)return -1;
+ if(melee&&o.distance>(move.reach||120)+o.radius+10)return -1;
+ if(move.name==='Poison Jab')return o.poisonMultiplier===0?-1:score+(o.poisonable&&o.poison<=0?100:o.poisonable?0:15);
+ if(move.name==='Pin Missile')return score+35;
+ if(['X-Scissor','Bug Buzz'].includes(move.name)){if(o.poisonable&&o.poison<=arrival&&o.setupWait<=1)return -1;return score+(o.poison>arrival?120:!o.poisonable||o.enemyRecovery>arrival||o.enemyWindup>arrival||o.enemyStun>arrival?75:10);}
+ return score;
+}
+export function jolteonMoveScore(score:number,move:Move,o:{distance:number;radius:number;slow:number;stacks:number;setupWait:number;electricImmune:boolean;enemyInv:number;enemyWindup:number;enemyRecovery:number;enemyStun:number}){
+ if(score<=0)return score;
+ if(move.name==='Rest')return o.enemyWindup<=0&&(o.distance>o.radius+350||o.enemyRecovery>=1.6||o.enemyStun>=1.6)?score+40:-1;
+ if(move.name!=='Pin Missile'&&o.electricImmune)return -1;
+ const arrival=(move.windup||0)+o.distance/(move.speed||500);if(o.enemyInv>arrival)return -1;
+ if(move.name==='Pin Missile')return score+(o.electricImmune?180:o.slow<1?85:-15);
+ if(move.name==='Thunder Shock')return score+(o.stacks<2?65:-15);
+ if(['Electro Ball','Thunderbolt'].includes(move.name))return o.stacks>=2?score+130+(move.name==='Electro Ball'&&o.slow>arrival?30:0):o.enemyRecovery>arrival||o.enemyWindup>arrival+.04||o.enemyStun>arrival?score+80:o.setupWait<=1?-1:score+10;
+ return score;
+}
+/** Paired water orbs control pursuit; light ice covers absorption, and the cannon needs an opening. */
+export function vaporeonMoveScore(score:number,move:Move,o:{distance:number;radius:number;slow:number;setupWait:number;waterMultiplier:number;iceMultiplier:number;enemyInv:number;enemyWindup:number;enemyRecovery:number;enemyStun:number}){
+ if(score<=0)return score;
+ if(move.name==='Rest')return o.enemyWindup<=0&&(o.distance>o.radius+350||o.enemyRecovery>=1.7||o.enemyStun>=1.7)?score+40:-1;
+ const ice=move.name==='Ice Beam';if(!ice&&o.waterMultiplier===0)return -1;
+ const arrival=(move.windup||0)+o.distance/(move.speed||500);if(o.enemyInv>arrival)return -1;
+ if(move.name==='Water Pulse')return score+(o.slow<1.4?90:-15);
+ if(ice)return score+(o.waterMultiplier===0?150:o.iceMultiplier>o.waterMultiplier*1.4?75:15);
+ if(move.name==='Hydro Pump')return o.slow>arrival||o.enemyRecovery>arrival||o.enemyWindup>arrival+.04||o.enemyStun>arrival?score+130:o.setupWait<=1?-1:score+10;
+ return score;
+}
 interface Opening {time:number;distance:number;builderWait:number;stacks:number;expires:number;enemyHp:number;enemyMax:number;enemyWindup:number;enemyInv:number;enemyRecovery:number}
 /** Pikachu builds landed Static marks, then spends them on a burst or a timed counter. */
 export function pikachuMoveScore(score:number,move:Move,opening:Opening){

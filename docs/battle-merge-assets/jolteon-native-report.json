@@ -1,0 +1,21 @@
+{
+  "species": "Jolteon",
+  "sandboxed": true,
+  "stamina": 72,
+  "poolRadius": 0,
+  "renderedPools": 0,
+  "pauseFrozen": true,
+  "rigFound": true,
+  "pose": [
+    0,
+    -0.049759236333609846,
+    0
+  ],
+  "remainingPools": 0,
+  "remainingPoolViews": 0,
+  "recoveredPose": [
+    0,
+    0,
+    0
+  ]
+}

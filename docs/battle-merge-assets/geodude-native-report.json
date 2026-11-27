@@ -1,0 +1,33 @@
+{
+  "tumble": {
+    "stamina": 78,
+    "x": 448.8192936163186,
+    "y": 391.9906929018083,
+    "rotation": 3.2288491405993627,
+    "pauseFrozen": true,
+    "sandboxed": true
+  },
+  "auto": {
+    "hits": 49,
+    "names": [
+      "Rock Throw",
+      "Double-Edge",
+      "Tackle"
+    ],
+    "defenses": 5,
+    "guardedCharges": 4,
+    "finite": true
+  },
+  "boss": {
+    "hits": 30,
+    "names": [
+      "Rock Throw",
+      "Tackle",
+      "Double-Edge"
+    ],
+    "defenses": 10,
+    "guardedCharges": 9,
+    "lateWarningExposed": true,
+    "finite": true
+  }
+}

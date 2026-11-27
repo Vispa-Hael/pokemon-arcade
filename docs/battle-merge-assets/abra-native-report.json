@@ -1,0 +1,43 @@
+{
+  "blink": {
+    "stamina": 70,
+    "x": 555,
+    "hiddenDuringBlink": true,
+    "visibleRecovery": true,
+    "position": [
+      0,
+      0.0651999932745121,
+      0
+    ],
+    "pauseFrozen": true,
+    "sandboxed": true
+  },
+  "reflect": {
+    "damageRatio": 0.55,
+    "guard": 2.3833333333333333,
+    "stamina": 70.8333333333334,
+    "inv": 0
+  },
+  "auto": {
+    "hits": 48,
+    "names": [
+      "Confusion",
+      "Shadow Ball",
+      "Psychic"
+    ],
+    "shields": 5,
+    "guardedLances": 4,
+    "finite": true
+  },
+  "boss": {
+    "hits": 28,
+    "names": [
+      "Confusion",
+      "Psychic",
+      "Shadow Ball"
+    ],
+    "shields": 7,
+    "guardedLances": 7,
+    "finite": true
+  }
+}

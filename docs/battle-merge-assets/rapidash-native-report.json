@@ -1,0 +1,34 @@
+{
+  "gallop": {
+    "stamina": 68,
+    "x": 499.5222898095159,
+    "y": 424.93163066704085,
+    "bank": -0.2996270763656767,
+    "pauseFrozen": true,
+    "sandboxed": true
+  },
+  "auto": {
+    "hits": 63,
+    "names": [
+      "Ember",
+      "Flame Charge",
+      "Fire Blast",
+      "Stomp"
+    ],
+    "boostedFans": 12,
+    "exitFrames": 499,
+    "finite": true
+  },
+  "boss": {
+    "hits": 60,
+    "names": [
+      "Ember",
+      "Flame Charge",
+      "Stomp",
+      "Fire Blast"
+    ],
+    "boostedFans": 30,
+    "lateWarningExposed": true,
+    "finite": true
+  }
+}

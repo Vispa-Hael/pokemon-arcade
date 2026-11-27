@@ -1,0 +1,39 @@
+{
+  "flight": {
+    "stamina": 66,
+    "lift": 48,
+    "visibleLift": 48,
+    "expected": 48,
+    "rotation": [
+      -0.15,
+      0,
+      -0.5,
+      "XYZ"
+    ],
+    "pauseFrozen": true,
+    "sandboxed": true
+  },
+  "auto": {
+    "hits": 56,
+    "names": [
+      "Hurricane",
+      "Gust",
+      "Double-Edge",
+      "Wing Attack"
+    ],
+    "controlledDives": 4,
+    "health": 0.8958860759493668,
+    "finite": true
+  },
+  "boss": {
+    "hits": 35,
+    "names": [
+      "Gust",
+      "Wing Attack",
+      "Double-Edge",
+      "Hurricane"
+    ],
+    "controlledDives": 3,
+    "finite": true
+  }
+}

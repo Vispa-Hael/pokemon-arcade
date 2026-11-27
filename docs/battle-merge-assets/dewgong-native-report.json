@@ -1,0 +1,38 @@
+{
+  "spin": {
+    "stamina": 72,
+    "x": 446.80534915917286,
+    "y": 429.9746170049321,
+    "spin": 3.228849140599365,
+    "position": [
+      -0.07407393434631282,
+      1.6436637068782083,
+      0
+    ],
+    "pauseFrozen": true,
+    "sandboxed": true
+  },
+  "auto": {
+    "hits": 64,
+    "names": [
+      "Aurora Beam",
+      "Water Pulse",
+      "Ice Beam",
+      "Ice Shard"
+    ],
+    "preparedLances": 3,
+    "finite": true
+  },
+  "boss": {
+    "hits": 42,
+    "names": [
+      "Ice Shard",
+      "Water Pulse",
+      "Aurora Beam",
+      "Ice Beam"
+    ],
+    "preparedLances": 7,
+    "lateWarningExposed": true,
+    "finite": true
+  }
+}

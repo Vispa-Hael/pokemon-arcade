@@ -1,0 +1,29 @@
+{
+  "result": {
+    "kind": "tidal-turn",
+    "stamina": 70,
+    "side": 40.54976851851859,
+    "rotation": [
+      0.13376606858593074,
+      0,
+      0.2983565686104821,
+      "XYZ"
+    ],
+    "position": [
+      0,
+      -0.023223275796168532,
+      0
+    ],
+    "frozen": true,
+    "finite": true
+  },
+  "recovery": {
+    "done": true,
+    "finite": true,
+    "position": [
+      0,
+      0,
+      0
+    ]
+  }
+}

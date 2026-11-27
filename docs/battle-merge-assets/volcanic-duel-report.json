@@ -1,0 +1,418 @@
+{
+  "fighters": [
+    {
+      "name": "Mewtwo",
+      "hits": 5,
+      "dodges": 7,
+      "moves": {
+        "Psybeam": 7,
+        "Confusion": 20,
+        "Shadow Ball": 4,
+        "Psychic": 1
+      }
+    },
+    {
+      "name": "Charizard",
+      "hits": 5,
+      "dodges": 14,
+      "moves": {
+        "Ember": 10,
+        "Flamethrower": 3,
+        "Fire Blast": 1
+      }
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 0,
+      "type": "fire",
+      "side": 1
+    },
+    {
+      "t": 0.125,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 0.16666666666666666,
+      "type": "dodge",
+      "side": 1
+    },
+    {
+      "t": 0.5416666666666666,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 0.5416666666666666,
+      "type": "dodge",
+      "side": 0
+    },
+    {
+      "t": 0.7916666666666666,
+      "type": "fire",
+      "side": 1
+    },
+    {
+      "t": 1.5,
+      "type": "fire",
+      "side": 1
+    },
+    {
+      "t": 2.2083333333333335,
+      "type": "fire",
+      "side": 1
+    },
+    {
+      "t": 2.6666666666666665,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 2.75,
+      "type": "dodge",
+      "side": 0
+    },
+    {
+      "t": 2.875,
+      "type": "dodge",
+      "side": 1
+    },
+    {
+      "t": 5,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 5.083333333333333,
+      "type": "fire",
+      "side": 1
+    },
+    {
+      "t": 5.125,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 5.208333333333333,
+      "type": "dodge",
+      "side": 1
+    },
+    {
+      "t": 5.375,
+      "type": "dodge",
+      "side": 0
+    },
+    {
+      "t": 7.25,
+      "type": "fire",
+      "side": 1
+    },
+    {
+      "t": 7.625,
+      "type": "dodge",
+      "side": 0
+    },
+    {
+      "t": 7.958333333333333,
+      "type": "fire",
+      "side": 1
+    },
+    {
+      "t": 8.666666666666666,
+      "type": "fire",
+      "side": 1
+    },
+    {
+      "t": 9.166666666666666,
+      "type": "impact",
+      "side": 1
+    },
+    {
+      "t": 9.375,
+      "type": "fire",
+      "side": 1
+    },
+    {
+      "t": 9.541666666666666,
+      "type": "fire",
+      "side": 1
+    },
+    {
+      "t": 9.708333333333334,
+      "type": "fire",
+      "side": 1
+    },
+    {
+      "t": 9.833333333333334,
+      "type": "dodge",
+      "side": 0
+    },
+    {
+      "t": 9.875,
+      "type": "impactHeavy",
+      "side": 1
+    },
+    {
+      "t": 10,
+      "type": "fire",
+      "side": 1
+    },
+    {
+      "t": 10.166666666666666,
+      "type": "impactHeavy",
+      "side": 1
+    },
+    {
+      "t": 10.458333333333334,
+      "type": "impactHeavy",
+      "side": 1
+    },
+    {
+      "t": 11.458333333333334,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 11.583333333333334,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 11.625,
+      "type": "dodge",
+      "side": 1
+    },
+    {
+      "t": 12,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 13.333333333333334,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 13.583333333333334,
+      "type": "dodge",
+      "side": 1
+    },
+    {
+      "t": 14.208333333333334,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 15.041666666666666,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 15.291666666666666,
+      "type": "dodge",
+      "side": 1
+    },
+    {
+      "t": 15.791666666666666,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 15.875,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 16.125,
+      "type": "impact",
+      "side": 0
+    },
+    {
+      "t": 16.125,
+      "type": "impact",
+      "side": 0
+    },
+    {
+      "t": 17,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 17,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 17.125,
+      "type": "dodge",
+      "side": 1
+    },
+    {
+      "t": 18.291666666666668,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 18.833333333333332,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 19.083333333333332,
+      "type": "dodge",
+      "side": 1
+    },
+    {
+      "t": 19.166666666666668,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 20.5,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 20.625,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 20.791666666666668,
+      "type": "dodge",
+      "side": 1
+    },
+    {
+      "t": 20.791666666666668,
+      "type": "impact",
+      "side": 0
+    },
+    {
+      "t": 20.833333333333332,
+      "type": "impact",
+      "side": 0
+    },
+    {
+      "t": 21.458333333333332,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 21.833333333333332,
+      "type": "impact",
+      "side": 0
+    },
+    {
+      "t": 22.333333333333332,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 22.5,
+      "type": "fire",
+      "side": 1
+    },
+    {
+      "t": 22.541666666666668,
+      "type": "dodge",
+      "side": 1
+    },
+    {
+      "t": 22.833333333333332,
+      "type": "dodge",
+      "side": 0
+    },
+    {
+      "t": 24.625,
+      "type": "fire",
+      "side": 1
+    },
+    {
+      "t": 25.041666666666668,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 25.041666666666668,
+      "type": "dodge",
+      "side": 0
+    },
+    {
+      "t": 25.083333333333332,
+      "type": "impact",
+      "side": 1
+    },
+    {
+      "t": 25.208333333333332,
+      "type": "dodge",
+      "side": 1
+    },
+    {
+      "t": 26.541666666666668,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 26.833333333333332,
+      "type": "dodge",
+      "side": 1
+    },
+    {
+      "t": 26.958333333333332,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 27.375,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 28.75,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 28.958333333333332,
+      "type": "dodge",
+      "side": 1
+    },
+    {
+      "t": 29.333333333333332,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 29.583333333333332,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 30.458333333333332,
+      "type": "psychic",
+      "side": 0
+    },
+    {
+      "t": 30.666666666666668,
+      "type": "dodge",
+      "side": 1
+    },
+    {
+      "t": 31.291666666666668,
+      "type": "psychic",
+      "side": 0
+    }
+  ],
+  "ended": false,
+  "finite": true,
+  "stage": "cinematic-volcanic-canyon",
+  "output": "F:\\Pokemon Arcade\\docs\\battle-merge-assets\\mewtwo-vs-charizard-volcanic.mp4",
+  "bytes": 27173314,
+  "seconds": 32
+}

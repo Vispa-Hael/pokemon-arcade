@@ -1,0 +1,30 @@
+{
+  "dodge": {
+    "stamina": 71,
+    "pose": 0.3090962644125018,
+    "kind": "drill-pivot"
+  },
+  "auto": {
+    "hits": 58,
+    "names": [
+      "Earthquake",
+      "Rock Throw",
+      "Megahorn",
+      "Horn Attack"
+    ],
+    "prepared": 3,
+    "finite": true
+  },
+  "boss": {
+    "hits": 33,
+    "names": [
+      "Rock Throw",
+      "Horn Attack",
+      "Earthquake",
+      "Megahorn"
+    ],
+    "prepared": 6,
+    "lateWarning": true,
+    "finite": true
+  }
+}

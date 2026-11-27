@@ -1,0 +1,35 @@
+{
+  "seconds": 36,
+  "fps": 24,
+  "width": 1280,
+  "height": 720,
+  "scenes": [
+    {
+      "player": "Machop",
+      "boss": "Machamp",
+      "units": 2,
+      "hits": 9,
+      "dodges": 3,
+      "combos": 1,
+      "finite": true
+    },
+    {
+      "player": "Rapidash",
+      "boss": "Cloyster",
+      "units": 2,
+      "hits": 4,
+      "dodges": 7,
+      "combos": 0,
+      "finite": true
+    },
+    {
+      "player": "Pikachu",
+      "boss": "Mewtwo",
+      "units": 7,
+      "hits": 47,
+      "dodges": 13,
+      "combos": 0,
+      "finite": true
+    }
+  ]
+}

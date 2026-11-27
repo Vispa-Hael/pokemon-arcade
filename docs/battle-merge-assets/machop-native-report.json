@@ -1,0 +1,25 @@
+{
+  "dodge": {
+    "stamina": 76,
+    "x": 429.931841563786,
+    "y": 320.11359739368993,
+    "pose": [
+      0,
+      0.07933533402912352,
+      0
+    ],
+    "pauseFrozen": true,
+    "sandboxed": true
+  },
+  "auto": {
+    "hits": 57,
+    "names": [
+      "Rock Throw",
+      "Cross Chop",
+      "Karate Chop",
+      "Bullet Punch"
+    ],
+    "finishes": 5,
+    "finite": true
+  }
+}

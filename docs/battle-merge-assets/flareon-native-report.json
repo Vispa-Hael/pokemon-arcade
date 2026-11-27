@@ -1,0 +1,36 @@
+{
+  "dodge": {
+    "stamina": 74,
+    "x": 476.8518518518518,
+    "y": 397.7777777777778,
+    "pose": [
+      0,
+      -0.09779998991176816,
+      0
+    ],
+    "rotation": [
+      0.28977774788672045,
+      0,
+      -0.212503681783595,
+      "XYZ"
+    ],
+    "pauseFrozen": true,
+    "sandboxed": true
+  },
+  "combat": {
+    "hits": 82,
+    "names": [
+      "Ember",
+      "Flamethrower",
+      "Fire Blast",
+      "Bite"
+    ],
+    "burningBites": 11,
+    "recoveredPose": [
+      0,
+      0,
+      0
+    ],
+    "finite": true
+  }
+}

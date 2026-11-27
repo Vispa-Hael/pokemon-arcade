@@ -1,0 +1,44 @@
+{
+  "dodge": {
+    "stamina": 70,
+    "x": 485.8978512039736,
+    "y": 328.1174405183904,
+    "position": [
+      0,
+      -0.052353199352011964,
+      0
+    ],
+    "rotation": [
+      0.41882559481609566,
+      0,
+      -0.25927298726710685,
+      "XYZ"
+    ],
+    "pauseFrozen": true,
+    "sandboxed": true
+  },
+  "auto": {
+    "hits": 110,
+    "names": [
+      "Hyper Beam",
+      "Swift",
+      "Aerial Ace",
+      "Drill Peck"
+    ],
+    "controlledPecks": 4,
+    "retreatFrames": 269,
+    "finite": true
+  },
+  "boss": {
+    "hits": 41,
+    "names": [
+      "Swift",
+      "Aerial Ace",
+      "Drill Peck",
+      "Hyper Beam"
+    ],
+    "controlledPecks": 7,
+    "retreatFrames": 355,
+    "finite": true
+  }
+}

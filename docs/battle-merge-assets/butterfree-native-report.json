@@ -1,0 +1,43 @@
+{
+  "flight": {
+    "stamina": 70,
+    "lift": 28.59499960210455,
+    "visibleLift": 31.19454502047769,
+    "expected": 31.19454502047769,
+    "position": [
+      0,
+      0.8935937375657672,
+      0
+    ],
+    "rotation": [
+      -0.11997901930952956,
+      0,
+      -0.014208653825003914,
+      "XYZ"
+    ],
+    "pauseFrozen": true,
+    "sandboxed": true
+  },
+  "auto": {
+    "hits": 76,
+    "names": [
+      "Air Slash",
+      "Bug Buzz",
+      "Confusion"
+    ],
+    "controlledBuzz": 18,
+    "health": 0.55,
+    "finite": true
+  },
+  "boss": {
+    "hits": 45,
+    "names": [
+      "Air Slash",
+      "Bug Buzz",
+      "Confusion"
+    ],
+    "controlledBuzz": 27,
+    "roosts": 1,
+    "finite": true
+  }
+}
